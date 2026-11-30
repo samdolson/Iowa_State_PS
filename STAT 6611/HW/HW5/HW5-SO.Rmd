@@ -48,19 +48,6 @@ $$
 f = \rank\begin{pmatrix} X \\ A \end{pmatrix} - \rank(A).
 $$
 
-We utilize the following results for parts (a)--(c) (also, yay---I get to quote myself now, every statistician's dream!):
-
-- HW3 Q2(a): For the first component $\bhat$ of any solution to the constrained normal equations (and whichever generalized inverse $G$ is used), $X\bhat = XG_{11}X\tr\y + XG_{12}\bv$, so the vector of residuals is $\ehat \equiv \y - X\bhat = (I - XG_{11}X\tr)\y - XG_{12}\bv$.
-- HW3 Q2(b): $\E(\ehat) = \zero_n$ for all $\bb$ satisfying $A\bb = \bv$.
-- HW3 Q2(c): $XG_{11}X\tr$ and $I - XG_{11}X\tr$ are symmetric and idempotent matrices.
-- HW3 Q3: If $\Lambda_1\tr\bb$ and $\Lambda_2\tr\bb$ are both estimable, then $\cov(\Lambda_1\tr\bhat, \Lambda_2\tr\bhat) = \sigma^2\Lambda_1\tr G_{11}\Lambda_2$.
-- HW4 Q5: If $\ve{x} \sim N(\ve{\mu}, \Sigma)$, where $\rank(\Sigma) \geq 1$ (possibly with $\Sigma$ singular), $B$ is a symmetric matrix such that $B\Sigma$ is idempotent of rank $s \geq 1$, and $\ve{\mu} \in \C(\Sigma)$, then $\ve{x}\tr B\ve{x} \sim \chi^2\left(s, \frac{1}{2}\ve{\mu}\tr B\ve{\mu}\right)$. (HW4 Q5 calls this matrix $A$; we write $B$ to keep it apart from the constraint matrix $A$ of this problem.)
-- Theorem 3.5: If $\ve{x} \sim N(\ve{\mu}, \Sigma)$, then $C\ve{x} + \cv \sim N(C\ve{\mu} + \cv, C\Sigma C\tr)$.
-
-Note: Under Model IIa with $\y$ multivariate normal, $\y \sim N(X\bb, \sigma^2 I_n)$, where $X$ is $n \times p$, $A$ is $q \times p$, and $\bb$ satisfies the constraints $A\bb = \bv$. $G$ is partitioned to match the coefficient matrix, so $G_{11}$ is $p \times p$ and $G_{12}$ is $p \times q$. 
-
-Also, we write $W \equiv XG_{11}X\tr$, so that $\ehat = (I_n - W)\y - XG_{12}\bv$ and $Q(\bhat) = \ehat\tr\ehat$.
-
 ## (a)
 
 Show that the distribution of $Q(\bhat)/\sigma^2$ is the central $\chi^2$ distribution with $n - f$ degrees of freedom.
@@ -69,17 +56,24 @@ Hint: Use Lemma 2.12(ii)/Theorem 2.14(v) and the results from Problem 2 of Homew
 
 ### Answer
 
-In addition to the above "known results", we utilize the following:
+We utilize the following results (also, yay---I get to quote myself now, every statistician's dream!):
 
+- HW3 Q2(a): For the first component $\bhat$ of any solution to the constrained normal equations (and whichever generalized inverse $G$ is used), $X\bhat = XG_{11}X\tr\y + XG_{12}\bv$, so the vector of residuals is $\ehat \equiv \y - X\bhat = (I - XG_{11}X\tr)\y - XG_{12}\bv$.
+- HW3 Q2(b): $\E(\ehat) = \zero_n$ for all $\bb$ satisfying $A\bb = \bv$.
+- HW3 Q2(c): $XG_{11}X\tr$ and $I - XG_{11}X\tr$ are symmetric and idempotent matrices.
+- HW4 Q5: If $\ve{x} \sim N(\ve{\mu}, \Sigma)$, where $\rank(\Sigma) \geq 1$ (possibly with $\Sigma$ singular), $B$ is a symmetric matrix such that $B\Sigma$ is idempotent of rank $s \geq 1$, and $\ve{\mu} \in \C(\Sigma)$, then $\ve{x}\tr B\ve{x} \sim \chi^2\left(s, \frac{1}{2}\ve{\mu}\tr B\ve{\mu}\right)$. (HW4 Q5 calls this matrix $A$; we write $B$ to keep it apart from the constraint matrix $A$ of this problem.)
+- Theorem 3.5: If $\ve{x} \sim N(\ve{\mu}, \Sigma)$, then $C\ve{x} + \cv \sim N(C\ve{\mu} + \cv, C\Sigma C\tr)$.
 - Corollary to Lemma 2.5: If $F$ is idempotent, then $\tra(F) = \rank(F)$.
 - Theorem 2.14(v): For any generalized inverse $G$ of the coefficient matrix, $\tra(X\tr XG_{11}) = \rank\left(\begin{smallmatrix} X\tr X \\ A \end{smallmatrix}\right) - \rank(A)$.
 - Lemma 2.12(ii): $\rank\left(\begin{smallmatrix} X\tr X \\ A \end{smallmatrix}\right) = \rank\left(\begin{smallmatrix} X \\ A \end{smallmatrix}\right)$.
 
-Note: We take $n > f$, so that $n - f \geq 1$, as in HW4 Q5.
+Note: Under Model IIa with $\y$ multivariate normal, $\y \sim N(X\bb, \sigma^2 I_n)$, where $X$ is $n \times p$, $A$ is $q \times p$, and $\bb$ satisfies the constraints $A\bb = \bv$. $G$ is partitioned to match the coefficient matrix, so $G_{11}$ is $p \times p$ and $G_{12}$ is $p \times q$. We take $n > f$, so that $n - f \geq 1$, as in HW4 Q5.
+
+Also, we write $W \equiv XG_{11}X\tr$, so that $\ehat = (I_n - W)\y - XG_{12}\bv$ and $Q(\bhat) = \ehat\tr\ehat$.
 
 *Proof:* Following the hint, there are two goals at hand: (1) Find the distribution of $\ehat$, and (2) Find the rank of $I_n - W$. With those two results, HW4 Q5 gives the distribution of $Q(\bhat)/\sigma^2 = \ehat\tr\left(\frac{1}{\sigma^2}I_n\right)\ehat$.
 
-*(1) The distribution of $\ehat$:* By HW3 Q2(a), $\ehat = (I_n - W)\y - XG_{12}\bv$ whichever solution $\bhat$ is used, so $Q(\bhat) = \ehat\tr\ehat$ does not depend on the choice of $\bhat$. Since $\ehat$ is a linear transformation of $\y \sim N(X\bb, \sigma^2 I_n)$ (plus a constant), Theorem 3.5 gives that $\ehat$ is multivariate normal, with mean $\zero_n$ (HW3 Q2(b)) and variance-covariance matrix given by 
+*(1) The distribution of $\ehat$:* By HW3 Q2(a), $\ehat = (I_n - W)\y - XG_{12}\bv$ whichever solution $\bhat$ is used, so $Q(\bhat) = \ehat\tr\ehat$ does not depend on the choice of $\bhat$. Since $\ehat$ is a linear transformation of $\y \sim N(X\bb, \sigma^2 I_n)$ (plus a constant), Theorem 3.5 gives that $\ehat$ is multivariate normal, with mean $\zero_n$ (HW3 Q2(b)) and variance-covariance matrix given by
 $$
 (I_n - W)(\sigma^2 I_n)(I_n - W)\tr = \sigma^2(I_n - W)^2 = \sigma^2(I_n - W),
 $$
@@ -90,7 +84,7 @@ $$
 \rank(I_n - W) = n - \left[\rank\begin{pmatrix} X\tr X \\ A \end{pmatrix} - \rank(A)\right] = n - \left[\rank\begin{pmatrix} X \\ A \end{pmatrix} - \rank(A)\right] = n - f.
 $$
 
-*(1) and (2):* Combining these two facts, $\ehat \sim N(\zero_n, \Sigma)$ with $\Sigma \equiv \sigma^2(I_n - W)$ of rank $n - f \geq 1$ (singular whenever $f \geq 1$, hence HW4 Q5 rather than Theorem 3.16). 
+*(1) and (2):* Combining these two facts, $\ehat \sim N(\zero_n, \Sigma)$ with $\Sigma \equiv \sigma^2(I_n - W)$ of rank $n - f \geq 1$ (singular whenever $f \geq 1$, hence HW4 Q5 rather than Theorem 3.16).
 
 We then apply HW4 Q5 with $\ve{x} = \ehat$, $\ve{\mu} = \zero_n$, and $B = (1/\sigma^2)I_n$, which is symmetric. Since $B\Sigma = I_n - W$ is idempotent of rank $n - f$, and $\zero_n \in \C(\Sigma)$, we may then conclude
 $$
@@ -113,13 +107,16 @@ It also then holds that the variance of $\Lambda\tr\bhat$ divided by $\sigma^2$ 
 
 ### Answer
 
-In addition to the above "known results", we utilize the following:
+We utilize the following results:
 
+- HW3 Q3: If $\Lambda_1\tr\bb$ and $\Lambda_2\tr\bb$ are both estimable, then $\cov(\Lambda_1\tr\bhat, \Lambda_2\tr\bhat) = \sigma^2\Lambda_1\tr G_{11}\Lambda_2$.
 - Theorem 2.16: Under Models IIa--VIIa, $\lam\tr\bb$ is estimable if and only if the constrained conjugate normal equations, $X\tr X\rv_1 + A\tr\rv_2 = \lam$ and $A\rv_1 = \zero_q$, are consistent.
 - Theorem 2.17: Under Models IIa--VIIa, the least squares estimate of an estimable function $\lam\tr\bb$ is given by $\rv_1\tr X\tr\y + \rv_2\tr\bv$, where $\left(\begin{smallmatrix} \rv_1 \\ \rv_2 \end{smallmatrix}\right)$ is any solution to the constrained conjugate normal equations.
 - Corollary to Lemma 2.4: For a random vector $\ve{x}$ with $\Var(\ve{x}) = \Sigma$ and a matrix of constants $L$, $\Var(L\tr\ve{x}) = L\tr\Sigma L$.
 
-Note: $\Lambda$ is $p \times m$ with $\rank(\Lambda) = m$, as the $m$ functions are linearly independent (definition in Section 2.2). So $\Lambda\tr G_{11}\Lambda$ is $m \times m$, and $R_1$ and $R_2$ in the hint are $p \times m$ and $q \times m$, resp.
+Note: Under Model IIa, $\Var(\y) = \sigma^2 I_n$, where $X$ is $n \times p$, $A$ is $q \times p$, and $\bb$ satisfies the constraints $A\bb = \bv$. $G$ is partitioned to match the coefficient matrix, so $G_{11}$ is $p \times p$.
+
+Also, $\Lambda$ is $p \times m$ with $\rank(\Lambda) = m$, as the $m$ functions are linearly independent (definition in Section 2.2). So $\Lambda\tr G_{11}\Lambda$ is $m \times m$, and $R_1$ and $R_2$ in the hint are $p \times m$ and $q \times m$, resp.
 
 *Proof:* Following the hint, we have two goals: (1) Show that $\Lambda\tr G_{11}\Lambda = R_1\tr X\tr XR_1$, and (2) Show that $R_1\tr X\tr XR_1\ve{l} = \zero_m$ implies $\ve{l} = \zero_m$.
 
@@ -146,7 +143,7 @@ $$
 $$
 The left-hand side lies in $\R(\Lambda\tr)$ and the right-hand side lies in $\R(A)$. As the two row spaces are essentially disjoint, $\ve{l}\tr\Lambda\tr = \zero_p\tr$, i.e., $\Lambda\ve{l} = \zero_p$. And since the columns of $\Lambda$ are linearly independent, $\ve{l} = \zero_m$.
 
-*(1) and (2):* We then conclude that the only solution to $(\Lambda\tr G_{11}\Lambda)\ve{l} = \zero_m$ is $\ve{l} = \zero_m$, so the ($m \times m$) matrix $\Lambda\tr G_{11}\Lambda$ is nonsingular.
+*(1) and (2):* Taken together, the only solution to $(\Lambda\tr G_{11}\Lambda)\ve{l} = \zero_m$ is $\ve{l} = \zero_m$, so we may then conclude that the ($m \times m$) matrix $\Lambda\tr G_{11}\Lambda$ is nonsingular.
 
 \newpage
 
@@ -156,18 +153,26 @@ Let $\dv$ be an $m \times 1$ vector of constants. Show that $(\Lambda\tr\bhat - 
 
 ### Answer
 
-In addition to utilizing Theorem 3.5 and HW3 Q3 (noted above), we utilize:
+We utilize the following results:
 
+- Q1 (b): For $R_1$ and $R_2$ as in the hint to part (b) (i.e., $X\tr XR_1 + A\tr R_2 = \Lambda$ and $AR_1 = 0$), $\Lambda\tr G_{11}\Lambda = R_1\tr X\tr XR_1$, and $XR_1\ve{l} = \zero_n$ implies $\ve{l} = \zero_m$; hence $\Lambda\tr G_{11}\Lambda$ is nonsingular.
+- HW3 Q3: If $\Lambda_1\tr\bb$ and $\Lambda_2\tr\bb$ are both estimable, then $\cov(\Lambda_1\tr\bhat, \Lambda_2\tr\bhat) = \sigma^2\Lambda_1\tr G_{11}\Lambda_2$.
+- Theorem 3.5: If $\ve{x} \sim N(\ve{\mu}, \Sigma)$, then $C\ve{x} + \cv \sim N(C\ve{\mu} + \cv, C\Sigma C\tr)$.
+- Theorem 2.17: Under Models IIa--VIIa, the least squares estimate of an estimable function $\lam\tr\bb$ is given by $\rv_1\tr X\tr\y + \rv_2\tr\bv$, where $\left(\begin{smallmatrix} \rv_1 \\ \rv_2 \end{smallmatrix}\right)$ is any solution to the constrained conjugate normal equations, $X\tr X\rv_1 + A\tr\rv_2 = \lam$ and $A\rv_1 = \zero_q$.
 - Theorem 2.18: Under Models IIa--VIIa, if $\lam\tr\bb$ is estimable and $\bhat$ is the first component of any solution to the constrained normal equations, then $\lam\tr\bhat$ is a linear unbiased estimator of $\lam\tr\bb$.
 - Theorem 3.13: Let $\ve{x} \sim N(\ve{\mu}, \Sigma)$, where $\ve{x}$ is an $m \times 1$ vector and $\rank(\Sigma) = m$. Then $\ve{x}\tr\Sigma^{-1}\ve{x} \sim \chi^2\left(m, \frac{1}{2}\ve{\mu}\tr\Sigma^{-1}\ve{\mu}\right)$.
 
+Note: Under Model IIa with $\y$ multivariate normal, $\y \sim N(X\bb, \sigma^2 I_n)$, where $X$ is $n \times p$, $A$ is $q \times p$, and $\bb$ satisfies the constraints $A\bb = \bv$.
+
+Also, $\Lambda$ is $p \times m$ with $\rank(\Lambda) = m$, as the $m$ functions are linearly independent, and $R_1$ ($p \times m$) and $R_2$ ($q \times m$) are as in Q1 (b).
+
 *Proof:* There are two claims to prove: (1) The quadratic form has a noncentral $\chi^2$ distribution with $m$ degrees of freedom, and (2) The noncentrality parameter is zero if and only if $\Lambda\tr\bb = \dv$.
 
-*(1) The distribution:* We start by finding the distribution of $\Lambda\tr\bhat - \dv$. As in part (b), $\Lambda\tr\bhat = R_1\tr X\tr\y + R_2\tr\bv$, a linear transformation of $\y \sim N(X\bb, \sigma^2 I_n)$ (plus a constant), so Theorem 3.5 gives that $\Lambda\tr\bhat$ is multivariate normal. Its mean is $\Lambda\tr\bb$ (Theorem 2.18, applied to each element) and its variance-covariance matrix is $\sigma^2\Lambda\tr G_{11}\Lambda$ (HW3 Q3), so
+*(1) The distribution:* We start by finding the distribution of $\Lambda\tr\bhat - \dv$. By Theorem 2.17, applied to each column of $\Lambda$, $\Lambda\tr\bhat = R_1\tr X\tr\y + R_2\tr\bv$, a linear transformation of $\y \sim N(X\bb, \sigma^2 I_n)$ (plus a constant), so Theorem 3.5 gives that $\Lambda\tr\bhat$ is multivariate normal. Its mean is $\Lambda\tr\bb$ (Theorem 2.18, applied to each element) and its variance-covariance matrix is $\sigma^2\Lambda\tr G_{11}\Lambda$ (HW3 Q3, with $\Lambda_1 = \Lambda_2 = \Lambda$), so
 $$
 \Lambda\tr\bhat - \dv \sim N\left(\Lambda\tr\bb - \dv, \sigma^2\Lambda\tr G_{11}\Lambda\right).
 $$
-Via part (b), $\sigma^2\Lambda\tr G_{11}\Lambda$ is an $m \times m$ matrix of rank $m$. So Theorem 3.13 applies, with $\ve{x} = \Lambda\tr\bhat - \dv$, $\ve{\mu} = \Lambda\tr\bb - \dv$, and $\Sigma = \sigma^2\Lambda\tr G_{11}\Lambda$; it then follows that 
+Via Q1 (b), $\sigma^2\Lambda\tr G_{11}\Lambda$ is an $m \times m$ matrix of rank $m$. So Theorem 3.13 applies, with $\ve{x} = \Lambda\tr\bhat - \dv$, $\ve{\mu} = \Lambda\tr\bb - \dv$, and $\Sigma = \sigma^2\Lambda\tr G_{11}\Lambda$; it then follows that
 $$
 \frac{(\Lambda\tr\bhat - \dv)\tr(\Lambda\tr G_{11}\Lambda)^{-1}(\Lambda\tr\bhat - \dv)}{\sigma^2} = (\Lambda\tr\bhat - \dv)\tr\left(\sigma^2\Lambda\tr G_{11}\Lambda\right)^{-1}(\Lambda\tr\bhat - \dv) \sim \chi^2(m, \lambda),
 $$
@@ -176,7 +181,7 @@ $$
 \lambda \equiv \frac{1}{2\sigma^2}(\Lambda\tr\bb - \dv)\tr(\Lambda\tr G_{11}\Lambda)^{-1}(\Lambda\tr\bb - \dv).
 $$
 
-*(2) The noncentrality parameter:* It suffices to show that $(\Lambda\tr G_{11}\Lambda)^{-1}$ is positive definite, since then $\lambda = 0$ if and only if $\Lambda\tr\bb - \dv = \zero_m$. To that end, let $\vv \in \Real^m$ be nonzero. The argument of part (b) shows that $XR_1\vv = \zero_n$ forces $\vv = \zero_m$, so $XR_1\vv \neq \zero_n$, and by (Q1 (b) of *this* problem set),
+*(2) The noncentrality parameter:* It suffices to show that $(\Lambda\tr G_{11}\Lambda)^{-1}$ is positive definite, since then $\lambda = 0$ if and only if $\Lambda\tr\bb - \dv = \zero_m$. To that end, let $\vv \in \Real^m$ be nonzero. By Q1 (b), $XR_1\vv \neq \zero_n$, so, by the identity (Q1 (b)),
 $$
 \vv\tr(\Lambda\tr G_{11}\Lambda)\vv = \vv\tr R_1\tr X\tr XR_1\vv = (XR_1\vv)\tr(XR_1\vv) > 0.
 $$
@@ -194,7 +199,15 @@ y_{ij} = \mu + \alpha_i + \epsilon_{ij} \quad (i = 1, \ldots, t;\ j = 1, \ldots,
 $$
 Here, $\mu, \alpha_1, \ldots, \alpha_t$ are unknown parameters, while the $\epsilon_{ij}$'s are statistically independent and normally distributed random variables having zero means and common variance $\sigma^2$.
 
-We utilize the following results for parts (a)--(d):
+## (a)
+
+Let $\ve{\alpha} = (\mu, \alpha_1, \ldots, \alpha_t)\tr$. What null hypothesis of the form $\Lambda\tr\ve{\alpha} = \bv$ leads to the $F$ statistic found on the among-treatments line of the usual ANOVA table?
+
+Hint: See Example 3 of Chapter 3 of our notes (pages 109-111). One can determine what parameter hypotheses are being tested by examining what is needed for the quadratic form in the numerator of the $F$ statistic to have a central chi-square distribution (cf. page 111).
+
+### Answer
+
+We utilize the following results:
 
 - Example 3 of Chapter 3 (pp. 109--111): For the one-way model with $n_i$ observations on the $i$th group ($n = \sum_i n_i$), Cochran's theorem gives that $\frac{1}{\sigma^2}n\bar{y}_{\cdot\cdot}^2$, $\frac{1}{\sigma^2}\sum_i n_i(\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2$, and $\frac{1}{\sigma^2}\sum_i\sum_j(y_{ij} - \bar{y}_{i\cdot})^2$ (the correction factor, among-groups, and within-groups lines) are mutually independent, with distributions $\chi^2\left(1, \frac{n}{2\sigma^2}\left[\mu + \frac{1}{n}\sum_i n_i\alpha_i\right]^2\right)$, $\chi^2\left(t - 1, \frac{1}{2\sigma^2}\sum_i n_i\left[\alpha_i - \frac{1}{n}\sum_j n_j\alpha_j\right]^2\right)$, and $\chi^2(n - t)$, resp.
 - Definition of the noncentral $F$ (from Section 3.3): If $u_1 \sim \chi^2(n_1, \lambda)$ and $u_2 \sim \chi^2(n_2)$ are independent, then $(u_1/n_1)/(u_2/n_2) \sim F(n_1, n_2, \lambda)$, which is the central $F$ when $\lambda = 0$.
@@ -203,24 +216,13 @@ We utilize the following results for parts (a)--(d):
 - The $F$ test (from Section 4.2): For $H_0: \ve{\tau} = \bv$, where $\ve{\tau} = \Lambda\tr\bb$ is a vector of $q$ linearly independent estimable functions, the $F$ statistic is $(\widehat{\ve{\tau}} - \bv)\tr H^{-1}(\widehat{\ve{\tau}} - \bv)/(q\widehat{\sigma}^2)$, where $\widehat{\ve{\tau}} = \Lambda\tr\bhat$.
 - Theorem 4.3 (with Lemma 4.1): If $\Lambda_*\tr = D\Lambda\tr$ and $\bv_* = D\bv$ for a nonsingular matrix $D$, then the $F$ statistics for $H_0: \Lambda\tr\bb = \bv$ and $H_0^*: \Lambda_*\tr\bb = \bv_*$ are the same.
 
-Note: In matrix form, this is Example 3 of Chapter 3 with $n_1 = \cdots = n_t = r$ and $\ve{\alpha}$ in place of $\bb$: $\y = X\ve{\alpha} + \eps$ with $n = rt$, $X = [\one_n, X_0]$, and $X_0 = \operatorname{diag}(\one_r, \ldots, \one_r)$ ($n \times t$). So $p^* = \rank(X) = t$ and $n - p^* = t(r - 1)$. (A bare $t$ counts treatments, while $t_{\gamma:\,\nu}$ is the upper $\gamma$ point of $t(\nu)$.)
+Note: In matrix form, this is Example 3 of Chapter 3 with $n_1 = \cdots = n_t = r$ and $\ve{\alpha}$ in place of $\bb$: $\y = X\ve{\alpha} + \eps$ (Model II, with $\eps \sim N(\zero_n, \sigma^2 I_n)$), where $n = rt$, $X = [\one_n, X_0]$, and $X_0 = \operatorname{diag}(\one_r, \ldots, \one_r)$ ($n \times t$). So $p^* = \rank(X) = t$ and $n - p^* = t(r - 1)$.
 
 Also, we write $\bar{y}_{i\cdot} = (1/r)\sum_j y_{ij}$, $\bar{y}_{\cdot\cdot} = (1/t)\sum_i \bar{y}_{i\cdot}$, $\bar{\alpha} \equiv (1/t)\sum_i \alpha_i$, and
 $$
 \widehat{\sigma}^2 = \frac{1}{t(r - 1)}\sum_{i=1}^t\sum_{j=1}^r (y_{ij} - \bar{y}_{i\cdot})^2
 $$
-for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8. By Example 3, one solution to the normal equations is $\widehat{\ve{\alpha}} = (0, \bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr$. And since $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$,
-$$
-\Var(\bar{y}_{i\cdot} - \bar{y}_{j\cdot}) = \frac{2\sigma^2}{r} \quad (i \neq j). \tag{$\ast$}
-$$
-
-## (a)
-
-Let $\ve{\alpha} = (\mu, \alpha_1, \ldots, \alpha_t)\tr$. What null hypothesis of the form $\Lambda\tr\ve{\alpha} = \bv$ leads to the $F$ statistic found on the among-treatments line of the usual ANOVA table?
-
-Hint: See Example 3 of Chapter 3 of our notes (pages 109-111). One can determine what parameter hypotheses are being tested by examining what is needed for the quadratic form in the numerator of the $F$ statistic to have a central chi-square distribution (cf. page 111).
-
-### Answer
+for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8. By Example 3, one solution to the normal equations is $\widehat{\ve{\alpha}} = (0, \bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr$, where $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$.
 
 Following the hint, there are two goals at hand: (1) Find what is needed for the numerator of the among-treatments $F$ statistic to have a central $\chi^2$ distribution, and (2) Check that the $F$ statistic of Section 4.2 for the resulting hypothesis is the among-treatments $F$ statistic itself.
 
@@ -240,7 +242,7 @@ $$
 $$
 whose rows give $\alpha_1 - \alpha_i$ for $i = 2, \ldots, t$. This is a testable hypothesis: each $\alpha_1 - \alpha_i = (\mu + \alpha_1) - (\mu + \alpha_i)$ is estimable (Corollaries 1--2 to Theorem 2.1), and the $-I_{t-1}$ block makes the $q = t - 1$ rows of $\Lambda\tr$ linearly independent.
 
-*(2) The $F$ statistic of Section 4.2:* For this $H_0$, $\widehat{\ve{\tau}} = \Lambda\tr\widehat{\ve{\alpha}} = (d_2, \ldots, d_t)\tr$, where $d_i \equiv \bar{y}_{1\cdot} - \bar{y}_{i\cdot}$. By ($\ast$), $\Var(d_i) = 2\sigma^2/r$, and $\cov(d_i, d_j) = \Var(\bar{y}_{1\cdot}) = \sigma^2/r$ for $i \neq j$, so (from Section 2.6)
+*(2) The $F$ statistic of Section 4.2:* For this $H_0$, $\widehat{\ve{\tau}} = \Lambda\tr\widehat{\ve{\alpha}} = (d_2, \ldots, d_t)\tr$, where $d_i \equiv \bar{y}_{1\cdot} - \bar{y}_{i\cdot}$. As $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$, $\Var(d_i) = 2\sigma^2/r$ and $\cov(d_i, d_j) = \Var(\bar{y}_{1\cdot}) = \sigma^2/r$ for $i \neq j$, so (from Section 2.6)
 $$
 H = \frac{\Var(\widehat{\ve{\tau}})}{\sigma^2} = \frac{1}{r}\left(I_{t-1} + \one_{t-1}\one_{t-1}\tr\right), \qquad \text{with} \qquad H^{-1} = r\left(I_{t-1} - \frac{1}{t}\one_{t-1}\one_{t-1}\tr\right),
 $$
@@ -266,7 +268,24 @@ Hint: Same as above hint.
 
 ### Answer
 
-As in part (a), there are two goals at hand: (1) Find what is needed for the numerator of the correction-factor $F$ statistic to have a central $\chi^2$ distribution, and (2) Check that the $F$ statistic of Section 4.2 for the resulting hypothesis is the correction-factor $F$ statistic itself.
+We utilize the following results:
+
+- Example 3 of Chapter 3 (pp. 109--111): For the one-way model with $n_i$ observations on the $i$th group ($n = \sum_i n_i$), Cochran's theorem gives that $\frac{1}{\sigma^2}n\bar{y}_{\cdot\cdot}^2$, $\frac{1}{\sigma^2}\sum_i n_i(\bar{y}_{i\cdot} - \bar{y}_{\cdot\cdot})^2$, and $\frac{1}{\sigma^2}\sum_i\sum_j(y_{ij} - \bar{y}_{i\cdot})^2$ (the correction factor, among-groups, and within-groups lines) are mutually independent, with distributions $\chi^2\left(1, \frac{n}{2\sigma^2}\left[\mu + \frac{1}{n}\sum_i n_i\alpha_i\right]^2\right)$, $\chi^2\left(t - 1, \frac{1}{2\sigma^2}\sum_i n_i\left[\alpha_i - \frac{1}{n}\sum_j n_j\alpha_j\right]^2\right)$, and $\chi^2(n - t)$, resp.
+- Definition of the noncentral $F$ (from Section 3.3): If $u_1 \sim \chi^2(n_1, \lambda)$ and $u_2 \sim \chi^2(n_2)$ are independent, then $(u_1/n_1)/(u_2/n_2) \sim F(n_1, n_2, \lambda)$, which is the central $F$ when $\lambda = 0$.
+- Corollaries 1--2 to Theorem 2.1: Under Models II--VII, the elements of $X\bb$ are estimable, and so is any linear combination of estimable functions.
+- Variance of least squares estimators (from Section 2.6): Under Model II, if $\Lambda\tr\bb$ is estimable, then $\Var(\Lambda\tr\bhat) = \sigma^2\Lambda\tr(X\tr X)^-\Lambda$, so $H \equiv \Lambda\tr(X\tr X)^-\Lambda = \Var(\Lambda\tr\bhat)/\sigma^2$.
+- The $F$ test (from Section 4.2): For $H_0: \ve{\tau} = \bv$, where $\ve{\tau} = \Lambda\tr\bb$ is a vector of $q$ linearly independent estimable functions, the $F$ statistic is $(\widehat{\ve{\tau}} - \bv)\tr H^{-1}(\widehat{\ve{\tau}} - \bv)/(q\widehat{\sigma}^2)$, where $\widehat{\ve{\tau}} = \Lambda\tr\bhat$.
+- Theorem 4.3 (with Lemma 4.1): If $\Lambda_*\tr = D\Lambda\tr$ and $\bv_* = D\bv$ for a nonsingular matrix $D$, then the $F$ statistics for $H_0: \Lambda\tr\bb = \bv$ and $H_0^*: \Lambda_*\tr\bb = \bv_*$ are the same.
+
+Note: In matrix form, this is Example 3 of Chapter 3 with $n_1 = \cdots = n_t = r$ and $\ve{\alpha} = (\mu, \alpha_1, \ldots, \alpha_t)\tr$ in place of $\bb$: $\y = X\ve{\alpha} + \eps$ (Model II, with $\eps \sim N(\zero_n, \sigma^2 I_n)$), where $n = rt$, $X = [\one_n, X_0]$, and $X_0 = \operatorname{diag}(\one_r, \ldots, \one_r)$ ($n \times t$). So $p^* = \rank(X) = t$ and $n - p^* = t(r - 1)$.
+
+Also, we write $\bar{y}_{i\cdot} = (1/r)\sum_j y_{ij}$, $\bar{y}_{\cdot\cdot} = (1/t)\sum_i \bar{y}_{i\cdot}$, $\bar{\alpha} \equiv (1/t)\sum_i \alpha_i$, and
+$$
+\widehat{\sigma}^2 = \frac{1}{t(r - 1)}\sum_{i=1}^t\sum_{j=1}^r (y_{ij} - \bar{y}_{i\cdot})^2
+$$
+for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8. By Example 3, one solution to the normal equations is $\widehat{\ve{\alpha}} = (0, \bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr$. And since $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$, $\Var(\bar{y}_{\cdot\cdot}) = \sigma^2/(rt)$.
+
+Following the hint, there are two goals at hand: (1) Find what is needed for the numerator of the correction-factor $F$ statistic to have a central $\chi^2$ distribution, and (2) Check that the $F$ statistic of Section 4.2 for the resulting hypothesis is the correction-factor $F$ statistic itself.
 
 *(1) When the numerator is central:* The correction-factor line of Example 3 has sum of squares $n\bar{y}_{\cdot\cdot}^2 = rt\bar{y}_{\cdot\cdot}^2$ on 1 degree of freedom, and its $F$ statistic is $F_{CF} \equiv rt\bar{y}_{\cdot\cdot}^2/\widehat{\sigma}^2$. By Example 3 and the definition of the noncentral $F$, $F_{CF} \sim F(1, t(r - 1), \lambda_{CF})$, where
 $$
@@ -274,7 +293,7 @@ $$
 $$
 So $F_{CF}$ has a central $F$ distribution if and only if $\mu + \bar{\alpha} = 0$. In the form $\lam\tr\ve{\alpha} = b$, this reads $\lam\tr\ve{\alpha} = 0$ with $\lam\tr = (1, t^{-1}\one_t\tr)$, which is testable, as $\lam\tr\ve{\alpha} = (1/t)\sum_i(\mu + \alpha_i)$ is estimable (Corollaries 1--2 to Theorem 2.1) and $\lam \neq \zero$.
 
-*(2) The $F$ statistic of Section 4.2:* Here $\widehat{\tau} = \lam\tr\widehat{\ve{\alpha}} = (1/t)\sum_i\bar{y}_{i\cdot} = \bar{y}_{\cdot\cdot}$, and $H = \lam\tr(X\tr X)^-\lam = \Var(\bar{y}_{\cdot\cdot})/\sigma^2 = 1/(rt)$, so the $F$ statistic is $\widehat{\tau}^2/(H\widehat{\sigma}^2) = rt\bar{y}_{\cdot\cdot}^2/\widehat{\sigma}^2 = F_{CF}$.
+*(2) The $F$ statistic of Section 4.2:* Here $\widehat{\tau} = \lam\tr\widehat{\ve{\alpha}} = (1/t)\sum_i\bar{y}_{i\cdot} = \bar{y}_{\cdot\cdot}$, and (from Section 2.6) $H = \lam\tr(X\tr X)^-\lam = \Var(\bar{y}_{\cdot\cdot})/\sigma^2 = 1/(rt)$, so the $F$ statistic is $\widehat{\tau}^2/(H\widehat{\sigma}^2) = rt\bar{y}_{\cdot\cdot}^2/\widehat{\sigma}^2 = F_{CF}$.
 
 *(1) and (2):* Taken together, we may then conclude that the $F$ statistic on the line for the correction factor is the $F$ statistic for testing
 $$
@@ -290,9 +309,22 @@ Obtain "one-at-a-time" $1 - \gamma$ (symmetrical) confidence intervals for the d
 
 ### Answer
 
-In addition to utilizing Corollaries 1--2 to Theorem 2.1 and the variance of least squares estimators (from Section 2.6), both noted above, we utilize:
+We utilize the following results:
 
+- Corollaries 1--2 to Theorem 2.1: Under Models II--VII, the elements of $X\bb$ are estimable, and so is any linear combination of estimable functions.
+- Variance of least squares estimators (from Section 2.6): Under Model II, if $\Lambda\tr\bb$ is estimable, then $\Var(\Lambda\tr\bhat) = \sigma^2\Lambda\tr(X\tr X)^-\Lambda$, so $H \equiv \Lambda\tr(X\tr X)^-\Lambda = \Var(\Lambda\tr\bhat)/\sigma^2$.
 - Theorem 4.1: Suppose that $\y \sim N(X\bb, \sigma^2 I)$ and $\lam\tr\bb$ is estimable, where $\lam \neq \zero$. Let $\tau = \lam\tr\bb$, $\widehat{\tau} = \lam\tr\bhat$, and $h = \lam\tr(X\tr X)^-\lam$. Then $\left[\widehat{\tau} - t_{\gamma_2:\,n-p^*}\widehat{\sigma}\sqrt{h},\ \widehat{\tau} + t_{\gamma_1:\,n-p^*}\widehat{\sigma}\sqrt{h}\right]$ forms a $1 - \gamma$ confidence interval for $\tau$, where $\gamma_1 + \gamma_2 = \gamma$.
+
+Note: In matrix form, $\y = X\ve{\alpha} + \eps$ (Model II, with $\eps \sim N(\zero_n, \sigma^2 I_n)$), where $\ve{\alpha} = (\mu, \alpha_1, \ldots, \alpha_t)\tr$, $n = rt$, and $p^* = \rank(X) = t$, so $n - p^* = t(r - 1)$. (A bare $t$ counts treatments, while $t_{\gamma:\,\nu}$ is the upper $\gamma$ point of $t(\nu)$.)
+
+Also, we write $\bar{y}_{i\cdot} = (1/r)\sum_j y_{ij}$ and
+$$
+\widehat{\sigma}^2 = \frac{1}{t(r - 1)}\sum_{i=1}^t\sum_{j=1}^r (y_{ij} - \bar{y}_{i\cdot})^2
+$$
+for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8. One solution to the normal equations is $\widehat{\ve{\alpha}} = (0, \bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr$ (Example 3 of Chapter 3). And since $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$,
+$$
+\Var(\bar{y}_{i\cdot} - \bar{y}_{j\cdot}) = \frac{2\sigma^2}{r} \quad (i \neq j). \tag{$\ast$}
+$$
 
 We start by noting that each difference $\alpha_i - \alpha_j = (\mu + \alpha_i) - (\mu + \alpha_j)$ is estimable (Corollaries 1--2 to Theorem 2.1), with least squares estimate $\widehat{\tau} = \bar{y}_{i\cdot} - \bar{y}_{j\cdot}$ (from $\widehat{\ve{\alpha}}$). Then, by Section 2.6 and ($\ast$),
 $$
@@ -304,7 +336,7 @@ $$
 $$
 with $\widehat{\sigma}$ the square root of the within-treatments mean square (see the Note).
 
-\newpage 
+\newpage
 
 ## (d)
 
@@ -312,19 +344,25 @@ Use each of the three methods discussed in class (Bonferroni, Scheffé, and Tuke
 
 ### Answer
 
-In addition to the above "known results", we utilize the following:
+We utilize the following results:
 
+- Q2 (c): Each $\alpha_i - \alpha_j$ is estimable, with least squares estimate $\bar{y}_{i\cdot} - \bar{y}_{j\cdot}$ and $h \equiv \lam\tr(X\tr X)^-\lam = \Var(\bar{y}_{i\cdot} - \bar{y}_{j\cdot})/\sigma^2 = 2/r$, where $\lam$ is its coefficient vector.
+- Corollaries 1--2 to Theorem 2.1: Under Models II--VII, the elements of $X\bb$ are estimable, and so is any linear combination of estimable functions.
 - Theorem 4.5 (Bonferroni): If $E_i$ is the event that $\widehat{\tau}_i - t_{\gamma_i/2:\,n-p^*}\widehat{\sigma}\sqrt{h_{ii}} \leq \tau_i \leq \widehat{\tau}_i + t_{\gamma_i/2:\,n-p^*}\widehat{\sigma}\sqrt{h_{ii}}$, for $i = 1, \ldots, q$, then $\Pr\left(\bigcap_{i=1}^q E_i\right) \geq 1 - \sum_{i=1}^q\gamma_i$.
 - Theorem 4.6 (Scheffé): With $q^* = \rank(\Lambda)$, the probability of simultaneous coverage for the intervals $\lam\tr\bhat \pm \left[q^*F_{\gamma:\,q^*,\,n-p^*}\right]^{1/2}\widehat{\sigma}\left[\lam\tr(X\tr X)^-\lam\right]^{1/2}$, for all $\lam\tr \in \R(\Lambda\tr)$, is $1 - \gamma$.
 - Theorem 4.7 (Tukey): If $\psi_1, \ldots, \psi_k$ are linearly independent estimable functions whose least squares estimators satisfy $\Var(\widehat{\psi}_1, \ldots, \widehat{\psi}_k)\tr = \sigma^2c^2 I_k$, then the probability of simultaneous coverage for the $k(k - 1)/2$ intervals $\widehat{\psi}_i - \widehat{\psi}_j \pm q^*_{\gamma:\,k,\,n-p^*}\widehat{\sigma}c$, $1 \leq i < j \leq k$, is $1 - \gamma$. (The subscripted $q^*_{\gamma:\,k,\,\nu}$ is the upper $\gamma$ point of the studentized range, not the rank $q^*$ of Theorem 4.6.)
 
-As in part (c), each $\alpha_i - \alpha_j$ is estimable, with estimate $\bar{y}_{i\cdot} - \bar{y}_{j\cdot}$ and $h = 2/r$, and $n - p^* = t(r - 1)$; there are $q \equiv t(t - 1)/2$ differences in all. There are then three methods to tackle: (1) Bonferroni, (2) Scheffé, and (3) Tukey.
+Note: In matrix form, $\y = X\ve{\alpha} + \eps$ (Model II, with $\eps \sim N(\zero_n, \sigma^2 I_n)$), where $\ve{\alpha} = (\mu, \alpha_1, \ldots, \alpha_t)\tr$, $n = rt$, and $p^* = \rank(X) = t$, so $n - p^* = t(r - 1)$; there are $q \equiv t(t - 1)/2$ differences $\alpha_i - \alpha_j$ in all. (A bare $t$ counts treatments, while $t_{\gamma:\,\nu}$ is the upper $\gamma$ point of $t(\nu)$.)
+
+Also, we write $\bar{y}_{i\cdot} = (1/r)\sum_j y_{ij}$ and $\widehat{\sigma}^2 = \frac{1}{t(r - 1)}\sum_i\sum_j(y_{ij} - \bar{y}_{i\cdot})^2$ for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8. One solution to the normal equations is $\widehat{\ve{\alpha}} = (0, \bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr$ (Example 3 of Chapter 3), where $\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot}$ are independent, each with variance $\sigma^2/r$.
+
+By Q2 (c), each $\alpha_i - \alpha_j$ is estimable, with estimate $\bar{y}_{i\cdot} - \bar{y}_{j\cdot}$ and $h = 2/r$. There are then three methods to tackle: (1) Bonferroni, (2) Scheffé, and (3) Tukey.
 
 *(1) Bonferroni:* Taking $\gamma_i = \gamma/q$ for each of the $q$ differences, Theorem 4.5 gives simultaneous coverage at least $1 - q(\gamma/q) = 1 - \gamma$, with $t$-quantile $t_{\gamma/(2q):\,t(r-1)}$, where $\gamma/(2q) = \gamma/[t(t - 1)]$.
 
-*(2) Scheffé:* Here let $\Lambda\tr$ be the $q \times (t + 1)$ matrix whose rows are the coefficient vectors of the $\alpha_i - \alpha_j$. Its rows for $\alpha_1 - \alpha_j$ ($j = 2, \ldots, t$) are linearly independent (as in part (a)), and every other row is a difference of two of them, as $\alpha_i - \alpha_j = (\alpha_1 - \alpha_j) - (\alpha_1 - \alpha_i)$. So $q^* = \rank(\Lambda) = t - 1$. Theorem 4.6 then gives simultaneous coverage $1 - \gamma$ for the intervals for all $\lam\tr\ve{\alpha}$ with $\lam\tr \in \R(\Lambda\tr)$ (that is, all contrasts $\sum_i c_i\alpha_i$ with $\sum_i c_i = 0$). The pairwise differences are among these, so their intervals have simultaneous coverage at least $1 - \gamma$.
+*(2) Scheffé:* Here let $\Lambda\tr$ be the $q \times (t + 1)$ matrix whose rows are the coefficient vectors of the $\alpha_i - \alpha_j$. Its rows for $\alpha_1 - \alpha_j$ ($j = 2, \ldots, t$) are linearly independent (their coefficients on $\alpha_2, \ldots, \alpha_t$ form $-I_{t-1}$), and every other row is a difference of two of them, as $\alpha_i - \alpha_j = (\alpha_1 - \alpha_j) - (\alpha_1 - \alpha_i)$. So $q^* = \rank(\Lambda) = t - 1$. Theorem 4.6 then gives simultaneous coverage $1 - \gamma$ for the intervals for all $\lam\tr\ve{\alpha}$ with $\lam\tr \in \R(\Lambda\tr)$ (that is, all contrasts $\sum_i c_i\alpha_i$ with $\sum_i c_i = 0$). The pairwise differences are among these, so their intervals have simultaneous coverage at least $1 - \gamma$.
 
-*(3) Tukey:* Take $k = t$ and $\psi_i = \mu + \alpha_i$, which are linearly independent and estimable, with $\widehat{\psi}_i = \bar{y}_{i\cdot}$ and $\Var(\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr = (\sigma^2/r)I_t$, so that $c = 1/\sqrt{r}$. Since $\psi_i - \psi_j = \alpha_i - \alpha_j$, Theorem 4.7 gives intervals for the differences with simultaneous coverage exactly $1 - \gamma$.
+*(3) Tukey:* Take $k = t$ and $\psi_i = \mu + \alpha_i$, which are linearly independent and estimable (Corollaries 1--2 to Theorem 2.1), with $\widehat{\psi}_i = \bar{y}_{i\cdot}$ and $\Var(\bar{y}_{1\cdot}, \ldots, \bar{y}_{t\cdot})\tr = (\sigma^2/r)I_t$, so that $c = 1/\sqrt{r}$. Since $\psi_i - \psi_j = \alpha_i - \alpha_j$, Theorem 4.7 gives intervals for the differences with simultaneous coverage exactly $1 - \gamma$.
 
 *(1)--(3):* Taken together, for all $1 \leq i < j \leq t$, the three sets of intervals are given by
 $$
@@ -336,7 +374,7 @@ $$
 $$
 each with probability of simultaneous coverage at least $1 - \gamma$ (exactly $1 - \gamma$ for Tukey).
 
-\newpage 
+\newpage
 
 ## (e)
 
@@ -344,13 +382,21 @@ For each of the four sets of confidence intervals obtained in parts (b) and (c),
 
 ### Answer
 
-We utilize the following result:
+We utilize the following results:
 
+- Q2 (c): The "one-at-a-time" $1 - \gamma$ intervals are $\bar{y}_{i\cdot} - \bar{y}_{j\cdot} \pm t_{\gamma/2:\,t(r-1)}\,\widehat{\sigma}\sqrt{2/r}$.
+- Q2 (d): The Bonferroni, Scheffé, and Tukey intervals are $\bar{y}_{i\cdot} - \bar{y}_{j\cdot}$ plus or minus $t_{\gamma/[t(t-1)]:\,t(r-1)}\,\widehat{\sigma}\sqrt{2/r}$, $\left[(t - 1)F_{\gamma:\,t-1,\,t(r-1)}\right]^{1/2}\widehat{\sigma}\sqrt{2/r}$, and $q^*_{\gamma:\,t,\,t(r-1)}\,\widehat{\sigma}/\sqrt{r}$, resp.
 - Unbiasedness of $\widehat{\sigma}^2$ (from Section 2.8): Under Model II, $\E(\widehat{\sigma}^2) = \sigma^2$.
 
-Note: The four sets of intervals are those of parts (c) and (d) (the "(b) and (c)" in the question appears to be a typo).
+Note: The four sets of intervals are those of parts (c) and (d) (the "(b) and (c)" in the question appears to be a typo). The model is Model II (in matrix form, $\y = X\ve{\alpha} + \eps$ with $\eps \sim N(\zero_n, \sigma^2 I_n)$). (A bare $t$ counts treatments, while $t_{\gamma:\,\nu}$ and $q^*_{\gamma:\,t,\,\nu}$ are the upper $\gamma$ points of $t(\nu)$ and of the studentized range, resp.)
 
-We start by writing all four sets of intervals in a common form. Since $q^*_{\gamma:\,t,\,t(r-1)}\widehat{\sigma}/\sqrt{r} = \left(q^*_{\gamma:\,t,\,t(r-1)}/\sqrt{2}\right)\widehat{\sigma}\sqrt{2/r}$, each interval in (Q2 (c)) and (Q2 (d)) is $\bar{y}_{i\cdot} - \bar{y}_{j\cdot} \pm \kappa\widehat{\sigma}\sqrt{2/r}$, where
+Also, we write $\bar{y}_{i\cdot} = (1/r)\sum_j y_{ij}$ and
+$$
+\widehat{\sigma}^2 = \frac{1}{t(r - 1)}\sum_{i=1}^t\sum_{j=1}^r (y_{ij} - \bar{y}_{i\cdot})^2
+$$
+for the within-treatments mean square, which is the $\widehat{\sigma}^2$ of Section 2.8.
+
+We start by writing all four sets of intervals in a common form. Since $q^*_{\gamma:\,t,\,t(r-1)}\widehat{\sigma}/\sqrt{r} = \left(q^*_{\gamma:\,t,\,t(r-1)}/\sqrt{2}\right)\widehat{\sigma}\sqrt{2/r}$, each interval in Q2 (c) and Q2 (d) is $\bar{y}_{i\cdot} - \bar{y}_{j\cdot} \pm \kappa\widehat{\sigma}\sqrt{2/r}$, where
 $$
 \kappa = t_{\gamma/2:\,t(r-1)}, \quad t_{\gamma/[t(t-1)]:\,t(r-1)}, \quad \left[(t - 1)F_{\gamma:\,t-1,\,t(r-1)}\right]^{1/2}, \quad \text{and} \quad q^*_{\gamma:\,t,\,t(r-1)}/\sqrt{2} \tag{Q2 (e)}
 $$
@@ -368,7 +414,7 @@ $$
 \end{cases}
 $$
 
-\newpage 
+\newpage
 
 ## (f)
 
@@ -376,7 +422,13 @@ Compute $[\E(L^2)]^{1/2}$ for each of the four sets of confidence intervals, tak
 
 ### Answer
 
-Here the error degrees of freedom are $t(r - 1) = 24$, there are $q = 28$ differences, and $\sqrt{8/r} = \sqrt{2}$. So by part (e), $[\E(L^2)]^{1/2} = \sqrt{8\kappa^2\sigma^2/r} = \sqrt{2}\,\kappa\,\sigma$, with $\kappa$ as in (Q2 (e)). We find the critical values in R:
+We utilize the following result:
+
+- Q2 (e): For each of the four sets of intervals, $\E(L^2) = 8\kappa^2\sigma^2/r$, where $\kappa = t_{\gamma/2:\,t(r-1)}$, $t_{\gamma/[t(t-1)]:\,t(r-1)}$, $\left[(t - 1)F_{\gamma:\,t-1,\,t(r-1)}\right]^{1/2}$, and $q^*_{\gamma:\,t,\,t(r-1)}/\sqrt{2}$ for the one-at-a-time, Bonferroni, Scheffé, and Tukey intervals, resp.
+
+Note: Here the error degrees of freedom are $t(r - 1) = 24$, there are $q = t(t - 1)/2 = 28$ differences, and $\sqrt{8/r} = \sqrt{2}$. (A bare $t$ counts treatments, while $t_{\gamma:\,\nu}$ and $q^*_{\gamma:\,t,\,\nu}$ are the upper $\gamma$ points of $t(\nu)$ and of the studentized range, resp.)
+
+By Q2 (e), $[\E(L^2)]^{1/2} = \sqrt{8\kappa^2\sigma^2/r} = \sqrt{2}\,\kappa\,\sigma$, with $\kappa$ as in Q2 (e). We find the critical values in R:
 
 ```{r q2f}
 t <- 8; r <- 4; gam <- 0.05
@@ -425,7 +477,7 @@ We start by identifying $X\tr X$. Since $\one_n\tr(\ve{x} - \overline{x}\one_n) 
 $$
 X\tr X = \begin{pmatrix} n & 0 \\ 0 & S_{xx} \end{pmatrix} \qquad \text{and} \qquad X\tr\y = \begin{pmatrix} \sum_i y_i \\ \sum_i(x_i - \overline{x})y_i \end{pmatrix},
 $$
-where $S_{xx} \equiv \sum_i(x_i - \overline{x})^2 > 0$ (since $x_j \neq \overline{x}$ for some $j$, as specified). 
+where $S_{xx} \equiv \sum_i(x_i - \overline{x})^2 > 0$ (since $x_j \neq \overline{x}$ for some $j$, as specified).
 
 We then know that $X\tr X$ is nonsingular and $p^* = p = 2$ (with $n - p^* = n - 2 \geq 1$, as $n > 2$). It then follows that
 $$
@@ -441,19 +493,19 @@ Next, by Corollary 3 to Theorem 2.1, $\ve{\theta} = I_2\tr\ve{\theta}$ is a vect
 $$
 H = (X\tr X)^{-1} = \begin{pmatrix} 1/n & 0 \\ 0 & 1/S_{xx} \end{pmatrix}, \qquad H^{-1} = \begin{pmatrix} n & 0 \\ 0 & S_{xx} \end{pmatrix}.
 $$
-By Theorem 4.2, the $1 - \gamma$ confidence set may be expressed as 
+By Theorem 4.2, the $1 - \gamma$ confidence set may be expressed as
 $$
 \left\{\ve{\theta} = (\delta, \beta)\tr : n(\delta - \overline{y})^2 + S_{xx}(\beta - \widehat{\beta})^2 \leq 2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2\right\},
 $$
-(noting that there is no cross term, as $H$ is diagonal). 
+(noting that there is no cross term, as $H$ is diagonal).
 
 We then conclude that the boundary of this set is the ellipse
 $$
 n(\delta - \overline{y})^2 + S_{xx}(\beta - \widehat{\beta})^2 = 2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2, \tag{Q3}
 $$
-centered at $(\overline{y}, \widehat{\beta})$. 
+centered at $(\overline{y}, \widehat{\beta})$.
 
-Dividing both sides by $2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2$, we then have the ellipse in standard form: 
+Dividing both sides by $2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2$, we then have the ellipse in standard form:
 $$
 \frac{(\delta - \overline{y})^2}{a^2} + \frac{(\beta - \widehat{\beta})^2}{b^2} = 1, \qquad \text{where} \quad a^2 \equiv \frac{2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2}{n} \quad \text{and} \quad b^2 \equiv \frac{2F_{\gamma:\,2,\,n-2}\,\widehat{\sigma}^2}{S_{xx}}.
 $$

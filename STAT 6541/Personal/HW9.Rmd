@@ -1,0 +1,272 @@
+---
+title: "HW9"
+author: "Sam Olson"
+output: pdf_document
+header-includes:
+  - \newcommand{\IN}{\mathrm{I\!N}}
+  - \newcommand{\IR}{\mathrm{I\!R}}
+---
+
+# Q1: 5.1
+
+Verify that if $\mu_1$ and $\mu_2$ are finite measures on $(\Omega_1, \mathcal{F}_1)$ and $(\Omega_2, \mathcal{F}_2)$, respectively, then $\mu_{12}(\cdot)$ and $\mu_{21}(\cdot)$, defined by (1.4) and (1.5), respectively, are measures on $(\Omega_1 \times \Omega_2, \mathcal{F}_1 \times \mathcal{F}_2)$.
+
+(**Hint:** Use the MCT.)
+
+## Answer
+
+Recall (1.4) and (1.5) from the text: For $A \in \mathcal{F}_1 \times \mathcal{F}_2$,
+
+$$
+\mu_{12}(A) = \int_{\Omega_1} \mu_2(A_{1\omega_1})\, \mu_1(d\omega_1), \quad \text{and} \tag{1.4} 
+$$
+
+$$
+\mu_{21}(A) = \int_{\Omega_2} \mu_1(A_{2\omega_2})\, \mu_2(d\omega_2). \tag{1.5}
+$$
+
+We utilize the following results:
+
+- Definition 5.1.2(a) (sections): for $A \in \mathcal{F}_1 \times \mathcal{F}_2$, $A_{1\omega_1} \equiv \{\omega_2 \in \Omega_2 : (\omega_1, \omega_2) \in A\}$ and $A_{2\omega_2} \equiv \{\omega_1 \in \Omega_1 : (\omega_1, \omega_2) \in A\}$.
+- Proposition 5.1.1(i): for $A \in \mathcal{F}_1 \times \mathcal{F}_2$, $A_{1\omega_1} \in \mathcal{F}_2$ for every $\omega_1 \in \Omega_1$, and $A_{2\omega_2} \in \mathcal{F}_1$ for every $\omega_2 \in \Omega_2$.
+- Theorem 5.1.2(i): for $A \in \mathcal{F}_1 \times \mathcal{F}_2$, $\omega_1 \mapsto \mu_2(A_{1\omega_1})$ is $\mathcal{F}_1$-measurable and $\omega_2 \mapsto \mu_1(A_{2\omega_2})$ is $\mathcal{F}_2$-measurable.
+- Corollary 2.3.5 (from the MCT): $\int \big( \sum_{n=1}^\infty h_n \big)\, d\mu = \sum_{n=1}^\infty \int h_n \, d\mu$ for nonnegative measurable $\{h_n\}_{n \ge 1}$.
+
+*Proof.* By Theorem 5.1.2(i), the integrands in (1.4) and (1.5) are nonnegative and measurable, so $\mu_{12}$ and $\mu_{21}$ are well-defined set functions on $\mathcal{F}_1 \times \mathcal{F}_2$ with values in $[0, \infty]$.
+
+**$\mu_{12}$ is a measure:** Clearly $\mu_{12} \ge 0$, and $\mu_{12}(\emptyset) = 0$, since $\emptyset_{1\omega_1} = \emptyset$ for every $\omega_1 \in \Omega_1$. For countable additivity, let $A_1, A_2, \ldots \in \mathcal{F}_1 \times \mathcal{F}_2$ be disjoint, and write $A \equiv \bigcup_{n \ge 1} A_n$. Let $\omega_1 \in \Omega_1$ be given. Then
+$$
+\omega_2 \in A_{1\omega_1} \iff (\omega_1, \omega_2) \in A_n \text{ for some } n \iff \omega_2 \in (A_n)_{1\omega_1} \text{ for some } n,
+$$
+so $A_{1\omega_1} = \bigcup_{n \ge 1} (A_n)_{1\omega_1}$. These sections lie in $\mathcal{F}_2$ (Proposition 5.1.1(i)) and are disjoint: If $\omega_2 \in (A_n)_{1\omega_1} \cap (A_k)_{1\omega_1}$ with $n \neq k$, then $(\omega_1, \omega_2) \in A_n \cap A_k = \emptyset$. So, by countable additivity of $\mu_2$,
+$$
+\mu_2(A_{1\omega_1}) = \sum_{n=1}^\infty \mu_2\big((A_n)_{1\omega_1}\big).
+$$
+Since $\omega_1$ was arbitrary, this holds on all of $\Omega_1$. Each $\omega_1 \mapsto \mu_2\big((A_n)_{1\omega_1}\big)$ is nonnegative and $\mathcal{F}_1$-measurable (Theorem 5.1.2(i)), so integrating over $\Omega_1$ and applying Corollary 2.3.5,
+$$
+\mu_{12}(A) = \int_{\Omega_1} \sum_{n=1}^\infty \mu_2\big((A_n)_{1\omega_1}\big)\, \mu_1(d\omega_1) = \sum_{n=1}^\infty \int_{\Omega_1} \mu_2\big((A_n)_{1\omega_1}\big)\, \mu_1(d\omega_1) = \sum_{n=1}^\infty \mu_{12}(A_n).
+$$
+
+**$\mu_{21}$ is a measure:** The same argument, with the roles of $(\Omega_1, \mathcal{F}_1, \mu_1)$ and $(\Omega_2, \mathcal{F}_2, \mu_2)$ exchanged and $\omega_2$-sections in place of $\omega_1$-sections, shows that $\mu_{21}$ is a measure. (Pardon the short-hand here; we would make the argument verbatim but using $\mu_{21}$.) //
+
+# Q2: 5.6
+
+Let $(\Omega, \mathcal{F}, \mu)$ be a $\sigma$-finite measure space and $f$ be a nonnegative measurable function. Then, $\int_\Omega f \, d\mu = \int_{[0,\infty)} \mu(\{f \ge t\})\, dt$.
+
+(**Hint:** Consider the product space of $(\Omega, \mathcal{F}, \mu)$ with $(\mathbb{R}_+, \mathcal{B}(\mathbb{R}_+), m)$ and apply Tonelli's theorem to the function $g(\omega, t) = I(f(\omega) \ge t)$, after showing that $g$ is $\mathcal{F} \times \mathcal{B}(\mathbb{R}_+)$-measurable.)
+
+## Answer
+
+We utilize the following results:
+
+- Definition 5.1.1(c) (product $\sigma$-algebra): $\mathcal{F}_1 \times \mathcal{F}_2 \equiv \sigma\langle \mathcal{C} \rangle$, where $\mathcal{C} \equiv \{A_1 \times A_2 : A_1 \in \mathcal{F}_1, A_2 \in \mathcal{F}_2\}$ is the class of measurable rectangles.
+- Definition 5.1.2(a) (sections; see Q1).
+- Theorem 5.2.1 (Tonelli's theorem): if $(\Omega_i, \mathcal{F}_i, \mu_i)$, $i = 1, 2$, are $\sigma$-finite and $h : \Omega_1 \times \Omega_2 \to \mathbb{R}_+$ is $\mathcal{F}_1 \times \mathcal{F}_2$-measurable, then $\omega_1 \mapsto \int_{\Omega_2} h(\omega_1, \omega_2)\, \mu_2(d\omega_2)$ is $\mathcal{F}_1$-measurable, $\omega_2 \mapsto \int_{\Omega_1} h(\omega_1, \omega_2)\, \mu_1(d\omega_1)$ is $\mathcal{F}_2$-measurable, and $\int h \, d(\mu_1 \times \mu_2) = \int_{\Omega_1} \big[ \int_{\Omega_2} h \, d\mu_2 \big] d\mu_1 = \int_{\Omega_2} \big[ \int_{\Omega_1} h \, d\mu_1 \big] d\mu_2$ (2.5).
+
+*Proof.* Following the hint, write $\mathbb{R}_+ \equiv [0, \infty)$, let $m$ be Lebesgue measure on $(\mathbb{R}_+, \mathcal{B}(\mathbb{R}_+))$, and define
+$$
+A \equiv \{(\omega, t) \in \Omega \times \mathbb{R}_+ : f(\omega) \ge t\},
+$$
+so that $g = I_A$. Both $\mu$ and $m$ are $\sigma$-finite ($m$ since $\mathbb{R}_+ = \bigcup_{n \ge 1} [n-1, n)$).
+
+**$g$ is $\mathcal{F} \times \mathcal{B}(\mathbb{R}_+)$-measurable:** It suffices to show that $A \in \mathcal{F} \times \mathcal{B}(\mathbb{R}_+)$. Let $(\omega, t) \in \Omega \times \mathbb{R}_+$ be given. If $f(\omega) < t$, then $f(\omega)$ is finite, so there exists a rational $q$ with $f(\omega) < q < t$, and $q > 0$ since $f \ge 0$. Conversely, $f(\omega) < q < t$ implies $f(\omega) < t$. Hence
+$$
+A^c = \bigcup_{q \in \mathbb{Q},\ q > 0} \Big( \{\omega : f(\omega) < q\} \times (q, \infty) \Big).
+$$
+Each set in this union is a measurable rectangle, since $\{f < q\} \in \mathcal{F}$, as $f$ is measurable, and $(q, \infty) \in \mathcal{B}(\mathbb{R}_+)$. So $A^c$, a countable union of members of $\mathcal{C}$, lies in $\mathcal{F} \times \mathcal{B}(\mathbb{R}_+)$, and thus so does $A$. Hence $g = I_A$ is nonnegative and $\mathcal{F} \times \mathcal{B}(\mathbb{R}_+)$-measurable.
+
+**The sectional integrals:** Let $\omega \in \Omega$ be given. The section $A_{1\omega} = \{t \in \mathbb{R}_+ : t \le f(\omega)\}$ is $[0, f(\omega)]$ if $f(\omega) < \infty$, and $\mathbb{R}_+$ if $f(\omega) = \infty$. In either case,
+$$
+g_1(\omega) \equiv \int_{\mathbb{R}_+} g(\omega, t)\, m(dt) = m(A_{1\omega}) = f(\omega).
+$$
+Likewise, for $t \in \mathbb{R}_+$, the section $A_{2t} = \{\omega : f(\omega) \ge t\}$, so
+$$
+g_2(t) \equiv \int_\Omega g(\omega, t)\, \mu(d\omega) = \mu(A_{2t}) = \mu(\{f \ge t\}).
+$$
+Putting this all together, Tonelli's theorem gives
+$$
+\int_\Omega f \, d\mu = \int_\Omega g_1 \, d\mu = \int_{\mathbb{R}_+} g_2 \, dm = \int_{[0,\infty)} \mu(\{f \ge t\})\, dt. \quad //
+$$
+
+\newpage
+
+# Q3: 5.10
+
+Show that $I \equiv \int_0^\infty e^{-x^2/2}\, dx = \sqrt{\frac{\pi}{2}}$.
+
+(**Hint:** By Tonelli's theorem, $I^2 = \int_0^\infty \int_0^\infty e^{-\frac{(x^2+y^2)}{2}}\, dx\, dy$. Now use the change of variables $x = r\cos\theta$, $y = r\sin\theta$, $0 < r < \infty$, $0 < \theta < \frac{\pi}{2}$.)
+
+## Answer
+
+We utilize the following results:
+
+- Theorem 5.2.1 (Tonelli's theorem; see Q2).
+- Theorem 5.1.2(iii) (product measure): for $\sigma$-finite $\mu_1, \mu_2$, $\mu_1 \times \mu_2$ is the unique measure on $\mathcal{F}_1 \times \mathcal{F}_2$ with $(\mu_1 \times \mu_2)(A_1 \times A_2) = \mu_1(A_1)\mu_2(A_2)$ for all $A_1 \in \mathcal{F}_1$, $A_2 \in \mathcal{F}_2$.
+- Corollary 2.3.3: Proposition 2.3.1 holds for nonnegative measurable functions; in particular, $\int (\alpha f + \beta g)\, d\mu = \alpha \int f \, d\mu + \beta \int g \, d\mu$ for $\alpha, \beta \ge 0$, and $f \ge g$ a.e. $(\mu)$ implies $\int f \, d\mu \ge \int g \, d\mu$.
+- Proposition 2.1.1(ii): if $T_1$ is $\langle \mathcal{F}_1, \mathcal{F}_2 \rangle$-measurable and $T_2$ is $\langle \mathcal{F}_2, \mathcal{F}_3 \rangle$-measurable, then $T_2 \circ T_1$ is $\langle \mathcal{F}_1, \mathcal{F}_3 \rangle$-measurable.
+- Remark 5.3.1: the product of Lebesgue measure on $\mathbb{R}$ with itself extends to Lebesgue measure $m^{(2)}$ on $\mathbb{R}^2$.
+- Change of variables on $\mathbb{R}^2$ (polar coordinates): $T(r, \theta) \equiv (r\cos\theta, r\sin\theta)$ maps $U \equiv (0, \infty) \times (0, \frac{\pi}{2})$ one-to-one onto $(0, \infty)^2$ and is continuously differentiable, so for nonnegative Borel $k$, $\int_{(0,\infty)^2} k \, dm^{(2)} = \int_U k(T(r, \theta))\, |J(r, \theta)|\, dm^{(2)}(r, \theta)$, where $J$ is the Jacobian determinant of $T$.
+
+*Proof.* Write $m$ for Lebesgue measure on $\mathbb{R}_+ \equiv [0, \infty)$ and $u(x) \equiv e^{-x^2/2}$, so that $I = \int_{\mathbb{R}_+} u \, dm$. Note that $I < \infty$: Since $(x - 1)^2 \ge 0$, $x^2/2 \ge x - 1/2$, so $u(x) \le e^{1/2} e^{-x}$, and by Corollary 2.3.3, $I \le e^{1/2} \int_0^\infty e^{-x}\, dx = e^{1/2}$.
+
+**$I^2$ as a double integral:** The coordinate map $(x, y) \mapsto x$ pulls $B \in \mathcal{B}(\mathbb{R}_+)$ back to the rectangle $B \times \mathbb{R}_+$, so $u(x)$ is $\mathcal{B}(\mathbb{R}_+) \times \mathcal{B}(\mathbb{R}_+)$-measurable by Proposition 2.1.1(ii); likewise $u(y)$. So $u(x)u(y)$, a product of measurable functions, is nonnegative and measurable. Since $m$ is $\sigma$-finite, Tonelli's theorem and Corollary 2.3.3 (with the constants $u(x)$, then $I$) give
+$$
+\int_{\mathbb{R}_+^2} e^{-(x^2+y^2)/2}\, d(m \times m) = \int_{\mathbb{R}_+} u(x) \left[ \int_{\mathbb{R}_+} u(y)\, m(dy) \right] m(dx) = \int_{\mathbb{R}_+} u(x)\, I \, m(dx) = I^2.
+$$
+
+**Polar coordinates:** By Theorem 5.1.2(iii), the axes $\{0\} \times \mathbb{R}_+$ and $\mathbb{R}_+ \times \{0\}$ are $(m \times m)$-null, as $m(\{0\}) = 0$. So the double integral is unchanged over $(0, \infty)^2$, where $m \times m$ agrees with $m^{(2)}$ (Remark 5.3.1). Following the hint, take $x = r\cos\theta$ and $y = r\sin\theta$ on $U$. Then $x^2 + y^2 = r^2$ and
+$$
+J(r, \theta) = \det \begin{pmatrix} \partial x/\partial r & \partial x/\partial \theta \\ \partial y/\partial r & \partial y/\partial \theta \end{pmatrix} = \det \begin{pmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{pmatrix} = r\cos^2\theta + r\sin^2\theta = r.
+$$
+So, by the change of variables formula and Tonelli's theorem once more,
+$$
+I^2 = \int_U e^{-r^2/2}\, r \, d(m \times m)(r, \theta) = \int_0^{\pi/2} \left[ \int_0^\infty r e^{-r^2/2}\, dr \right] d\theta = \int_0^{\pi/2} \Big[ -e^{-r^2/2} \Big]_{r=0}^{\infty}\, d\theta = \frac{\pi}{2}.
+$$
+Since $I \ge 0$, $I = \sqrt{\pi/2}$. //
+
+\newpage
+
+# Q4: 5.11
+
+Let $\mu$ be a finite measure on $(\mathbb{R}, \mathcal{B}(\mathbb{R}))$. Let $f, g : \mathbb{R} \to \mathbb{R}_+$ be nondecreasing. Show that
+$$
+\mu(\mathbb{R}) \int fg \, d\mu \ge \left( \int f \, d\mu \right) \left( \int g \, d\mu \right).
+$$
+
+(**Hint:** Consider $h(x_1, x_2) = \big(f(x_1) - f(x_2)\big)\big(g(x_1) - g(x_2)\big)$ on $\mathbb{R}^2$ and integrate w.r.t. $\mu \times \mu$.)
+
+## Answer
+
+We utilize the following results:
+
+- Theorem 5.2.1 (Tonelli's theorem; see Q2), and Corollary 2.3.3 and Proposition 2.1.1(ii) (see Q3).
+- Proposition 2.1.1(i): if $\mathcal{F}_2 = \sigma\langle \mathcal{A} \rangle$ and $T^{-1}(A) \in \mathcal{F}_1$ for all $A \in \mathcal{A}$, then $T$ is $\langle \mathcal{F}_1, \mathcal{F}_2 \rangle$-measurable.
+- Theorem 2.3.4 (monotone convergence theorem, MCT): for nonnegative measurable $f_n \uparrow f$, $\int f_n \, d\mu \uparrow \int f \, d\mu$.
+
+*Proof.* ($f$ is Borel measurable by Proposition 2.1.1(i), with the generating class $\{(-\infty, a] : a \in \mathbb{R}\}$, since monotonicity makes each $\{f \le a\}$ one of $\emptyset$, $\mathbb{R}$, $(-\infty, c)$ or $(-\infty, c]$; likewise $g$.) We first take $f$ and $g$ bounded, so that every integral below is finite, and then truncate.
+
+**Bounded $f, g$:** Suppose $f, g \le M$ for some $M < \infty$, and work on $(\mathbb{R}^2, \mathcal{B}(\mathbb{R}) \times \mathcal{B}(\mathbb{R}), \mu \times \mu)$, where $\mu$ is $\sigma$-finite, being finite. Functions of $x_1$ alone or of $x_2$ alone are measurable as in Q3, and so are their sums and products; in particular, $h$ is measurable. Since $f$ and $g$ are nondecreasing, the two factors of $h$ share a sign (both $\ge 0$ if $x_1 \ge x_2$, both $\le 0$ if $x_1 \le x_2$), so $h \ge 0$. Expanding $h$ and moving its negative terms to the left side,
+$$
+h(x_1, x_2) + f(x_1)g(x_2) + f(x_2)g(x_1) = f(x_1)g(x_1) + f(x_2)g(x_2), \tag{1}
+$$
+an identity between sums of nonnegative measurable functions. We integrate each term of (1) w.r.t. $\mu \times \mu$ by Tonelli's theorem, pulling out constants with Corollary 2.3.3. For $f(x_1)g(x_1)$, the inner integral over $x_2$ is $f(x_1)g(x_1)\,\mu(\mathbb{R})$; for $f(x_1)g(x_2)$, it is $f(x_1) \int g \, d\mu$. So
+$$
+\int f(x_1)g(x_1)\, d(\mu \times \mu) = \mu(\mathbb{R}) \int fg \, d\mu \quad \text{and} \quad \int f(x_1)g(x_2)\, d(\mu \times \mu) = \left( \int f \, d\mu \right) \left( \int g \, d\mu \right),
+$$
+and the same holds with $x_1$ and $x_2$ exchanged, integrating over $x_1$ first. Each of these is at most $M^2 \mu(\mathbb{R})^2 < \infty$. Integrating (1) with Corollary 2.3.3 then gives
+$$
+\int h \, d(\mu \times \mu) + 2 \left( \int f \, d\mu \right) \left( \int g \, d\mu \right) = 2\mu(\mathbb{R}) \int fg \, d\mu.
+$$
+Since $h \ge 0$, so is $\int h \, d(\mu \times \mu)$, and subtracting the finite term $2 \left( \int f \, d\mu \right) \left( \int g \, d\mu \right)$ gives the inequality for bounded $f, g$.
+
+**General $f, g$:** For $n \ge 1$, define $f_n \equiv \min\{f, n\}$ and $g_n \equiv \min\{g, n\}$. These are again nondecreasing and $\mathbb{R}_+$-valued, and bounded by $n$, so by the bounded case,
+$$
+\mu(\mathbb{R}) \int f_n g_n \, d\mu \ge \left( \int f_n \, d\mu \right) \left( \int g_n \, d\mu \right).
+$$
+As $n \to \infty$, $f_n \uparrow f$, $g_n \uparrow g$, and $f_n g_n \uparrow fg$, so by the MCT, $\int f_n \, d\mu \uparrow \int f \, d\mu$, $\int g_n \, d\mu \uparrow \int g \, d\mu$, and $\int f_n g_n \, d\mu \uparrow \int fg \, d\mu$. Letting $n \to \infty$ on both sides (a product of nondecreasing sequences in $[0, \infty)$ converges to the product of their limits, with $0 \cdot \infty = 0$),
+$$
+\mu(\mathbb{R}) \int fg \, d\mu \ge \left( \int f \, d\mu \right) \left( \int g \, d\mu \right). \quad //
+$$
+
+# Q5: Extra A
+
+Consider the following measure spaces
+$$
+(\Omega_i = \IN,\ \mathcal{F}_i = \mathcal{P}(\IN),\ \mu_i = \text{counting measure}), \quad i = 1, 2.
+$$
+Define $f : (\Omega_1 \times \Omega_2) \to \IR$ as
+$$
+f(\omega_1, \omega_2) = \mathbf{I}_{\{(n,n) :\, n \in \IN\}}(\omega_1, \omega_2) - \mathbf{I}_{\{(n,n+1) :\, n \in \IN\}}(\omega_1, \omega_2).
+$$
+Then,
+
+## Answer
+
+Note: We take $\IN = \{1, 2, \ldots\}$.
+
+We utilize the following results:
+
+- Definitions 5.1.1(c) and 5.1.2(a) (see Q2 and Q1).
+- Theorem 5.1.2(iii) and Corollary 2.3.3 (see Q3).
+- $L^1(\mu)$ (Section 2.5): the measurable $f$ with $\int |f| \, d\mu < \infty$; for these, $\int f \, d\mu = \int f^+ \, d\mu - \int f^- \, d\mu$.
+
+Write $D_1 \equiv \{(n, n) : n \in \IN\}$ and $D_2 \equiv \{(n, n+1) : n \in \IN\}$, so that $f = \mathbf{I}_{D_1} - \mathbf{I}_{D_2}$. Note that $D_1 \cap D_2 = \emptyset$, as $(n, n) = (k, k+1)$ would force $n = k$ and $n = k + 1$. Also, each $\mu_i$ is $\sigma$-finite, as $\IN = \bigcup_{n \ge 1} \{n\}$ with $\mu_i(\{n\}) = 1$, so $\mu_1 \times \mu_2$ is well defined (Theorem 5.1.2(iii)).
+
+## (i)
+
+Prove $\mathcal{F}_1 \times \mathcal{F}_2 = \mathcal{P}(\IN \times \IN)$.
+
+### Answer
+
+*Proof.* ($\subset$) $\mathcal{F}_1 \times \mathcal{F}_2$ is a $\sigma$-algebra on $\IN \times \IN$, so each of its members is a subset of $\IN \times \IN$.
+
+($\supset$) Let $D \in \mathcal{P}(\IN \times \IN)$ be given. For each $(a, b) \in D$, $\{(a, b)\} = \{a\} \times \{b\}$ is a measurable rectangle, as $\{a\}, \{b\} \in \mathcal{P}(\IN)$, so $\{(a, b)\} \in \mathcal{F}_1 \times \mathcal{F}_2$. Since $\IN \times \IN$ is countable, so is $D$, and
+$$
+D = \bigcup_{(a, b) \in D} \{(a, b)\}
+$$
+is a countable union of members of $\mathcal{F}_1 \times \mathcal{F}_2$. Hence $D \in \mathcal{F}_1 \times \mathcal{F}_2$ (trivially so if $D = \emptyset$).
+
+Combining both containments, $\mathcal{F}_1 \times \mathcal{F}_2 = \mathcal{P}(\IN \times \IN)$. //
+
+## (ii)
+
+Is $f$ a $\mathcal{F}_1 \times \mathcal{F}_2$ measurable function?
+
+### Answer
+
+Yes.
+
+*Proof.* For every $B \in \mathcal{B}(\IR)$, $f^{-1}(B) \subset \IN \times \IN$, so $f^{-1}(B) \in \mathcal{F}_1 \times \mathcal{F}_2$ by (i). //
+
+\newpage 
+
+## (iii)
+
+Is $f$ integrable w.r.t $\mu_1 \times \mu_2$?
+
+### Answer
+
+No; $\int |f| \, d(\mu_1 \times \mu_2) = \infty$.
+
+*Proof.* Since $D_1 \cap D_2 = \emptyset$, $|f| = \mathbf{I}_{D_1} + \mathbf{I}_{D_2}$. By Theorem 5.1.2(iii), $(\mu_1 \times \mu_2)(\{(n, n)\}) = \mu_1(\{n\})\mu_2(\{n\}) = 1$ for each $n$, so by countable additivity,
+$$
+(\mu_1 \times \mu_2)(D_1) = \sum_{n=1}^\infty (\mu_1 \times \mu_2)(\{(n, n)\}) = \sum_{n=1}^\infty 1 = \infty,
+$$
+and likewise $(\mu_1 \times \mu_2)(D_2) = \sum_{n=1}^\infty \mu_1(\{n\})\mu_2(\{n+1\}) = \infty$. Thus, by Corollary 2.3.3,
+$$
+\int |f| \, d(\mu_1 \times \mu_2) = (\mu_1 \times \mu_2)(D_1) + (\mu_1 \times \mu_2)(D_2) = \infty,
+$$
+and $f \notin L^1(\mu_1 \times \mu_2)$. //
+
+## (iv)
+
+Compute the two iterated integrals:
+$$
+\int_{\Omega_1} \left[ \int_{\Omega_2} f(\omega_1, \omega_2)\, d\mu_2(\omega_2) \right] d\mu_1(\omega_1), \qquad \int_{\Omega_2} \left[ \int_{\Omega_1} f(\omega_1, \omega_2)\, d\mu_1(\omega_1) \right] d\mu_2(\omega_2)
+$$
+
+### Answer
+
+The first iterated integral is 0, and the second is 1.
+
+By Definition 5.1.2(a), the sections of $D_1$ and $D_2$ are
+$$
+(D_1)_{1\omega_1} = \{\omega_1\}, \quad (D_2)_{1\omega_1} = \{\omega_1 + 1\}, \quad (D_1)_{2\omega_2} = \{\omega_2\}, \quad (D_2)_{2\omega_2} = \{\omega_2 - 1\} \cap \IN,
+$$
+so that $f(\omega_1, \cdot) = \mathbf{I}_{(D_1)_{1\omega_1}} - \mathbf{I}_{(D_2)_{1\omega_1}}$ and $f(\cdot, \omega_2) = \mathbf{I}_{(D_1)_{2\omega_2}} - \mathbf{I}_{(D_2)_{2\omega_2}}$.
+
+*Proof.* **Inner integrals over $\omega_2$:** Let $\omega_1 \in \IN$ be given. The section $f(\omega_1, \cdot) = \mathbf{I}_{\{\omega_1\}} - \mathbf{I}_{\{\omega_1 + 1\}}$ has positive part $\mathbf{I}_{\{\omega_1\}}$ and negative part $\mathbf{I}_{\{\omega_1 + 1\}}$, each with $\mu_2$-integral 1. So $f(\omega_1, \cdot) \in L^1(\mu_2)$ and
+$$
+\int_{\Omega_2} f(\omega_1, \omega_2)\, d\mu_2(\omega_2) = \mu_2(\{\omega_1\}) - \mu_2(\{\omega_1 + 1\}) = 1 - 1 = 0.
+$$
+
+**Inner integrals over $\omega_1$:** Let $\omega_2 \in \IN$ be given. If $\omega_2 \ge 2$, then $f(\cdot, \omega_2) = \mathbf{I}_{\{\omega_2\}} - \mathbf{I}_{\{\omega_2 - 1\}}$, and as above, its $\mu_1$-integral is $1 - 1 = 0$. If $\omega_2 = 1$, then $(D_2)_{2\omega_2} = \emptyset$, so $f(\cdot, 1) = \mathbf{I}_{\{1\}}$, with $\mu_1$-integral $\mu_1(\{1\}) = 1$. In either case,
+$$
+\int_{\Omega_1} f(\omega_1, \omega_2)\, d\mu_1(\omega_1) = \mathbf{I}_{\{1\}}(\omega_2).
+$$
+
+Putting this all together,
+$$
+\int_{\Omega_1} \left[ \int_{\Omega_2} f \, d\mu_2 \right] d\mu_1 = \int_{\Omega_1} 0 \, d\mu_1 = 0 \quad \text{and} \quad \int_{\Omega_2} \left[ \int_{\Omega_1} f \, d\mu_1 \right] d\mu_2 = \int_{\Omega_2} \mathbf{I}_{\{1\}} \, d\mu_2 = \mu_2(\{1\}) = 1. \quad //
+$$
+
