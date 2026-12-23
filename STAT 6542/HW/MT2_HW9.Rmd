@@ -1,0 +1,272 @@
+---
+title: "HW9"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 10.6
+
+Let $F$ be a cdf on $\mathbb{R}$ with characteristic function $\phi$. If $|\phi| \in L^2(\mathbb{R})$, then show that $F$ is continuous.
+
+## Answer
+
+We utilize the following result:
+
+- Corollary 10.2.7: A distribution with characteristic function $\phi$ is continuous iff $\frac{1}{2T} \int_{-T}^T |\phi(t)|^2\, dt \to 0$ as $T \to \infty$ (2.10).
+
+*Proof.* Since $|\phi| \in L^2(\mathbb{R})$, $C \equiv \int_{\mathbb{R}} |\phi(t)|^2\, dt < \infty$. So for every $T > 0$,
+$$
+0 \leq \frac{1}{2T} \int_{-T}^T |\phi(t)|^2\, dt \leq \frac{1}{2T} \int_{\mathbb{R}} |\phi(t)|^2\, dt = \frac{C}{2T} \to 0 \quad \text{as } T \to \infty.
+$$
+So (2.10) holds, and by Corollary 10.2.7, $F$ is continuous. //
+
+# Q2: 10.7
+
+Let $\{F_n\}_{n \geq 1}$, $F$ be cdfs with characteristic functions $\{\phi_n\}_{n \geq 1}$, $\phi$, respectively. Suppose that $F_n \to^d F$.
+
+## (a)
+
+Give an example to show that $\phi_n$ may not converge to $\phi$ uniformly over all of $\mathbb{R}$.
+
+(**Hint:** Try $\phi_n(t) \equiv e^{-t^2/n}$.)
+
+### Answer
+
+Take $F_n$ to be the $N(0, \frac{2}{n})$ cdf, and $F$ the cdf of the point mass at $0$. Then $\phi_n(t) = e^{-t^2/n}$, as in the hint, and $\phi \equiv 1$.
+
+We utilize the following results:
+
+- Characteristic function of the normal (see the proof of Lemma 10.2.1): $N(0, 1)$ has characteristic function $e^{-t^2/2}$, so $N(0, \sigma^2)$ has characteristic function $e^{-\sigma^2 t^2/2}$.
+- HW7 Q2: If $a_n \to a_0$ and $b_n \to b_0$, then $N(a_n, b_n) \to^d N(a_0, b_0)$, where $N(0, 0)$ is the point mass at $0$.
+
+*Proof.* With $\sigma^2 = \frac{2}{n}$, the characteristic function of $F_n$ is $\phi_n(t) = e^{-t^2/n}$, and that of $F$ is $\phi(t) = e^{\iota t \cdot 0} = 1$ (as in the text, $\iota = \sqrt{-1}$). Since $\frac{2}{n} \to 0$, $F_n \to^d F$ by HW7 Q2.
+
+**Not uniform:** Let $n \geq 1$. Since $0 < e^{-t^2/n} \leq 1$ for all $t$, and $e^{-t^2/n} \to 0$ as $|t| \to \infty$,
+$$
+\sup_{t \in \mathbb{R}} |\phi_n(t) - \phi(t)| = \sup_{t \in \mathbb{R}} \big(1 - e^{-t^2/n}\big) = 1.
+$$
+This holds for every $n \geq 1$, so $\phi_n$ does not converge to $\phi$ uniformly over $\mathbb{R}$. //
+
+## (b)
+
+Let $\{\mu_n\}_{n \geq 1}$ and $\mu$ denote the Lebesgue-Stieltjes measures corresponding to $\{F_n\}_{n \geq 1}$ and $F$, respectively. Suppose that $\{\mu_n\}_{n \geq 1}$ and $\mu$ are dominated by a $\sigma$-finite measure $\lambda$ on $\big(\mathbb{R}, \mathcal{B}(\mathbb{R})\big)$ with Radon-Nikodym derivatives $f_n = \frac{d\mu_n}{d\lambda}$, $n \geq 1$ and $f = \frac{d\mu}{d\lambda}$. If $f_n \to f$ a.e. $(\lambda)$, then show that
+$$
+\sup_{t \in \mathbb{R}} |\phi_n(t) - \phi(t)| \to 0 \quad \text{as } n \to \infty.
+$$
+
+### Answer
+
+We utilize the following results:
+
+- Problem 2.39: If $\rho(A) = \int_A q\, d\lambda$ for all $A$, with $q \geq 0$ measurable, then $\int w\, d\rho = \int wq\, d\lambda$ for $w \in L^1(\rho)$.
+- Corollary 2.5.5 (Scheffe's theorem for densities): If $f_n, f \geq 0$, $\int f_n\, d\lambda = \int f\, d\lambda = 1$ for all $n \geq 1$, and $f_n \to f$ a.e. $(\lambda)$, then $\int |f_n - f|\, d\lambda \to 0$.
+
+*Proof.* Let $n \geq 1$ and $t \in \mathbb{R}$ be given. Applying Problem 2.39 to the real and imaginary parts of $e^{\iota t x}$, which are bounded,
+$$
+\begin{aligned}
+|\phi_n(t) - \phi(t)| &= \bigg|\int e^{\iota t x}\, \mu_n(dx) - \int e^{\iota t x}\, \mu(dx)\bigg| \\
+&= \bigg|\int e^{\iota t x} \big(f_n(x) - f(x)\big)\, \lambda(dx)\bigg| && \text{(Problem 2.39)} \\
+&\leq \int |e^{\iota t x}|\, |f_n(x) - f(x)|\, \lambda(dx) \\
+&= \int |f_n - f|\, d\lambda. && \text{($|e^{\iota t x}| = 1$)}
+\end{aligned}
+$$
+The right side does not depend on $t$, so we may take the supremum over $t$ on the left. Since $\mu_n$ and $\mu$ are probability measures, $\int f_n\, d\lambda = \int f\, d\lambda = 1$, so Scheffe's theorem gives
+$$
+\sup_{t \in \mathbb{R}} |\phi_n(t) - \phi(t)| \leq \int |f_n - f|\, d\lambda \to 0 \quad \text{as } n \to \infty. \quad //
+$$
+
+# Q3: 10.10
+
+Let $\mu$ be a probability measure on $\mathbb{R}$ with characteristic function $\phi$. Prove that
+$$
+\frac{1}{\pi} \int_{-\infty}^\infty [1 - \mathrm{Re}(\phi(t))]\, t^{-2}\, dt = \int |x|\, \mu(dx).
+$$
+(**Note:** $1/\pi$ should replace $2/\pi$ in the problem, as we have done above.)
+
+(**Hint:** $\mathrm{Re}[\phi(t)] = \int \cos(xt)\, d\mu(x)$ by definition where $\cos(xt) = \cos(|x||t|)$. Note:
+$$
+1 - \mathrm{Re}[\phi(t)] = \int [1 - \cos(|x||t|)]\, d\mu(x)
+$$
+where the integrand is non-negative, and then use Fubini-Tonelli theorem with equation (4.7) of Chapter 10.4, AL. Note: $\lim_{t \to 0} t^{-1}[1 - \cos(|x|t)] = \lim_{t \to 0} |x| \sin(|x|t) = 0$ by L'Hopital's rule.)
+
+## Answer
+
+We utilize the following results:
+
+- Section 10.4, (4.7): For $a > 0$, $\lim_{T \to \infty} \int_0^T \frac{\sin(at)}{t}\, dt = \frac{\pi}{2}$.
+- Theorem 2.3.4 (MCT): For nonnegative measurable $u_n \uparrow u$, $\int u_n\, d\mu \uparrow \int u\, d\mu$.
+- Theorem 5.2.1 (Tonelli's theorem): For $\sigma$-finite $\mu_1$, $\mu_2$ and $\mathcal{F}_1 \times \mathcal{F}_2$-measurable $w \geq 0$, either iterated integral of $w$ equals $\int w\, d(\mu_1 \times \mu_2)$.
+
+*Proof.* **Claim:** For every $a \geq 0$,
+$$
+\int_{-\infty}^\infty \frac{1 - \cos(at)}{t^2}\, dt = \pi a. \tag{1}
+$$
+If $a = 0$, both sides are $0$. Let $a > 0$. For $0 < \delta < T < \infty$, integrating by parts gives
+$$
+\begin{aligned}
+\int_\delta^T \frac{1 - \cos(at)}{t^2}\, dt &= \bigg[-\frac{1 - \cos(at)}{t}\bigg]_{t = \delta}^T + a \int_\delta^T \frac{\sin(at)}{t}\, dt \\
+&= \frac{1 - \cos(a\delta)}{\delta} - \frac{1 - \cos(aT)}{T} + a \int_\delta^T \frac{\sin(at)}{t}\, dt.
+\end{aligned}
+$$
+Let $\delta \downarrow 0$ and then $T \to \infty$. The first term goes to $0$ by L'Hopital's rule (as in the hint), the second goes to $0$ since it is at most $2/T$ in absolute value, and the third goes to $a \cdot \frac{\pi}{2}$ by (4.7). On the left, the integrand is nonnegative, so the MCT gives $\int_0^\infty \frac{1 - \cos(at)}{t^2}\, dt = \frac{\pi a}{2}$. The integrand is also even in $t$, so doubling this gives (1).
+
+**The identity:** Since $\mu(\mathbb{R}) = 1$ and $\cos(xt) = \cos(|x|t)$,
+$$
+1 - \mathrm{Re}(\phi(t)) = \int [1 - \cos(|x|t)]\, \mu(dx) \quad \text{for all } t \in \mathbb{R}.
+$$
+The function $(t, x) \mapsto \frac{1 - \cos(|x|t)}{t^2}$ is nonnegative and Borel measurable for $t \neq 0$. So (allowing for both sides to be $\infty$)
+$$
+\begin{aligned}
+\frac{1}{\pi} \int_{-\infty}^\infty [1 - \mathrm{Re}(\phi(t))]\, t^{-2}\, dt &= \frac{1}{\pi} \int_{-\infty}^\infty \bigg[\int \frac{1 - \cos(|x|t)}{t^2}\, \mu(dx)\bigg] dt \\
+&= \frac{1}{\pi} \int \bigg[\int_{-\infty}^\infty \frac{1 - \cos(|x|t)}{t^2}\, dt\bigg] \mu(dx) && \text{(Tonelli's theorem)} \\
+&= \frac{1}{\pi} \int \pi |x|\, \mu(dx) && \text{(by (1), with $a = |x|$)} \\
+&= \int |x|\, \mu(dx). \quad //
+\end{aligned}
+$$
+
+# Q4: 10.11
+
+Let $\phi$ be the characteristic function of a random variable $X$. If $|\phi(t)| = 1 = |\phi(\alpha t)|$ for some $t \neq 0$ and $\alpha \in \mathbb{R}$ irrational, then there exists $x_0 \in \mathbb{R}$ such that $P(X = x_0) = 1$.
+
+(**Hint:** Use Proposition 10.1.1.)
+
+## Answer
+
+We utilize the following result:
+
+- Proposition 10.1.1, (i) $\Rightarrow$ (ii), and its proof: If $|\phi(t_0)| = 1$ for some $t_0 \neq 0$, then there exists $a \in \mathbb{R}$ such that $P\big(X \in \{a + jh : j \in \mathbb{Z}\}\big) = 1$, with $h = \frac{2\pi}{|t_0|}$.
+
+*Proof.* Let $t \neq 0$ and $\alpha$ be as above. Since $\alpha$ is irrational, $\alpha \neq 0$, so $\alpha t \neq 0$ as well. Write $h \equiv \frac{2\pi}{|t|}$, so that $\frac{2\pi}{|\alpha t|} = \frac{h}{|\alpha|}$. Applying Proposition 10.1.1 at $t_0 = t$ and again at $t_0 = \alpha t$, there exist $a, b \in \mathbb{R}$ such that
+$$
+P(X \in L_1) = 1 = P(X \in L_2), \quad \text{where} \quad L_1 \equiv \{a + jh : j \in \mathbb{Z}\}, \quad L_2 \equiv \Big\{b + \frac{kh}{|\alpha|} : k \in \mathbb{Z}\Big\}.
+$$
+So $P(X \in L_1 \cap L_2) = 1$, and in particular, $L_1 \cap L_2 \neq \emptyset$.
+
+**$L_1 \cap L_2$ is a single point:** Suppose, for contradiction, that $x, y \in L_1 \cap L_2$ with $x \neq y$. Since both points are in $L_1$, $x - y = jh$ for some $j \in \mathbb{Z}$, and since both are in $L_2$, $x - y = \frac{kh}{|\alpha|}$ for some $k \in \mathbb{Z}$. Here $j, k \neq 0$, as $x \neq y$. Hence
+$$
+jh = \frac{kh}{|\alpha|} \implies |\alpha| = \frac{k}{j},
+$$
+which is rational, a contradiction.
+
+So $L_1 \cap L_2 = \{x_0\}$ for some $x_0 \in \mathbb{R}$, and $P(X = x_0) = 1$. //
+
+# Q5: 10.16
+
+Prove **Proposition 10.4.6:** Let $X_1, \ldots, X_k$ ($k \in \mathbb{N}$) be a collection of random variables defined on a common probability space. Then, $X_1, \ldots, X_k$ are independent iff
+$$
+\phi_{(X_1, \ldots, X_k)}(t_1, \ldots, t_k) = \prod_{j = 1}^k \phi_{X_j}(t_j)
+$$
+for all $t_1, \ldots, t_k \in \mathbb{R}$.
+
+## Answer
+
+We utilize the following results:
+
+- Definition 10.4.1: $\phi_{(X_1, \ldots, X_k)}(t_1, \ldots, t_k) = E\exp\big(\iota \sum_{j = 1}^k t_j X_j\big)$.
+- Proposition 7.1.3(i): $X_1, \ldots, X_k$ are independent iff $E\prod_{j = 1}^k h_j(X_j) = \prod_{j = 1}^k Eh_j(X_j)$ for all bounded Borel measurable $h_j : \mathbb{R} \to \mathbb{R}$.
+- Corollary 10.4.2 (uniqueness): A probability measure on $\big(\mathbb{R}^k, \mathcal{B}(\mathbb{R}^k)\big)$ is uniquely determined by its characteristic function.
+
+*Proof.* ($\Rightarrow$) Suppose $X_1, \ldots, X_k$ are independent, and let $t_1, \ldots, t_k \in \mathbb{R}$ be given. Then
+$$
+\exp\bigg(\iota \sum_{j = 1}^k t_j X_j\bigg) = \prod_{j = 1}^k e^{\iota t_j X_j} = \prod_{j = 1}^k \big[\cos(t_j X_j) + \iota \sin(t_j X_j)\big].
+$$
+(Proposition 7.1.3(i) is stated for real-valued $h_j$, so we take the product apart.) Expanding the right side gives $2^k$ terms, each of the form $\iota^m \prod_{j = 1}^k h_j(X_j)$, where $h_j(x)$ is either $\cos(t_j x)$ or $\sin(t_j x)$, both bounded and Borel measurable. By Proposition 7.1.3(i), the expectation of each term factors. Taking expectations term by term, and then putting the product back together,
+$$
+\phi_{(X_1, \ldots, X_k)}(t_1, \ldots, t_k) = \prod_{j = 1}^k \big[E\cos(t_j X_j) + \iota E\sin(t_j X_j)\big] = \prod_{j = 1}^k \phi_{X_j}(t_j).
+$$
+
+($\Leftarrow$) Suppose the characteristic function factors as above. Let $\mu$ denote the joint distribution of $(X_1, \ldots, X_k)$, and let $\nu \equiv P_{X_1} \times \cdots \times P_{X_k}$, the product of the marginals. Let $(Y_1, \ldots, Y_k)$ have distribution $\nu$, e.g., the coordinate maps on $\big(\mathbb{R}^k, \mathcal{B}(\mathbb{R}^k), \nu\big)$. Then the $Y_j$'s are independent, and each $Y_j$ has the same distribution as $X_j$. By the first part, applied to the $Y_j$'s, the characteristic function of $\nu$ is
+$$
+\phi_{(Y_1, \ldots, Y_k)}(t_1, \ldots, t_k) = \prod_{j = 1}^k \phi_{Y_j}(t_j) = \prod_{j = 1}^k \phi_{X_j}(t_j) = \phi_{(X_1, \ldots, X_k)}(t_1, \ldots, t_k),
+$$
+for all $t_1, \ldots, t_k \in \mathbb{R}$, i.e., $\mu$ and $\nu$ have the same characteristic function. By Corollary 10.4.2, $\mu = \nu$. So for all $B_1, \ldots, B_k \in \mathcal{B}(\mathbb{R})$,
+$$
+P(X_1 \in B_1, \ldots, X_k \in B_k) = \nu(B_1 \times \cdots \times B_k) = \prod_{j = 1}^k P(X_j \in B_j).
+$$
+Thus $X_1, \ldots, X_k$ are independent (taking $B_j = \mathbb{R}$ for some of the $j$'s covers the subcollections). //
+
+# Q6: 10.18
+
+Let $\phi(\cdot)$ be a characteristic function on $\mathbb{R}$ such that $\phi(t) \to 0$ as $|t| \to \infty$. Let $X$ be a random variable with $\phi$ as its characteristic function. For each $n \geq 1$, let $X_n = \frac{k}{n}$ if $\frac{k}{n} \leq X < \frac{k + 1}{n}$, $k = 0, \pm 1, \pm 2, \ldots$. Show that if $\phi_n(t) \equiv E(e^{\iota t X_n})$, then $\phi_n(t) \to \phi(t)$ for each $t \in \mathbb{R}$ but for each $n \geq 1$,
+$$
+\sup\{|\phi_n(t) - \phi(t)| : t \in \mathbb{R}\} = 1.
+$$
+(**Note:** Show instead that $\sup\{|\phi_n(t) - \phi(t)| : t \in \mathbb{R}\} \geq 1$. Also, in terms of the problem set up, $X_n = \lfloor nX \rfloor/n$ where $\lfloor \cdot \rfloor$ is the floor/integer part function.)
+
+## Answer
+
+We utilize the following result:
+
+- Lemma 10.1.5, with $r = 1$: For any $x \in \mathbb{R}$, $|e^{\iota x} - 1| \leq \min\{|x|, 2\}$.
+
+*Proof.* **Pointwise convergence:** Since $\lfloor nX \rfloor \leq nX < \lfloor nX \rfloor + 1$, dividing by $n$ gives $0 \leq X - X_n < \frac{1}{n}$. Let $t \in \mathbb{R}$ be given. Then
+$$
+\begin{aligned}
+|\phi_n(t) - \phi(t)| &= \big|E\big[e^{\iota t X_n}\big(1 - e^{\iota t(X - X_n)}\big)\big]\big| \\
+&\leq E\big|1 - e^{\iota t(X - X_n)}\big| && \text{($|e^{\iota t X_n}| = 1$)} \\
+&\leq |t|\, E|X - X_n| && \text{(Lemma 10.1.5)} \\
+&\leq \frac{|t|}{n} \to 0 \quad \text{as } n \to \infty.
+\end{aligned}
+$$
+
+**The supremum:** Fix $n \geq 1$. (The bound above is useless for large $|t|$, which is exactly where we should look.) For $m \in \mathbb{N}$, let $t_m \equiv 2\pi nm$. Since $nX_n = \lfloor nX \rfloor$ is an integer,
+$$
+e^{\iota t_m X_n} = e^{2\pi \iota m \lfloor nX \rfloor} = 1, \quad \text{so} \quad \phi_n(t_m) = 1 \quad \text{for all } m \in \mathbb{N}.
+$$
+However, $t_m \to \infty$ as $m \to \infty$, so $\phi(t_m) \to 0$ by hypothesis. It then follows that
+$$
+\sup_{t \in \mathbb{R}} |\phi_n(t) - \phi(t)| \geq |\phi_n(t_m) - \phi(t_m)| \geq 1 - |\phi(t_m)| \to 1 \quad \text{as } m \to \infty.
+$$
+The left side does not depend on $m$, so $\sup\{|\phi_n(t) - \phi(t)| : t \in \mathbb{R}\} \geq 1$. Since $n$ was arbitrary, this holds for each $n \geq 1$. //
+
+\newpage
+
+# Q7: 10.19
+
+Let $\{\delta_i\}_{i \geq 1}$ be iid random variables with distribution
+$$
+P(\delta_1 = 1) = P(\delta_1 = -1) = 1/2.
+$$
+Let $X_n = \sum_{i = 1}^n \frac{\delta_i}{2^i}$ and $X = \lim_{n \to \infty} X_n$.
+
+## (a)
+
+Find the characteristic function of $X_n$.
+
+### Answer
+
+**Note: Per the assignment, we skip (a), where the characteristic function of $X_n$ turns out to be**
+$$
+\phi_n(t) = \frac{\sin(t)}{2^n \sin(2^{-n}t)} = \frac{\sin(t)}{t} \bigg[\frac{2^{-n}t}{\sin(2^{-n}t)}\bigg] \to \frac{\sin(t)}{t} \quad \text{as } n \to \infty. \tag{2}
+$$
+(One can show this using $\sin(2x) = 2\sin(x)\cos(x)$.)
+
+## (b)
+
+Show that the characteristic function of $X$ is $\phi_X(t) \equiv \frac{\sin(t)}{t}$. Using this, show that the distribution of $X$ must be Uniform$(-1, 1)$.
+
+### Answer
+
+We utilize the following results:
+
+- (2), from (a): $\phi_n(t) \to \frac{\sin(t)}{t}$ for each $t \neq 0$.
+- Corollary 2.3.13 (BCT): If $\mu(\Omega) < \infty$, $|f_n| \leq k$ a.e. $(\mu)$ for all $n \geq 1$, and $f_n \to f$ a.e. $(\mu)$, then $\int f_n\, d\mu \to \int f\, d\mu$.
+- Corollary 10.2.5 (uniqueness): The characteristic function $\phi_X$ determines the cdf of $X$ uniquely.
+
+*Proof.* **$X$ is well defined:** Since $\sum_{i = 1}^\infty \big|\frac{\delta_i}{2^i}\big| = \sum_{i = 1}^\infty 2^{-i} = 1$ (w.p. 1), the series converges absolutely, so $X_n \to X$ w.p. 1.
+
+**The characteristic function of $X$:** Let $t \neq 0$ be given. Then $e^{\iota t X_n} \to e^{\iota t X}$ w.p. 1, and $|e^{\iota t X_n}| = 1$ for all $n$, so by the BCT (applied to the real and imaginary parts) and (2),
+$$
+\phi_X(t) = E(e^{\iota t X}) = \lim_{n \to \infty} E(e^{\iota t X_n}) = \lim_{n \to \infty} \phi_n(t) = \frac{\sin(t)}{t}.
+$$
+For $t = 0$, $\phi_X(0) = 1$, which is how we read $\frac{\sin(t)}{t}$ at $t = 0$.
+
+**The distribution of $X$:** (Corollary 10.2.4 is not available to invert $\phi_X$, since $\int |\frac{\sin(t)}{t}|\, dt = \infty$. Luckily, we only need to recognize it.) Let $U \sim$ Uniform$(-1, 1)$, which has density $\frac{1}{2} I_{(-1, 1)}$. For $t \neq 0$,
+$$
+\phi_U(t) = \frac{1}{2} \int_{-1}^1 e^{\iota t x}\, dx = \frac{1}{2} \int_{-1}^1 \cos(tx)\, dx + \frac{\iota}{2} \int_{-1}^1 \sin(tx)\, dx = \frac{1}{2} \cdot \frac{2\sin(t)}{t} + 0 = \frac{\sin(t)}{t},
+$$
+as $x \mapsto \sin(tx)$ is odd. Also, $\phi_U(0) = 1$. So $\phi_X = \phi_U$ on $\mathbb{R}$, and by Corollary 10.2.5, $X$ and $U$ have the same distribution, i.e., $X \sim$ Uniform$(-1, 1)$. //

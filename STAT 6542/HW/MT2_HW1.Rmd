@@ -1,0 +1,205 @@
+---
+title: "HW1"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: Extra A
+
+Show by an example that the finite-cofinite algebra defined in the class may not be a $\sigma$-algebra.
+
+**Finite-cofinite algebra:** $\mathcal{F}_4 = \{A : A \text{ is finite or } A^c \text{ is finite}\}$.
+
+## Answer
+
+Take $\Omega = \mathbb{R}$ and $A_i \equiv \{i\}$ for $i \in \mathbb{N}$.
+
+We utilize the following result:
+
+- Definition 1.1.2 ($\sigma$-algebra): An algebra $\mathcal{F}$ on $\Omega$ is a $\sigma$-algebra if it also satisfies (d) $A_n \in \mathcal{F}$ for all $n \geq 1$ implies $\bigcup_{n \geq 1} A_n \in \mathcal{F}$.
+
+*Proof.* Each $A_i$ is finite, so $A_i \in \mathcal{F}_4$ for every $i \in \mathbb{N}$. However,
+$$
+B \equiv \bigcup_{i = 1}^\infty A_i = \mathbb{N}
+$$
+is not finite, and neither is $B^c = \mathbb{R} \setminus \mathbb{N}$. So $B \notin \mathcal{F}_4$, property (d) fails, and $\mathcal{F}_4$ is not a $\sigma$-algebra on $\Omega = \mathbb{R}$. //
+
+# Q2: Extra B
+
+Let $\Omega = (0, 1]$ and suppose $\mathcal{F}$ consists of all finite unions of disjoint intervals of the form $(a, a']$, $0 \leq a \leq a' \leq 1$. Show that $\mathcal{F}$ is an algebra. Show that $\mathcal{F}$ is NOT a $\sigma$-algebra.
+
+## Answer
+
+Note: Since $a = a'$ is allowed, $\emptyset = (a, a] \in \mathcal{F}$.
+
+We utilize the following results:
+
+- Definition 1.1.1 (algebra): $\mathcal{F} \subset \mathcal{P}(\Omega)$ is an algebra if (a) $\Omega \in \mathcal{F}$, (b) $A \in \mathcal{F}$ implies $A^c \in \mathcal{F}$, and (c) $A, B \in \mathcal{F}$ implies $A \cup B \in \mathcal{F}$.
+- Definition 1.1.2 ($\sigma$-algebra): An algebra $\mathcal{F}$ is a $\sigma$-algebra if it also satisfies (d) $A_n \in \mathcal{F}$ for all $n \geq 1$ implies $\bigcup_{n \geq 1} A_n \in \mathcal{F}$.
+
+*Proof.* **$\mathcal{F}$ is an algebra:** We verify properties (a)-(c) in turn.
+
+**(a)** $\Omega = (0, 1]$ is itself an interval of this form, with $a = 0$ and $a' = 1$, so $\Omega \in \mathcal{F}$.
+
+**(b)** Let $A \in \mathcal{F}$ be given. If $A = \emptyset$, then $A^c = \Omega \in \mathcal{F}$ by (a). Otherwise, drop any empty intervals and list the rest from left to right, so that
+$$
+A = (a_1, a_1'] \cup (a_2, a_2'] \cup \cdots \cup (a_n, a_n'], \quad 0 \leq a_1 < a_1' \leq a_2 < a_2' \leq \cdots \leq a_n < a_n' \leq 1.
+$$
+(The intervals are disjoint, so each one must end before the next one starts.) Then
+$$
+A^c = (0, a_1] \cup (a_1', a_2] \cup \cdots \cup (a_{n - 1}', a_n] \cup (a_n', 1],
+$$
+which is again a finite union of disjoint intervals of the form $(a, a']$. So $A^c \in \mathcal{F}$.
+
+**(c)** Let $A, B \in \mathcal{F}$ be given. Then $A \cup B$ is a finite union of intervals of the form $(a, a']$, though these may now overlap. If two of them do, say $(x, x'] \cap (y, y'] \neq \emptyset$, then
+$$
+(x, x'] \cup (y, y'] = (\min\{x, y\}, \max\{x', y'\}],
+$$
+so we may replace the pair by a single interval of the same form without changing the union. Each replacement lowers the number of intervals by one, so (mercifully) after finitely many replacements no two of them overlap. This writes $A \cup B$ as a finite union of disjoint intervals of the form $(a, a']$, so $A \cup B \in \mathcal{F}$.
+
+**$\mathcal{F}$ is not a $\sigma$-algebra:** For $n \geq 1$, define $A_n \equiv \big(0, \frac{1}{2} - \frac{1}{n + 1}\big] \in \mathcal{F}$. Since $\frac{1}{2} - \frac{1}{n + 1}$ increases to $\frac{1}{2}$ without ever reaching it,
+$$
+\bigcup_{n \geq 1} A_n = \big(0, \tfrac{1}{2}\big).
+$$
+Suppose, for contradiction, that $(0, \frac{1}{2}) \in \mathcal{F}$, i.e., $(0, \frac{1}{2}) = \bigcup_{j = 1}^k (b_j, b_j']$ for some nonempty intervals $(b_j, b_j']$, and let $M \equiv \max_{1 \leq j \leq k} b_j'$. As $M$ is the right endpoint of one of these intervals, $M \in (0, \frac{1}{2})$, so $M < \frac{1}{2}$. But then the midpoint of $M$ and $\frac{1}{2}$ is in $(0, \frac{1}{2})$ and to the right of every $(b_j, b_j']$, a contradiction. So $\bigcup_{n \geq 1} A_n \notin \mathcal{F}$, property (d) fails, and $\mathcal{F}$ is not a $\sigma$-algebra. //
+
+# Q3: Extra C
+
+Let $\Omega$ be a non-empty set and let $\mathcal{L}$ be a class of subsets of $\Omega$. If $\mathcal{L}$ is a $\lambda$-class and also a $\pi$-class, show that $\mathcal{L}$ is a $\sigma$-algebra.
+
+(**Hint:** To verify $\mathcal{L}$ is a $\sigma$-algebra, the obstacle is to show that, if sets $A_1, A_2, \ldots \in \mathcal{L}$ (where the $A_i$'s may not be disjoint), then $\bigcup_{i = 1}^\infty A_i \in \mathcal{L}$. Starting from $A_1, A_2, \ldots \in \mathcal{L}$, construct disjoint $B_1, B_2, \ldots \in \mathcal{L}$ where $\bigcup_{i = 1}^\infty A_i = \bigcup_{i = 1}^\infty B_i$.)
+
+## Answer
+
+Note: We use the definition of a $\lambda$-class in terms of disjoint unions, as in the hint, which is equivalent to Definition 1.1.6 (see Remark 1.1.1).
+
+We utilize the following results:
+
+- $\lambda$-class: $\mathcal{L}$ is a $\lambda$-class if (i) $\Omega \in \mathcal{L}$, (ii) $A \in \mathcal{L}$ implies $A^c \in \mathcal{L}$, and (iii) $\bigcup_{n \geq 1} B_n \in \mathcal{L}$ for any disjoint $B_1, B_2, \ldots \in \mathcal{L}$.
+- Definition 1.1.5 ($\pi$-class): $\mathcal{L}$ is a $\pi$-class if $A, B \in \mathcal{L}$ implies $A \cap B \in \mathcal{L}$.
+- Definitions 1.1.1 and 1.1.2: $\mathcal{L}$ is a $\sigma$-algebra if (a) $\Omega \in \mathcal{L}$, (b) $A \in \mathcal{L}$ implies $A^c \in \mathcal{L}$, (c) $A, B \in \mathcal{L}$ implies $A \cup B \in \mathcal{L}$, and (d) $A_n \in \mathcal{L}$ for all $n \geq 1$ implies $\bigcup_{n \geq 1} A_n \in \mathcal{L}$.
+
+*Proof.* Properties (a) and (b) are (i) and (ii). For (c), let $A, B \in \mathcal{L}$ be given. Then $A^c \cap B^c \in \mathcal{L}$, since $\mathcal{L}$ is a $\pi$-class, and so $A \cup B = (A^c \cap B^c)^c \in \mathcal{L}$ by (ii). That leaves (d).
+
+Let $A_1, A_2, \ldots \in \mathcal{L}$ be given. Following the hint, define
+$$
+B_1 \equiv A_1 \quad \text{and} \quad B_n \equiv A_n \cap A_1^c \cap A_2^c \cap \cdots \cap A_{n - 1}^c, \quad n \geq 2.
+$$
+Each $A_j^c$ is in $\mathcal{L}$ by (ii), so each $B_n$ is a finite intersection of members of $\mathcal{L}$, and thus $B_n \in \mathcal{L}$, as $\mathcal{L}$ is a $\pi$-class.
+
+**The $B_n$'s are disjoint:** Let $k < n$. Then $B_k \subset A_k$ and $B_n \subset A_k^c$, so $B_k \cap B_n = \emptyset$.
+
+**The unions agree:** We claim $\bigcup_{n \geq 1} A_n = \bigcup_{n \geq 1} B_n$. ($\supset$) $B_n \subset A_n$ for every $n \geq 1$.
+
+($\subset$) Let $\omega \in \bigcup_{n \geq 1} A_n$ be given, and let $n$ be the smallest index with $\omega \in A_n$. Then $\omega \notin A_j$ for all $j < n$, so $\omega \in B_n$.
+
+By (iii), it then follows that
+$$
+\bigcup_{n \geq 1} A_n = \bigcup_{n \geq 1} B_n \in \mathcal{L}.
+$$
+So (d) holds, and $\mathcal{L}$ is a $\sigma$-algebra. //
+
+# Q4: 1.4
+
+Let $\mathcal{F}_\theta$, $\theta \in \Theta$, be a collection of $\sigma$-algebras on $\Omega$. Show that $\mathcal{G} = \bigcap_{\theta \in \Theta} \mathcal{F}_\theta$ is also a $\sigma$-algebra.
+
+## Answer
+
+We utilize the following result:
+
+- Definitions 1.1.1 and 1.1.2: $\mathcal{F}$ is a $\sigma$-algebra if (a) $\Omega \in \mathcal{F}$, (b) $A \in \mathcal{F}$ implies $A^c \in \mathcal{F}$, (c) $A, B \in \mathcal{F}$ implies $A \cup B \in \mathcal{F}$, and (d) $A_n \in \mathcal{F}$ for all $n \geq 1$ implies $\bigcup_{n \geq 1} A_n \in \mathcal{F}$.
+
+*Proof.* We verify properties (a)-(d) for $\mathcal{G}$, using that each holds for every $\mathcal{F}_\theta$.
+
+**(a)** $\Omega \in \mathcal{F}_\theta$ for all $\theta \in \Theta$, so $\Omega \in \mathcal{G}$.
+
+**(b)** Let $A \in \mathcal{G}$ be given. Then $A \in \mathcal{F}_\theta$ for all $\theta \in \Theta$, so $A^c \in \mathcal{F}_\theta$ for all $\theta \in \Theta$. Thus $A^c \in \mathcal{G}$.
+
+**(c)** Let $A, B \in \mathcal{G}$ be given. Then $A, B \in \mathcal{F}_\theta$ for all $\theta \in \Theta$, so $A \cup B \in \mathcal{F}_\theta$ for all $\theta \in \Theta$. Thus $A \cup B \in \mathcal{G}$.
+
+**(d)** Let $A_1, A_2, \ldots \in \mathcal{G}$ be given. Then $A_1, A_2, \ldots \in \mathcal{F}_\theta$ for all $\theta \in \Theta$, so $\bigcup_{n \geq 1} A_n \in \mathcal{F}_\theta$ for all $\theta \in \Theta$. Thus $\bigcup_{n \geq 1} A_n \in \mathcal{G}$.
+
+Hence $\mathcal{G}$ is a $\sigma$-algebra on $\Omega$. //
+
+# Q5: 2.1
+
+Let $\Omega_i$, $i = 1, 2$, be two nonempty sets and $T : \Omega_1 \to \Omega_2$ be a map. Then for any collection $\{A_\alpha : \alpha \in I\}$ of subsets of $\Omega_2$, show that
+$$
+T^{-1}\bigg(\bigcup_{\alpha \in I} A_\alpha\bigg) = \bigcup_{\alpha \in I} T^{-1}(A_\alpha)
+$$
+and
+$$
+T^{-1}\bigg(\bigcap_{\alpha \in I} A_\alpha\bigg) = \bigcap_{\alpha \in I} T^{-1}(A_\alpha).
+$$
+Further, $\big(T^{-1}(A)\big)^c = T^{-1}(A^c)$ for all $A \subset \Omega_2$. (These are known as de Morgan's laws.)
+
+## Answer
+
+Recall that $T^{-1}(A) \equiv \{\omega \in \Omega_1 : T(\omega) \in A\}$ for $A \subset \Omega_2$, i.e., $\omega \in T^{-1}(A)$ iff $T(\omega) \in A$.
+
+*Proof.* **Union:** ($\subset$) Let $\omega \in T^{-1}\big(\bigcup_{\alpha \in I} A_\alpha\big)$ be given. Then $T(\omega) \in \bigcup_{\alpha \in I} A_\alpha$, so there exists $\beta \in I$ with $T(\omega) \in A_\beta$. So $\omega \in T^{-1}(A_\beta) \subset \bigcup_{\alpha \in I} T^{-1}(A_\alpha)$.
+
+($\supset$) Let $\omega \in \bigcup_{\alpha \in I} T^{-1}(A_\alpha)$ be given. Then there exists $\beta \in I$ with $\omega \in T^{-1}(A_\beta)$, i.e., $T(\omega) \in A_\beta \subset \bigcup_{\alpha \in I} A_\alpha$. So $\omega \in T^{-1}\big(\bigcup_{\alpha \in I} A_\alpha\big)$.
+
+**Intersection:** ($\subset$) Let $\omega \in T^{-1}\big(\bigcap_{\alpha \in I} A_\alpha\big)$ be given. Then $T(\omega) \in \bigcap_{\alpha \in I} A_\alpha$, i.e., $T(\omega) \in A_\alpha$ for all $\alpha \in I$. So $\omega \in T^{-1}(A_\alpha)$ for all $\alpha \in I$, and $\omega \in \bigcap_{\alpha \in I} T^{-1}(A_\alpha)$.
+
+($\supset$) Let $\omega \in \bigcap_{\alpha \in I} T^{-1}(A_\alpha)$ be given. Then $T(\omega) \in A_\alpha$ for all $\alpha \in I$, i.e., $T(\omega) \in \bigcap_{\alpha \in I} A_\alpha$. So $\omega \in T^{-1}\big(\bigcap_{\alpha \in I} A_\alpha\big)$.
+
+**Complement:** Let $A \subset \Omega_2$ be given.
+
+($\subset$) Let $\omega \in \big(T^{-1}(A)\big)^c$ be given. Then $\omega \notin T^{-1}(A)$, so $T(\omega) \notin A$, i.e., $T(\omega) \in A^c$. So $\omega \in T^{-1}(A^c)$.
+
+($\supset$) Let $\omega \in T^{-1}(A^c)$ be given. Then $T(\omega) \in A^c$, i.e., $T(\omega) \notin A$. So $\omega \notin T^{-1}(A)$, and $\omega \in \big(T^{-1}(A)\big)^c$.
+
+Combining both containments in each case, we conclude that all three identities hold. //
+
+# Q6: Extra D
+
+Suppose $f : \mathbb{R} \to \mathbb{R}$ is a real-valued function on a measurable space $(\Omega, \mathcal{F}) = \big(\mathbb{R}, \mathcal{B}(\mathbb{R})\big)$.
+
+## (a)
+
+Using a set $A \subset \mathbb{R}$, define an indicator function $f(x) = \mathbb{I}_A(x) \equiv \mathbb{I}(x \in A)$, $x \in \mathbb{R}$. Show $f$ is a Borel measurable function (i.e., $\langle \mathcal{B}(\mathbb{R}), \mathcal{B}(\mathbb{R}) \rangle$-measurable) if and only if $A$ is Borel measurable (i.e., $A \in \mathcal{B}(\mathbb{R})$).
+
+### Answer
+
+We utilize the following result:
+
+- Definition 2.1.3: $T : \Omega_1 \to \Omega_2$ is $\langle \mathcal{F}_1, \mathcal{F}_2 \rangle$-measurable if $T^{-1}(B) \in \mathcal{F}_1$ for all $B \in \mathcal{F}_2$.
+
+*Proof.* ($\Rightarrow$) Suppose $f$ is Borel measurable. The singleton $\{1\}$ is closed, hence Borel, so $A = f^{-1}(\{1\}) \in \mathcal{B}(\mathbb{R})$.
+
+($\Leftarrow$) Suppose $A \in \mathcal{B}(\mathbb{R})$, and let $B \in \mathcal{B}(\mathbb{R})$ be given. Since $f$ takes only the values $0$ and $1$,
+$$
+f^{-1}(B) = \begin{cases}
+\emptyset & \text{if } 0 \notin B, 1 \notin B, \\
+A^c & \text{if } 0 \in B, 1 \notin B, \\
+A & \text{if } 0 \notin B, 1 \in B, \\
+\mathbb{R} & \text{if } 0 \in B, 1 \in B.
+\end{cases}
+$$
+In every case, $f^{-1}(B) \in \mathcal{B}(\mathbb{R})$. Since $B$ was arbitrary, $f$ is Borel measurable. //
+
+## (b)
+
+Show that if $f$ is increasing ($f(y) \leq f(x)$ if $y \leq x$) then $f$ is Borel measurable.
+
+### Answer
+
+We utilize the following result:
+
+- Proposition 2.1.1(i): If $\mathcal{F}_2 = \sigma\langle \mathcal{A} \rangle$ and $T^{-1}(A) \in \mathcal{F}_1$ for all $A \in \mathcal{A}$, then $T$ is $\langle \mathcal{F}_1, \mathcal{F}_2 \rangle$-measurable.
+
+*Proof.* The class $\{(-\infty, a] : a \in \mathbb{R}\}$ generates $\mathcal{B}(\mathbb{R})$, so by Proposition 2.1.1(i), it suffices to show that $f^{-1}((-\infty, a]) \in \mathcal{B}(\mathbb{R})$ for all $a \in \mathbb{R}$. Let $a \in \mathbb{R}$ be given, and write
+$$
+E \equiv f^{-1}((-\infty, a]) = \{x \in \mathbb{R} : f(x) \leq a\}.
+$$
+If $x \in E$ and $y \leq x$, then $f(y) \leq f(x) \leq a$, so $y \in E$ as well. That is, $E$ contains everything to the left of each of its points. If $E = \emptyset$ or $E = \mathbb{R}$, then $E \in \mathcal{B}(\mathbb{R})$. Otherwise, any $z \notin E$ is an upper bound for $E$, so $b \equiv \sup E$ is finite.
+
+If $y < b$, then there exists $x \in E$ with $y < x$, so $y \in E$. If $y > b$, then $y \notin E$. Hence $E = (-\infty, b]$ or $E = (-\infty, b)$, according as $b \in E$ or $b \notin E$.
+
+In every case, $E \in \mathcal{B}(\mathbb{R})$. Since $a$ was arbitrary, $f$ is Borel measurable. //

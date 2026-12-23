@@ -1,0 +1,312 @@
+---
+title: "HW7"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 9.1
+
+If $X_n \to^d X_0$ and $P(X_0 = c) = 1$ for some $c \in \mathbb{R}$, then $X_n \to^p c$.
+
+## Answer
+
+We utilize the following results:
+
+- Definition 9.1.1 (convergence in distribution): $X_n \to^d X_0$ if $\lim_{n \to \infty} F_n(x) = F_0(x)$ for every $x \in C(F_0)$, where $F_n$ is the cdf of $X_n$ and $C(F_0) \equiv \{x \in \mathbb{R} : F_0 \text{ is continuous at } x\}$.
+- Definition 2.5.3 (convergence in probability): $X_n \to^p X$ if $\lim_{n \to \infty} P(|X_n - X| > \epsilon) = 0$ for each $\epsilon > 0$.
+
+*Proof.* Let $F_n$ denote the cdf of $X_n$, $n \geq 0$. Since $P(X_0 = c) = 1$, $F_0(x) = 0$ for $x < c$ and $F_0(x) = 1$ for $x \geq c$. The only discontinuity of $F_0$ is at $c$, so $C(F_0) = \mathbb{R} \setminus \{c\}$.
+
+Let $\epsilon > 0$ be given. Since $c - \epsilon$ and $c + \epsilon$ are both in $C(F_0)$,
+$$
+\begin{aligned}
+P(|X_n - c| > \epsilon) &= P(X_n < c - \epsilon) + P(X_n > c + \epsilon) \\
+&\leq F_n(c - \epsilon) + 1 - F_n(c + \epsilon) \\
+&\to F_0(c - \epsilon) + 1 - F_0(c + \epsilon) && \text{(as $X_n \to^d X_0$)} \\
+&= 0 + 1 - 1 = 0.
+\end{aligned}
+$$
+Since $\epsilon$ was arbitrary, $X_n \to^p c$. //
+
+# Q2: 9.8 (a)(i)
+
+Let $X_n \sim N(a_n, b_n)$ for $n \geq 0$, where $b_n > 0$ for $n \geq 1$, $b_0 \in [0, \infty)$ and $a_n \in \mathbb{R}$ for all $n \geq 0$. Show that if $a_n \to a_0$, $b_n \to b_0$ as $n \to \infty$, then $X_n \to^d X_0$.
+
+## Answer
+
+Note: Here $N(a, b)$ has mean $a$ and *variance* $b$, and $N(a_0, 0)$ is the point mass at $a_0$.
+
+We utilize the following result:
+
+- Definition 9.1.1 (convergence in distribution): $X_n \to^d X_0$ if $\lim_{n \to \infty} F_n(x) = F_0(x)$ for every $x \in C(F_0)$.
+
+*Proof.* Let $\Phi$ denote the $N(0, 1)$ cdf, which is continuous on $\mathbb{R}$, with $\lim_{z \to -\infty} \Phi(z) = 0$ and $\lim_{z \to \infty} \Phi(z) = 1$. For $n \geq 1$, $(X_n - a_n)/\sqrt{b_n} \sim N(0, 1)$, so
+$$
+F_n(x) = \Phi\bigg(\frac{x - a_n}{\sqrt{b_n}}\bigg), \quad x \in \mathbb{R}.
+$$
+
+*Case $b_0 > 0$:* Let $x \in \mathbb{R}$ be given. Then $\frac{x - a_n}{\sqrt{b_n}} \to \frac{x - a_0}{\sqrt{b_0}}$, so $F_n(x) \to \Phi\Big(\frac{x - a_0}{\sqrt{b_0}}\Big) = F_0(x)$ by the continuity of $\Phi$.
+
+*Case $b_0 = 0$:* Here $X_0$ has no density, and $F_0(x) = I(x \geq a_0)$, so $C(F_0) = \mathbb{R} \setminus \{a_0\}$. Let $x \neq a_0$ be given. As $n \to \infty$, $x - a_n \to x - a_0 \neq 0$, while $\sqrt{b_n} \to 0$ with $\sqrt{b_n} > 0$. So $\frac{x - a_n}{\sqrt{b_n}}$ goes to $\infty$ if $x > a_0$, and to $-\infty$ if $x < a_0$. Hence
+$$
+F_n(x) \to \begin{cases} 1, & x > a_0 \\ 0, & x < a_0 \end{cases} \quad = F_0(x).
+$$
+
+In either case, $F_n(x) \to F_0(x)$ for every $x \in C(F_0)$, so $X_n \to^d X_0$. //
+
+# Q3: Extra A
+
+Let $F$ be a cdf. Show that the set of points where $F$ is discontinuous is at most countable.
+
+## Answer
+
+We utilize the following result:
+
+- Proposition 2.2.2: A cdf $F$ is (i) nondecreasing and (ii) right continuous on $\mathbb{R}$, with (iii) $\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to \infty} F(x) = 1$.
+
+*Proof.* (We cannot simply count the discontinuities from left to right, since there may not be a "next" one. Instead, we match each jump with its own rational.)
+
+Since $F$ is nondecreasing and bounded, $F(x-) \equiv \lim_{y \uparrow x} F(y)$ exists, with $F(x-) \leq F(x)$, for every $x \in \mathbb{R}$. Since $F$ is right continuous, $F$ is discontinuous at $x$ iff $F(x-) < F(x)$. So the set of discontinuity points is
+$$
+D \equiv \{x \in \mathbb{R} : F(x-) < F(x)\}.
+$$
+For each $x \in D$, the rationals are dense in $\mathbb{R}$, so there exists $q_x \in \mathbb{Q}$ with $F(x-) < q_x < F(x)$.
+
+**$x \mapsto q_x$ is one-to-one:** Let $x, y \in D$ with $x < y$, and pick any $z$ with $x < z < y$. Since $F$ is nondecreasing, $F(x) \leq F(z) \leq F(y-)$, so
+$$
+q_x < F(x) \leq F(y-) < q_y,
+$$
+and in particular $q_x \neq q_y$.
+
+So $x \mapsto q_x$ is a one-to-one map from $D$ into the countable set $\mathbb{Q}$, and $D$ is at most countable. //
+
+# Q4: Extra B
+
+Show that a distribution function is uniquely determined by its values on any dense set.
+
+## Answer
+
+We utilize the following result:
+
+- Proposition 2.2.2(ii): A cdf is right continuous on $\mathbb{R}$.
+
+*Proof.* Let $F$ and $G$ be cdfs, let $D \subset \mathbb{R}$ be dense, and suppose that $F(y) = G(y)$ for all $y \in D$. We show that $F = G$ on all of $\mathbb{R}$.
+
+Let $x \in \mathbb{R}$ be given. Since $D$ is dense, for every $n \geq 1$ there exists $y_n \in D$ with $x < y_n < x + \frac{1}{n}$. (We approach $x$ from the right, since $F$ and $G$ are only guaranteed to be continuous from that side.) Then $y_n \to x$ with $y_n > x$, so by right continuity,
+$$
+F(x) = \lim_{n \to \infty} F(y_n) = \lim_{n \to \infty} G(y_n) = G(x).
+$$
+Since $x$ was arbitrary, $F = G$. //
+
+# Q5: Extra C
+
+Show that if $F_n \Rightarrow F$ and $F_n \Rightarrow G$ then $F = G$.
+
+## Answer
+
+We utilize the following results:
+
+- Definition 9.1.1: $F_n \Rightarrow F$ if $\lim_{n \to \infty} F_n(x) = F(x)$ for every $x \in C(F)$.
+- Q3: For a cdf $F$, $C(F)^c$ is at most countable.
+- Q4: If two cdfs agree on a dense set, then they are equal.
+
+*Proof.* Let $D \equiv C(F) \cap C(G)$. For every $x \in D$, limits of real sequences are unique, so
+$$
+F(x) = \lim_{n \to \infty} F_n(x) = G(x).
+$$
+
+**$D$ is dense:** By Q3, $D^c = C(F)^c \cup C(G)^c$ is a union of two at most countable sets, so it is at most countable. Every open interval $(a, b)$ with $a < b$ is uncountable, so it cannot be contained in $D^c$, and hence contains a point of $D$.
+
+So $F$ and $G$ agree on the dense set $D$, and $F = G$ by Q4. //
+
+# Q6: 9.11
+
+For any cdf $F$, let $F^{-1}(u) \equiv \sup\{t : F(t) < u\}$, $0 < u < 1$. Show that for any $0 < u_0 < 1$ and $t_0 \in \mathbb{R}$,
+$$
+F^{-1}(u_0) \leq t_0 \iff F(t_0) \geq u_0.
+$$
+(**Hint:** For $\Rightarrow$, use the right continuity of $F$ and for $\Leftarrow$, use the definition of sup.)
+
+Redefine the quantile function as $F^{-1}(p) = \inf\{x \in \mathbb{R} : F(x) \geq p\}$, $p \in (0, 1)$.
+
+## Answer
+
+Note: Per the assignment, we use the second definition. (The two agree: Since $F$ is nondecreasing, $\{t : F(t) < u\}$ lies entirely to the left of its complement $\{x : F(x) \geq u\}$, so the sup of the first is the inf of the second.)
+
+We utilize the following result:
+
+- Proposition 2.2.2: A cdf $F$ is (i) nondecreasing and (ii) right continuous on $\mathbb{R}$, with (iii) $\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to \infty} F(x) = 1$.
+
+*Proof.* Let $0 < u_0 < 1$ and $t_0 \in \mathbb{R}$ be given, and define
+$$
+A \equiv \{x \in \mathbb{R} : F(x) \geq u_0\}, \quad \text{so that} \quad s_0 \equiv F^{-1}(u_0) = \inf A.
+$$
+By (iii), $A$ is nonempty (as $u_0 < 1$) and bounded below (as $u_0 > 0$), so $s_0 \in \mathbb{R}$.
+
+($\Leftarrow$) Suppose $F(t_0) \geq u_0$. Then $t_0 \in A$, so $F^{-1}(u_0) = \inf A \leq t_0$.
+
+($\Rightarrow$) Suppose $s_0 = F^{-1}(u_0) \leq t_0$. We first show that the infimum is attained, i.e., $F(s_0) \geq u_0$. Let $n \geq 1$. By the definition of inf, there exists $x_n \in A$ with $s_0 \leq x_n < s_0 + \frac{1}{n}$. Since $F$ is nondecreasing,
+$$
+F\Big(s_0 + \frac{1}{n}\Big) \geq F(x_n) \geq u_0.
+$$
+Letting $n \to \infty$, $F(s_0) \geq u_0$ by the right continuity of $F$. Since $s_0 \leq t_0$ and $F$ is nondecreasing,
+$$
+F(t_0) \geq F(s_0) \geq u_0. \quad //
+$$
+
+# Q7: Extra D
+
+For two cdfs $F$ and $G$, define
+$$
+d(F, G) \equiv \inf\{\delta > 0 : \forall x \in \mathbb{R}, F(x - \delta) - \delta \leq G(x) \leq F(x + \delta) + \delta\}.
+$$
+Let $\{F_n, n \geq 0\}$ be a sequence of cdfs. Show that $F_n \Rightarrow F_0$ if and only if $d(F_n, F_0) \to 0$ as $n \to \infty$.
+
+## Answer
+
+We utilize the following results:
+
+- Definition 9.1.1: $F_n \Rightarrow F_0$ if $\lim_{n \to \infty} F_n(x) = F_0(x)$ for every $x \in C(F_0)$.
+- Proposition 2.2.2: A cdf $F$ is nondecreasing, with $\lim_{x \to -\infty} F(x) = 0$ and $\lim_{x \to \infty} F(x) = 1$.
+- $C(F_0)$ is dense in $\mathbb{R}$: By Q3, $C(F_0)^c$ is at most countable, so every open interval contains a point of $C(F_0)$ (as in Q5).
+
+*Proof.* **Rewriting the condition:** Fix $n \geq 1$ and $\delta > 0$. We claim that
+$$
+F_n(x - \delta) - \delta \leq F_0(x) \leq F_n(x + \delta) + \delta \quad \text{for all } x \in \mathbb{R}
+$$
+is equivalent to
+$$
+F_0(y - \delta) - \delta \leq F_n(y) \leq F_0(y + \delta) + \delta \quad \text{for all } y \in \mathbb{R}. \tag{1}
+$$
+Indeed, taking $y = x - \delta$, the left inequality of the first is the right inequality of (1), and taking $y = x + \delta$, the right inequality of the first is the left inequality of (1). So $d(F_n, F_0) = \inf\{\delta > 0 : (1) \text{ holds}\}$. Moreover, since $F_0$ is nondecreasing, if (1) holds for some $\delta$, then it holds for every larger $\delta$. Hence
+$$
+d(F_n, F_0) < \delta \implies \text{(1) holds for } \delta \implies d(F_n, F_0) \leq \delta. \tag{2}
+$$
+
+($\Leftarrow$) Suppose $d(F_n, F_0) \to 0$. Let $x \in C(F_0)$ and $\delta > 0$ be given. For all large $n$, $d(F_n, F_0) < \delta$, so by (2), (1) holds for $\delta$. Taking $y = x$ in (1) and letting $n \to \infty$,
+$$
+F_0(x - \delta) - \delta \leq \liminf_{n \to \infty} F_n(x) \leq \limsup_{n \to \infty} F_n(x) \leq F_0(x + \delta) + \delta.
+$$
+Now let $\delta \downarrow 0$. Since $F_0$ is continuous at $x$, both ends go to $F_0(x)$, so $F_n(x) \to F_0(x)$. Since $x \in C(F_0)$ was arbitrary, $F_n \Rightarrow F_0$.
+
+($\Rightarrow$) Suppose $F_n \Rightarrow F_0$, and let $\delta > 0$ be given. Since $C(F_0)$ is dense, and $F_0$ goes to $0$ at $-\infty$ and to $1$ at $\infty$, there exist finitely many points $x_0 < x_1 < \cdots < x_k$ in $C(F_0)$ such that
+$$
+F_0(x_0) < \frac{\delta}{2}, \quad F_0(x_k) > 1 - \frac{\delta}{2}, \quad \text{and} \quad x_i - x_{i - 1} < \delta \text{ for } 1 \leq i \leq k.
+$$
+There are only finitely many of these points, so there exists $N \geq 1$ such that
+$$
+|F_n(x_i) - F_0(x_i)| < \frac{\delta}{2} \quad \text{for all } 0 \leq i \leq k \text{ and } n \geq N. \tag{3}
+$$
+We show that (1) holds for this $\delta$ and every $n \geq N$. Let $n \geq N$ and $y \in \mathbb{R}$.
+
+*Case 1:* $x_{i - 1} \leq y \leq x_i$ for some $1 \leq i \leq k$. Then $x_i < x_{i - 1} + \delta \leq y + \delta$ and $x_{i - 1} > x_i - \delta \geq y - \delta$, so by (3),
+$$
+\begin{aligned}
+F_n(y) &\leq F_n(x_i) < F_0(x_i) + \tfrac{\delta}{2} \leq F_0(y + \delta) + \delta, \\
+F_n(y) &\geq F_n(x_{i - 1}) > F_0(x_{i - 1}) - \tfrac{\delta}{2} \geq F_0(y - \delta) - \delta.
+\end{aligned}
+$$
+
+*Case 2:* $y < x_0$. Then
+$$
+\begin{aligned}
+F_n(y) &\leq F_n(x_0) < F_0(x_0) + \tfrac{\delta}{2} < \delta \leq F_0(y + \delta) + \delta, \\
+F_n(y) &\geq 0 > F_0(x_0) - \delta \geq F_0(y - \delta) - \delta.
+\end{aligned}
+$$
+
+*Case 3:* $y > x_k$. Then
+$$
+\begin{aligned}
+F_n(y) &\leq 1 < F_0(x_k) + \delta \leq F_0(y + \delta) + \delta, \\
+F_n(y) &\geq F_n(x_k) > F_0(x_k) - \tfrac{\delta}{2} > 1 - \delta \geq F_0(y - \delta) - \delta.
+\end{aligned}
+$$
+
+So (1) holds for $\delta$, and by (2), $d(F_n, F_0) \leq \delta$ for all $n \geq N$. Since $\delta$ was arbitrary, $d(F_n, F_0) \to 0$. //
+
+# Q8: Extra E
+
+Suppose $F_n$ has density
+$$
+f_n(x) = \begin{cases} 1 - \cos(2n\pi x), & \text{if } 0 \leq x \leq 1, \\ 0, & \text{otherwise.} \end{cases}
+$$
+
+## (a)
+
+Show that $F_n \Rightarrow U$, where $U$ has a Uniform$(0, 1)$ distribution.
+
+### Answer
+
+We utilize the following result:
+
+- Definition 9.1.1: $F_n \Rightarrow F$ if $\lim_{n \to \infty} F_n(x) = F(x)$ for every $x \in C(F)$.
+
+*Proof.* Let $F_U$ denote the Uniform$(0, 1)$ cdf, so that $F_U(x) = x$ for $0 \leq x \leq 1$. For $0 \leq x \leq 1$,
+$$
+F_n(x) = \int_0^x \big(1 - \cos(2n\pi t)\big)\, dt = x - \frac{\sin(2n\pi x)}{2n\pi}.
+$$
+In particular, $F_n(1) = 1$. So for $x < 0$ and $x > 1$, $F_n(x) = F_U(x)$ (both are $0$, or both are $1$). It then follows that
+$$
+\sup_{x \in \mathbb{R}} |F_n(x) - F_U(x)| \leq \frac{1}{2n\pi} \to 0 \quad \text{as } n \to \infty,
+$$
+so $F_n(x) \to F_U(x)$ for every $x \in \mathbb{R}$, and $F_n \Rightarrow U$. //
+
+## (b)
+
+Show that the densities $f_n$ do not converge.
+
+### Answer
+
+*Proof.* Take $x = \frac{1}{2}$. Then
+$$
+f_n\Big(\frac{1}{2}\Big) = 1 - \cos(n\pi) = 1 - (-1)^n = \begin{cases} 2, & n \text{ odd}, \\ 0, & n \text{ even}, \end{cases}
+$$
+which does not converge as $n \to \infty$. So the densities $f_n$ do not converge. //
+
+\newpage
+
+# Q9: Extra F
+
+Let $\{X_n, n \geq 0\}$ be a sequence of normal random variables. Show that $X_n \Rightarrow X_0$ if and only if
+$$
+E(X_n) \to E(X_0), \quad \text{and} \quad \mathrm{Var}(X_n) \to \mathrm{Var}(X_0).
+$$
+
+## Answer
+
+Write $a_n \equiv E(X_n)$ and $b_n \equiv \mathrm{Var}(X_n)$, so that $X_n \sim N(a_n, b_n)$. As in Q2, $b_n > 0$ for $n \geq 1$ and $b_0 \in [0, \infty)$.
+
+We utilize the following results:
+
+- Q2: If $a_n \to a_0$ and $b_n \to b_0$, then $N(a_n, b_n) \Rightarrow N(a_0, b_0)$.
+- Q5: Limits in distribution are unique.
+- Theorem 9.2.5 and Definition 9.2.2: If $X_n \Rightarrow X_0$, then $\{X_n\}_{n \geq 1}$ is tight, i.e., for every $\epsilon > 0$, there exists $M \in (0, \infty)$ such that $\sup_{n \geq 1} P(|X_n| > M) < \epsilon$.
+- Problem 2.37(a): $x_n \to x$ in $\mathbb{R}$ iff every subsequence of $\{x_n\}_{n \geq 1}$ has a further subsequence converging to $x$.
+
+*Proof.* ($\Leftarrow$) If $a_n \to a_0$ and $b_n \to b_0$, then $X_n \Rightarrow X_0$ by Q2.
+
+($\Rightarrow$) Suppose $X_n \Rightarrow X_0$. (The Helly-Bray theorem does not apply directly to $f(x) = x$ and $f(x) = x^2$, since neither is bounded.) By Theorem 9.2.5, there exists $M \in (0, \infty)$ such that
+$$
+P(|X_n| > M) < \frac{1}{4} \quad \text{for all } n \geq 1. \tag{4}
+$$
+
+**$\{a_n\}_{n \geq 1}$ is bounded:** Since $X_n$ is symmetric about $a_n$, $P(X_n \geq a_n) = P(X_n \leq a_n) = \frac{1}{2}$. If $a_n > M$, then $P(|X_n| > M) \geq P(X_n \geq a_n) = \frac{1}{2}$, contradicting (4), and likewise if $a_n < -M$. So $|a_n| \leq M$ for all $n \geq 1$.
+
+**$\{b_n\}_{n \geq 1}$ is bounded:** The $N(a_n, b_n)$ density is at most $(2\pi b_n)^{-1/2}$, so by (4),
+$$
+\frac{3}{4} < P(|X_n| \leq M) = \int_{-M}^M \frac{1}{\sqrt{2\pi b_n}}\, e^{-(x - a_n)^2/(2b_n)}\, dx \leq \frac{2M}{\sqrt{2\pi b_n}}.
+$$
+Solving for $b_n$, $b_n < \frac{1}{2\pi}\big(\frac{8M}{3}\big)^2$ for all $n \geq 1$.
+
+**Identifying the limits:** Let $\{n_j\}_{j \geq 1}$ be any subsequence. Both $\{a_{n_j}\}_{j \geq 1}$ and $\{b_{n_j}\}_{j \geq 1}$ are bounded, so by the Bolzano-Weierstrass theorem (used twice), there exists a further subsequence, which we denote by $\{m_j\}_{j \geq 1}$, such that $a_{m_j} \to a'$ and $b_{m_j} \to b'$ for some $a' \in \mathbb{R}$ and $b' \in [0, \infty)$. By Q2,
+$$
+X_{m_j} \Rightarrow N(a', b') \quad \text{as } j \to \infty.
+$$
+However, $X_{m_j} \Rightarrow X_0 \sim N(a_0, b_0)$ as well. By Q5, $N(a', b')$ and $N(a_0, b_0)$ are the same distribution, so they have the same mean and variance: $a' = a_0$ and $b' = b_0$.
+
+So every subsequence of $\{a_n\}_{n \geq 1}$ has a further subsequence converging to $a_0$, and every subsequence of $\{b_n\}_{n \geq 1}$ has a further subsequence converging to $b_0$. By Problem 2.37(a), $a_n \to a_0$ and $b_n \to b_0$, i.e., $E(X_n) \to E(X_0)$ and $\mathrm{Var}(X_n) \to \mathrm{Var}(X_0)$. //

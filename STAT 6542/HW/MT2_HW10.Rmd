@@ -1,0 +1,323 @@
+---
+title: "HW10"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 11.3
+
+Let $\{X_n\}_{n \geq 1}$ be a sequence of independent random variables with
+$$
+P(X_n = \pm 1) = \frac{1}{2} - \frac{1}{2\sqrt{n}}, \quad P(X_n = \pm n^2) = \frac{1}{2\sqrt{n}}, \quad n \geq 1.
+$$
+Find constants $\{a_n\}_{n \geq 1} \subset (0, \infty)$ and $\{b_n\}_{n \geq 1} \subset \mathbb{R}$ such that
+$$
+\frac{\sum_{j = 1}^n X_j - b_n}{a_n} \to^d N(0, 1).
+$$
+
+## Answer
+
+Take $b_n = 0$ and $a_n = \frac{\sqrt{2}}{3} n^{9/4}$ for all $n \geq 1$.
+
+We utilize the following results:
+
+- Definition 11.1.2 (Lindeberg condition): Let $\{X_{nj} : 1 \leq j \leq r_n\}_{n \geq 1}$ be a triangular array of independent random variables with $EX_{nj} = 0$ and $0 < EX_{nj}^2 < \infty$ (1.2), and let $s_n^2 \equiv \sum_{j = 1}^{r_n} EX_{nj}^2$. The Lindeberg condition holds if $\lim_{n \to \infty} s_n^{-2} \sum_{j = 1}^{r_n} EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) = 0$ for every $\epsilon > 0$.
+- Theorem 11.1.1 (Lindeberg CLT): If (1.2) and the Lindeberg condition hold, then $\frac{S_n}{s_n} \to^d N(0, 1)$, where $S_n \equiv \sum_{j = 1}^{r_n} X_{nj}$.
+- Theorem 9.1.6(ii) (Slutsky's theorem): If $X_n \to^d X$ and $Y_n \to^p a$, then $X_n Y_n \to^d aX$.
+
+*Proof.* Write $S_n \equiv \sum_{j = 1}^n X_j$ and $s_n^2 \equiv \mathrm{Var}(S_n)$, and take $r_n = n$ and $X_{nj} = X_j$ for $1 \leq j \leq n$.
+
+**Moments:** By symmetry, $EX_j = 0$. Also,
+$$
+EX_j^2 = 1^2 \cdot \Big(1 - \frac{1}{\sqrt{j}}\Big) + (j^2)^2 \cdot \frac{1}{\sqrt{j}} = 1 - j^{-1/2} + j^{7/2} \in (0, \infty),
+$$
+so (1.2) holds. Since $j^{7/2} \geq \int_{j - 1}^j x^{7/2}\, dx$ for all $j \geq 1$,
+$$
+s_n^2 = \sum_{j = 1}^n EX_j^2 \geq \sum_{j = 1}^n j^{7/2} \geq \int_0^n x^{7/2}\, dx = \frac{2}{9} n^{9/2}. \tag{1}
+$$
+
+**The Lindeberg condition:** Let $\epsilon > 0$ be given. For $1 \leq j \leq n$, $|X_j| \leq j^2 \leq n^2$, and by (1),
+$$
+\frac{\epsilon s_n}{n^2} \geq \frac{\epsilon \sqrt{2}}{3} n^{1/4} \to \infty.
+$$
+So there exists $N \geq 1$ such that $n^2 \leq \epsilon s_n$ for all $n \geq N$. For each such $n$, $I(|X_j| > \epsilon s_n) = 0$ for all $1 \leq j \leq n$, and the sum in the Lindeberg condition is exactly $0$. Since $\epsilon$ was arbitrary, the Lindeberg condition holds, and $\frac{S_n}{s_n} \to^d N(0, 1)$ by the Lindeberg CLT.
+
+**From $s_n$ to $a_n$:** By (1), $s_n^2 \geq a_n^2$. Also, $j^{7/2} \leq \int_j^{j + 1} x^{7/2}\, dx$ for all $j \geq 1$, so
+$$
+1 \leq \frac{s_n^2}{a_n^2} \leq \frac{n + \int_1^{n + 1} x^{7/2}\, dx}{\frac{2}{9} n^{9/2}} \leq \frac{n + \frac{2}{9}(n + 1)^{9/2}}{\frac{2}{9} n^{9/2}} \to 1.
+$$
+Hence $s_n/a_n \to 1$, and by Slutsky's theorem,
+$$
+\frac{S_n - b_n}{a_n} = \frac{S_n}{s_n} \cdot \frac{s_n}{a_n} \to^d N(0, 1). \quad //
+$$
+
+# Q2: 11.5
+
+Let $\{X_{nj} : 1 \leq j \leq r_n\}_{n \geq 1}$ be a triangular array of independent zero mean random variables satisfying the Lindeberg condition. Show that
+$$
+E\bigg[\max_{1 \leq j \leq r_n} \frac{X_{nj}^2}{s_n^2}\bigg] \to 0 \quad \text{as } n \to \infty,
+$$
+where $s_n^2 = \sum_{j = 1}^{r_n} \mathrm{Var}(X_{nj})$, $n \geq 1$.
+
+## Answer
+
+We utilize the following result:
+
+- Definition 11.1.2 (Lindeberg condition): For every $\epsilon > 0$, $\lim_{n \to \infty} s_n^{-2} \sum_{j = 1}^{r_n} EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) = 0$.
+
+*Proof.* Let $\epsilon > 0$ be given. For every $n \geq 1$ and $1 \leq j \leq r_n$, either $|X_{nj}| \leq \epsilon s_n$ or $|X_{nj}| > \epsilon s_n$, so
+$$
+X_{nj}^2 \leq \epsilon^2 s_n^2 + X_{nj}^2 I(|X_{nj}| > \epsilon s_n).
+$$
+The second term is nonnegative, so its maximum over $j$ is at most its sum over $j$. Hence
+$$
+\max_{1 \leq j \leq r_n} X_{nj}^2 \leq \epsilon^2 s_n^2 + \sum_{j = 1}^{r_n} X_{nj}^2 I(|X_{nj}| > \epsilon s_n).
+$$
+(We bound the max *before* taking expectations, since $E[\max_j]$ and $\max_j E$ are not the same thing.) Dividing by $s_n^2$ and taking expectations,
+$$
+0 \leq E\bigg[\max_{1 \leq j \leq r_n} \frac{X_{nj}^2}{s_n^2}\bigg] \leq \epsilon^2 + \frac{1}{s_n^2} \sum_{j = 1}^{r_n} EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) \to \epsilon^2 \quad \text{as } n \to \infty,
+$$
+by the Lindeberg condition. So $\limsup_n E\big[\max_{1 \leq j \leq r_n} X_{nj}^2/s_n^2\big] \leq \epsilon^2$. Since $\epsilon$ was arbitrary, the limit is $0$. //
+
+# Q3: 11.7
+
+For a sequence of random variables $\{X_n\}_{n \geq 1}$ and for a real number $r > 2$, show that
+$$
+\begin{aligned}
+&\lim_{n \to \infty} s_n^{-r} \sum_{j = 1}^n E|X_j|^r I(|X_j| > \epsilon s_n) = 0 \quad \text{for all } \epsilon \in (0, \infty) \\
+\iff\ &\lim_{n \to \infty} s_n^{-r} \sum_{j = 1}^n E|X_j|^r = 0,
+\end{aligned}
+$$
+where $s_n^2 = \sum_{j = 1}^n EX_j^2$.
+
+## Answer
+
+Note: We take $0 < s_n^2 < \infty$, so that both sides are defined.
+
+*Proof.* ($\Leftarrow$) For every $\epsilon > 0$, $0 \leq E|X_j|^r I(|X_j| > \epsilon s_n) \leq E|X_j|^r$. So if the second limit is $0$, then so is the first.
+
+($\Rightarrow$) Suppose the first limit is $0$ for all $\epsilon \in (0, \infty)$, and let $\epsilon > 0$ be given. For $1 \leq j \leq n$, we split $E|X_j|^r$ at $\epsilon s_n$:
+$$
+E|X_j|^r = E|X_j|^r I(|X_j| \leq \epsilon s_n) + E|X_j|^r I(|X_j| > \epsilon s_n).
+$$
+Since $r - 2 > 0$, on $\{|X_j| \leq \epsilon s_n\}$ we have $|X_j|^r = |X_j|^{r - 2} X_j^2 \leq (\epsilon s_n)^{r - 2} X_j^2$. So
+$$
+s_n^{-r} \sum_{j = 1}^n E|X_j|^r I(|X_j| \leq \epsilon s_n) \leq s_n^{-r} (\epsilon s_n)^{r - 2} \sum_{j = 1}^n EX_j^2 = s_n^{-r} (\epsilon s_n)^{r - 2} s_n^2 = \epsilon^{r - 2}.
+$$
+It then follows that
+$$
+0 \leq s_n^{-r} \sum_{j = 1}^n E|X_j|^r \leq \epsilon^{r - 2} + s_n^{-r} \sum_{j = 1}^n E|X_j|^r I(|X_j| > \epsilon s_n) \to \epsilon^{r - 2} \quad \text{as } n \to \infty.
+$$
+So $\limsup_n s_n^{-r} \sum_{j = 1}^n E|X_j|^r \leq \epsilon^{r - 2}$. Since $\epsilon$ was arbitrary and $\epsilon^{r - 2} \to 0$ as $\epsilon \downarrow 0$ (this is where $r > 2$ matters), the limit is $0$. //
+
+# Q4: 11.9
+
+Let $\{X_n\}_{n \geq 1}$ be a sequence of independent random variables such that
+$$
+P(X_n = \pm 1) = \frac{1}{4}, \quad P(X_n = \pm n) = \frac{1}{4n^2}
+$$
+and
+$$
+P(X_n = 0) = \frac{1}{2}\Big(1 - \frac{1}{n^2}\Big), \quad n \geq 1.
+$$
+
+## (a)
+
+Show that the triangular array $\{X_{nj} : 1 \leq j \leq n\}_{n \geq 1}$ with $X_{nj} = X_j/\sqrt{n}$, $1 \leq j \leq n$, $n \geq 1$ does not satisfy the Lindeberg condition.
+
+### Answer
+
+We utilize the following result:
+
+- Definition 11.1.2 (Lindeberg condition): For every $\epsilon > 0$, $\lim_{n \to \infty} s_n^{-2} \sum_{j = 1}^n EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) = 0$, where $s_n^2 = \sum_{j = 1}^n EX_{nj}^2$.
+
+*Proof.* By symmetry, $EX_{nj} = 0$. For every $j \geq 1$,
+$$
+EX_j^2 = 1^2 \cdot \frac{2}{4} + j^2 \cdot \frac{2}{4j^2} = \frac{1}{2} + \frac{1}{2} = 1,
+$$
+so $EX_{nj}^2 = \frac{1}{n}$ and $s_n^2 = \sum_{j = 1}^n \frac{1}{n} = 1$.
+
+Let $\epsilon > 0$ be given. If $j > \epsilon\sqrt{n}$, then $|X_j| > \epsilon\sqrt{n}$ on the event $\{|X_j| = j\}$, so
+$$
+EX_j^2 I(|X_j| > \epsilon\sqrt{n}) \geq j^2 P(|X_j| = j) \geq j^2 \cdot \frac{1}{2j^2} = \frac{1}{2}.
+$$
+At least $n - \epsilon\sqrt{n}$ of the indices $1 \leq j \leq n$ satisfy $j > \epsilon\sqrt{n}$. It then follows that
+$$
+\begin{aligned}
+\frac{1}{s_n^2} \sum_{j = 1}^n EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) &= \frac{1}{n} \sum_{j = 1}^n EX_j^2 I(|X_j| > \epsilon\sqrt{n}) && \text{(as $s_n = 1$)} \\
+&\geq \frac{n - \epsilon\sqrt{n}}{2n} = \frac{1}{2} - \frac{\epsilon}{2\sqrt{n}} \to \frac{1}{2} > 0.
+\end{aligned}
+$$
+So the Lindeberg condition fails (for every $\epsilon > 0$, though one would do). //
+
+## (b)
+
+Show that there exists $\sigma \in (0, \infty)$ such that
+$$
+\frac{S_n}{\sqrt{n}} \to^d N(0, \sigma^2).
+$$
+Find $\sigma^2$.
+
+### Answer
+
+$\sigma^2 = \frac{1}{2}$.
+
+We utilize the following results:
+
+- Theorem 7.2.2(a) (first Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(A_n) < \infty$, then $P(A_n \text{ i.o.}) = 0$.
+- Corollary 11.1.2 (CLT for iid random variables): If $\{Y_n\}_{n \geq 1}$ are iid with $EY_1 = \mu$ and $\mathrm{Var}(Y_1) = \sigma^2 \in (0, \infty)$, then $\sqrt{n}(\bar{Y}_n - \mu) \to^d N(0, \sigma^2)$.
+- Theorem 9.1.6(i) and (ii) (Slutsky's theorem): If $U_n \to^d U$ and $V_n \to^p a$, then $U_n + V_n \to^d U + a$ and $U_n V_n \to^d aU$.
+
+*Proof.* (The values $\pm n$ account for half of the variance of $X_n$, but they show up only finitely often. So we throw them out.) Define $Y_n \equiv X_n I(|X_n| \leq 1)$ for $n \geq 1$.
+
+**The $Y_n$'s:** For $n \geq 2$, $P(Y_n = \pm 1) = \frac{1}{4}$ and $P(Y_n = 0) = \frac{1}{2}$, which does not depend on $n$. So $\{Y_n\}_{n \geq 2}$ are iid with $EY_n = 0$ and $\mathrm{Var}(Y_n) = EY_n^2 = \frac{1}{2}$. By the CLT for iid random variables and Slutsky's theorem,
+$$
+\frac{1}{\sqrt{n}} \sum_{j = 1}^n Y_j = \frac{Y_1}{\sqrt{n}} + \sqrt{\frac{n - 1}{n}} \cdot \frac{1}{\sqrt{n - 1}} \sum_{j = 2}^n Y_j \to^d N\Big(0, \frac{1}{2}\Big).
+$$
+
+**Replacing $Y_n$ with $X_n$:** For $n \geq 2$, $P(X_n \neq Y_n) = P(|X_n| = n) = \frac{1}{2n^2}$, and $Y_1 = X_1$. So $\sum_{n = 1}^\infty P(X_n \neq Y_n) < \infty$, and by the first Borel-Cantelli lemma, w.p. 1, $X_n \neq Y_n$ for only finitely many $n$. So w.p. 1, $\sum_{j = 1}^n (X_j - Y_j)$ does not change once $n$ is large enough, and
+$$
+\frac{1}{\sqrt{n}} \sum_{j = 1}^n (X_j - Y_j) \to 0 \quad \text{w.p. 1, and hence in probability.}
+$$
+
+Combining the two with Slutsky's theorem,
+$$
+\frac{S_n}{\sqrt{n}} = \frac{1}{\sqrt{n}} \sum_{j = 1}^n Y_j + \frac{1}{\sqrt{n}} \sum_{j = 1}^n (X_j - Y_j) \to^d N\Big(0, \frac{1}{2}\Big). \quad //
+$$
+
+# Q5: 11.19
+
+For any random variable $X$, show that $EX^2 < \infty$ implies
+$$
+\frac{y^2 P(|X| > y)}{E(X^2 I(|X| \leq y))} \to 0
+$$
+as $y \to \infty$. Give an example to show that the converse is false.
+
+(**Hint:** Consider a random variable $X$ with pdf $f(x) = c_1 |x|^{-3}$ for $|x| > 2$.)
+
+## Answer
+
+For the converse, take $X$ as in the hint, with $c_1 = 4$.
+
+Note: We take $P(X = 0) < 1$, since otherwise the ratio is $\frac{0}{0}$ for every $y$.
+
+We utilize the following results:
+
+- Corollary 2.3.12 (DCT): If $|f_n| \leq g$ a.e. $(\mu)$ for all $n \geq 1$, with $\int g\, d\mu < \infty$, and $f_n \to f$ a.e. $(\mu)$, then $\int f_n\, d\mu \to \int f\, d\mu$.
+- Theorem 2.3.4 (MCT): For nonnegative measurable $f_n \uparrow f$, $\int f_n\, d\mu \uparrow \int f\, d\mu$.
+
+*Proof.* Suppose $EX^2 < \infty$.
+
+**Numerator:** On $\{|X| > y\}$, $y^2 \leq X^2$. As $y \to \infty$, $X^2 I(|X| > y) \to 0$, and $X^2 I(|X| > y) \leq X^2$ with $EX^2 < \infty$. So by the DCT,
+$$
+0 \leq y^2 P(|X| > y) = E\big[y^2 I(|X| > y)\big] \leq E\big[X^2 I(|X| > y)\big] \to 0 \quad \text{as } y \to \infty.
+$$
+
+**Denominator:** As $y \uparrow \infty$, $X^2 I(|X| \leq y) \uparrow X^2$. So by the MCT, $E(X^2 I(|X| \leq y)) \uparrow EX^2$, and $EX^2 > 0$, since $P(X = 0) < 1$.
+
+So the ratio goes to $0/EX^2 = 0$ as $y \to \infty$.
+
+**The converse is false:** Let $X$ have pdf $f(x) = c_1 |x|^{-3} I(|x| > 2)$. Since
+$$
+1 = 2\int_2^\infty c_1 x^{-3}\, dx = 2c_1 \cdot \frac{1}{8} = \frac{c_1}{4},
+$$
+$c_1 = 4$. For $y > 2$,
+$$
+\begin{aligned}
+y^2 P(|X| > y) &= y^2 \cdot 2\int_y^\infty 4x^{-3}\, dx = y^2 \cdot \frac{4}{y^2} = 4, \\
+E\big(X^2 I(|X| \leq y)\big) &= 2\int_2^y x^2 \cdot 4x^{-3}\, dx = 8\int_2^y \frac{dx}{x} = 8\log\Big(\frac{y}{2}\Big).
+\end{aligned}
+$$
+So
+$$
+\frac{y^2 P(|X| > y)}{E(X^2 I(|X| \leq y))} = \frac{4}{8\log(y/2)} = \frac{1}{2\log(y/2)} \to 0 \quad \text{as } y \to \infty.
+$$
+However, by the MCT, $EX^2 = \lim_{y \to \infty} 8\log(y/2) = \infty$. So the ratio can go to $0$ without $EX^2 < \infty$, and the converse is false. //
+
+\newpage
+
+# Q6: 11.20
+
+Let $\{X_n\}_{n \geq 1}$ be a sequence of iid random variables with common distribution
+$$
+P(X_1 \in A) = \int_A |x|^{-3} I(|x| > 1)\, dx, \quad A \in \mathcal{B}(\mathbb{R}).
+$$
+Find constants $\{a_n\}_{n \geq 1} \subset (0, \infty)$ and $\{b_n\}_{n \geq 1} \subset \mathbb{R}$ such that
+$$
+\frac{S_n - b_n}{a_n} \to^d N(0, 1)
+$$
+where $S_n = \sum_{j = 1}^n X_j$, $n \geq 1$.
+
+## Answer
+
+Take $b_n = 0$ for all $n \geq 1$, and $a_n = \sqrt{n \log n}$ for $n \geq 2$ (and, say, $a_1 = 1$, since $\log 1 = 0$).
+
+We utilize the following results:
+
+- Definition 11.1.2 (Lindeberg condition) and Theorem 11.1.1 (Lindeberg CLT), as stated in Q1: If $\{X_{nj} : 1 \leq j \leq n\}_{n \geq 1}$ is a triangular array of independent random variables satisfying (1.2) and the Lindeberg condition, then $\frac{1}{s_n} \sum_{j = 1}^n X_{nj} \to^d N(0, 1)$, where $s_n^2 \equiv \sum_{j = 1}^n EX_{nj}^2$.
+- Theorem 9.1.6(i) and (ii) (Slutsky's theorem): If $U_n \to^d U$ and $V_n \to^p a$, then $U_n + V_n \to^d U + a$ and $U_n V_n \to^d aU$.
+
+*Proof.* For $x \geq 1$, $P(|X_1| > x) = 2\int_x^\infty u^{-3}\, du = x^{-2}$. However, $EX_1^2 = 2\int_1^\infty x^{-1}\, dx = \infty$, so the CLT for iid random variables does not apply to the $X_j$'s. Instead, we truncate them. For $n \geq 3$ (so that $\log n > 1$) and $1 \leq j \leq n$, define
+$$
+c_n \equiv \sqrt{n}\, (\log n)^{1/4}, \quad X_{nj} \equiv X_j I(|X_j| \leq c_n), \quad \text{and} \quad T_n \equiv \sum_{j = 1}^n X_{nj}.
+$$
+(Note that $c_n$ is a bit larger than $\sqrt{n}$ and a bit smaller than $\sqrt{n \log n}$. We use the former to show that truncating costs us nothing, and the latter for the Lindeberg condition.)
+
+**Truncating costs nothing:** If $S_n \neq T_n$, then $|X_j| > c_n$ for at least one $1 \leq j \leq n$. So
+$$
+P(S_n \neq T_n) \leq \sum_{j = 1}^n P(|X_j| > c_n) = n c_n^{-2} = \frac{n}{n(\log n)^{1/2}} = (\log n)^{-1/2} \to 0. \tag{2}
+$$
+
+**Moments:** By symmetry, $EX_{nj} = 0$. Also, $EX_{nj}^2 = 2\int_1^{c_n} x^2 \cdot x^{-3}\, dx = 2\log c_n > 0$. Since $\log c_n = \frac{1}{2}\log n + \frac{1}{4}\log\log n$,
+$$
+s_n^2 \equiv \mathrm{Var}(T_n) = 2n\log c_n = n\log n + \frac{n}{2}\log\log n, \quad \text{so} \quad \frac{s_n^2}{n\log n} = 1 + \frac{\log\log n}{2\log n} \to 1. \tag{3}
+$$
+
+**The Lindeberg condition:** Let $\epsilon > 0$ be given. By (3), $s_n^2 \geq n\log n$, so
+$$
+\frac{c_n^2}{s_n^2} \leq \frac{n(\log n)^{1/2}}{n\log n} = (\log n)^{-1/2} \to 0.
+$$
+So for all large $n$, $|X_{nj}| \leq c_n \leq \epsilon s_n$ for every $1 \leq j \leq n$, and $s_n^{-2} \sum_{j = 1}^n EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) = 0$. Since $\epsilon$ was arbitrary, the Lindeberg condition holds, and $T_n/s_n \to^d N(0, 1)$ by the Lindeberg CLT.
+
+**Back to $S_n$:** With $a_n = \sqrt{n\log n}$,
+$$
+\frac{S_n}{a_n} = \frac{T_n}{s_n} \cdot \frac{s_n}{a_n} + \frac{S_n - T_n}{a_n}.
+$$
+By (3), $s_n/a_n \to 1$, so the first term converges in distribution to $N(0, 1)$ by Slutsky's theorem (ii). For the second, for any $\delta > 0$, $P(|S_n - T_n|/a_n > \delta) \leq P(S_n \neq T_n) \to 0$ by (2), so it goes to $0$ in probability. By Slutsky's theorem (i),
+$$
+\frac{S_n - b_n}{a_n} = \frac{S_n}{\sqrt{n\log n}} \to^d N(0, 1). \quad //
+$$
+
+# Q7: 11.21
+
+Show using characteristic functions that if $X_1, X_2, \ldots, X_k$ are iid Cauchy$(\mu, \sigma)$ random variables, then $S_k \equiv \sum_{i = 1}^k X_i$ has a Cauchy$(k\mu, k\sigma)$ distribution.
+
+(See page 327, AL. If $Z$ is standard Cauchy$(0, 1)$, then $X \sim$ Cauchy$(\mu, \sigma)$ is $X =^d \mu + \sigma Z$.)
+
+## Answer
+
+We utilize the following results:
+
+- Example 10.2.1, (2.13): If $Z \sim$ Cauchy$(0, 1)$, then $\phi_Z(t) = e^{-|t|}$, $t \in \mathbb{R}$.
+- Proposition 10.4.6 (HW9 Q5): If $X_1, \ldots, X_k$ are independent, then $\phi_{(X_1, \ldots, X_k)}(t_1, \ldots, t_k) = \prod_{j = 1}^k \phi_{X_j}(t_j)$ for all $t_1, \ldots, t_k \in \mathbb{R}$.
+- Corollary 10.2.5 (uniqueness): The characteristic function $\phi_X$ determines the cdf of $X$ uniquely.
+
+*Proof.* **One Cauchy:** Let $\mu \in \mathbb{R}$ and $\sigma > 0$, and let $X \sim$ Cauchy$(\mu, \sigma)$. Since $X =^d \mu + \sigma Z$,
+$$
+\phi_X(t) = E\big(e^{\iota t(\mu + \sigma Z)}\big) = e^{\iota\mu t}\, \phi_Z(\sigma t) = e^{\iota\mu t - |\sigma t|} = e^{\iota\mu t - \sigma|t|}, \quad t \in \mathbb{R}. \tag{4}
+$$
+
+**The sum:** Let $t \in \mathbb{R}$ be given. Then
+$$
+\begin{aligned}
+\phi_{S_k}(t) &= E\big(e^{\iota t(X_1 + \cdots + X_k)}\big) = \phi_{(X_1, \ldots, X_k)}(t, \ldots, t) \\
+&= \prod_{j = 1}^k \phi_{X_j}(t) && \text{(Proposition 10.4.6)} \\
+&= \big(e^{\iota\mu t - \sigma|t|}\big)^k && \text{(by (4))} \\
+&= e^{\iota(k\mu)t - (k\sigma)|t|}.
+\end{aligned}
+$$
+By (4), with $k\mu$ and $k\sigma$ in place of $\mu$ and $\sigma$, this is the characteristic function of a Cauchy$(k\mu, k\sigma)$ random variable. Since $t$ was arbitrary, $S_k \sim$ Cauchy$(k\mu, k\sigma)$ by Corollary 10.2.5. //

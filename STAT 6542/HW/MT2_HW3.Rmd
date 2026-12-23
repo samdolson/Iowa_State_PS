@@ -1,0 +1,330 @@
+---
+title: "HW3"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 7.1
+
+Give an example of three events $A_1, A_2, A_3$ on some probability space such that they are pairwise independent but not independent.
+
+(**Hint:** Consider iid random variables $X_1, X_2, X_3$ with $P(X_1 = 1) = \frac{1}{2} = P(X_1 = 0)$ and the events $A_1 = \{X_1 = X_2\}$, $A_2 = \{X_1 = X_3\}$, $A_3 = \{X_3 = X_2\}$.)
+
+## Answer
+
+Take $X_1, X_2, X_3$ and $A_1, A_2, A_3$ as in the hint.
+
+We utilize the following result:
+
+- Definition 7.1.1: $A_1, A_2, A_3$ are independent if $P\big(\bigcap_{i \in J} A_i\big) = \prod_{i \in J} P(A_i)$ for every nonempty $J \subset \{1, 2, 3\}$, and pairwise independent if $P(A_i \cap A_j) = P(A_i)P(A_j)$ for all $i \neq j$.
+
+*Proof.* Since $X_1, X_2, X_3$ are iid, each of the $8$ possible values of $(X_1, X_2, X_3) \in \{0, 1\}^3$ has probability $\frac{1}{8}$. The events are:
+
+| $(X_1, X_2, X_3)$ | $A_1$ | $A_2$ | $A_3$ |
+|:-----------------:|:-----:|:-----:|:-----:|
+| $(0, 0, 0)$ | $\in$ | $\in$ | $\in$ |
+| $(0, 0, 1)$ | $\in$ | | |
+| $(0, 1, 0)$ | | $\in$ | |
+| $(0, 1, 1)$ | | | $\in$ |
+| $(1, 0, 0)$ | | | $\in$ |
+| $(1, 0, 1)$ | | $\in$ | |
+| $(1, 1, 0)$ | $\in$ | | |
+| $(1, 1, 1)$ | $\in$ | $\in$ | $\in$ |
+
+**Pairwise independent:** Each $A_i$ contains $4$ of the $8$ outcomes, so $P(A_i) = \frac{4}{8} = \frac{1}{2}$ for $i = 1, 2, 3$. For $i \neq j$, $A_i \cap A_j$ contains only $(0, 0, 0)$ and $(1, 1, 1)$, so
+$$
+P(A_i \cap A_j) = \frac{2}{8} = \frac{1}{4} = \frac{1}{2} \cdot \frac{1}{2} = P(A_i)P(A_j).
+$$
+
+**Not independent:** $A_1 \cap A_2 \cap A_3$ also contains only $(0, 0, 0)$ and $(1, 1, 1)$, so
+$$
+P(A_1 \cap A_2 \cap A_3) = \frac{1}{4} \neq \frac{1}{8} = P(A_1)P(A_2)P(A_3). \quad //
+$$
+
+\newpage
+
+# Q2: 7.6 (a)
+
+Let $X_1$ and $X_2$ be independent random variables. (a) Show that for any $p > 0$,
+$$
+E|X_1 + X_2|^p < \infty \quad \text{iff} \quad E|X_1|^p < \infty,\ E|X_2|^p < \infty.
+$$
+Show that this is false if $X_1$ and $X_2$ are not independent.
+
+(**Hint:** Use Fubini's theorem to conclude that $E|X_1 + X_2|^p < \infty$ implies that $E|X_1 + x_2|^p < \infty$ for some $x_2$ and hence $E|X_1|^p < \infty$.)
+
+(**Hint:** Let $\mu_1(B) = P(X_1 \in B)$, $\mu_2(B) = P(X_2 \in B)$ for $B \in \mathcal{B}(\mathbb{R})$ denote the marginal distributions of $X_1$ and $X_2$. If $\nu$ denotes the joint distribution of $(X_1, X_2)$ on $\mathcal{B}(\mathbb{R}^2)$ (i.e., $\nu(A) = P((X_1, X_2) \in A)$ for $A \in \mathcal{B}(\mathbb{R}^2)$), then for any $A_1, A_2 \in \mathcal{B}(\mathbb{R})$, the measurable rectangle $A_1 \times A_2 \in \mathcal{B}(\mathbb{R}^2)$ and
+$$
+\begin{aligned}
+\nu(A_1 \times A_2) &= P\big((X_1, X_2) \in A_1 \times A_2\big) = P(X_1 \in A_1, X_2 \in A_2) \\
+&= P(X_1 \in A_1)P(X_2 \in A_2) = \mu_1(A_1)\mu_2(A_2),
+\end{aligned}
+$$
+using independence. Hence, the measure $\nu$ and the product measure $\mu_1 \times \mu_2$ match for all measurable rectangles $A_1 \times A_2 \in \mathcal{B}(\mathbb{R}^2)$ and $\sigma\langle \{A_1 \times A_2 : A_1, A_2 \in \mathcal{B}(\mathbb{R})\} \rangle = \mathcal{B}(\mathbb{R}^2)$, so that the measure $\nu$ and the product measure $\mu_1 \times \mu_2$ must match on all of $\mathcal{B}(\mathbb{R}^2)$ (cf. Theorem 1.2.4, AL). That is, the joint distribution of $(X_1, X_2)$ on $\mathbb{R}^2$ is given by $\mu_1 \times \mu_2$ and $E|X_i| = \int_{\mathbb{R}} |x_i|\, d\mu_i(x_i)$ and
+$$
+E|X_1 + X_2| = \int_{\mathbb{R}} \int_{\mathbb{R}} |x_1 + x_2|\, d\big(\mu_1(x_1) \times \mu_2(x_2)\big).
+$$
+Now see the Tonelli theorem.)
+
+## Answer
+
+We utilize the following results:
+
+- Second hint: For independent $X_1$ and $X_2$, the joint distribution of $(X_1, X_2)$ is $\mu_1 \times \mu_2$.
+- Theorem 5.2.1 (Tonelli's theorem): For $\sigma$-finite $\mu_1$, $\mu_2$ and $\mathcal{F}_1 \times \mathcal{F}_2$-measurable $w \geq 0$, the inner integrals of $w$ are measurable, and either iterated integral of $w$ equals $\int w\, d(\mu_1 \times \mu_2)$.
+- Proposition 2.3.10: If $\int |h|\, d\mu < \infty$, then $|h| < \infty$ a.e. $(\mu)$.
+
+*Proof.* For any $a, b \in \mathbb{R}$ and $p > 0$,
+$$
+|a + b|^p \leq \big(2 \max\{|a|, |b|\}\big)^p = 2^p \max\{|a|^p, |b|^p\} \leq 2^p\big(|a|^p + |b|^p\big). \tag{1}
+$$
+(We use this in place of the triangle inequality for $\| \cdot \|_p$, which would need $p \geq 1$.)
+
+($\Leftarrow$) Suppose $E|X_1|^p < \infty$ and $E|X_2|^p < \infty$. By (1), $E|X_1 + X_2|^p \leq 2^p\big(E|X_1|^p + E|X_2|^p\big) < \infty$.
+
+($\Rightarrow$) Suppose $E|X_1 + X_2|^p < \infty$. Since $X_1$ and $X_2$ are independent, Tonelli's theorem gives
+$$
+\int_{\mathbb{R}} \bigg[\int_{\mathbb{R}} |x_1 + x_2|^p\, \mu_1(dx_1)\bigg] \mu_2(dx_2) = E|X_1 + X_2|^p < \infty.
+$$
+The inner integral is $E|X_1 + x_2|^p$, so by Proposition 2.3.10, $E|X_1 + x_2|^p < \infty$ for $\mu_2$-almost all $x_2$. Since $\mu_2(\mathbb{R}) = 1$, there exists at least one such $x_2 \in \mathbb{R}$. For this $x_2$, (1) with $a = X_1 + x_2$ and $b = -x_2$ gives
+$$
+E|X_1|^p \leq 2^p\big(E|X_1 + x_2|^p + |x_2|^p\big) < \infty.
+$$
+Exchanging the roles of $X_1$ and $X_2$, $E|X_2|^p < \infty$ as well.
+
+**False without independence:** Given $p > 0$, let $X_1$ have density $p\, x^{-p - 1} I_{(1, \infty)}(x)$ w.r.t. $m$, and take $X_2 \equiv -X_1$. Then $X_1 + X_2 \equiv 0$, so $E|X_1 + X_2|^p = 0 < \infty$. However,
+$$
+E|X_2|^p = E|X_1|^p = \int_1^\infty x^p \cdot p\, x^{-p - 1}\, dx = p \int_1^\infty \frac{dx}{x} = \infty. \quad //
+$$
+
+\newpage
+
+# Q3: 7.11
+
+For any nonnegative random variable $X$, show that $E|X| < \infty$ iff $\sum_{n = 1}^\infty P(|X| > \epsilon n) < \infty$ for every $\epsilon > 0$.
+
+## Answer
+
+We utilize the following results:
+
+- Theorem 5.2.1 (Tonelli's theorem): For $\sigma$-finite $\mu_1$, $\mu_2$ and $\mathcal{F}_1 \times \mathcal{F}_2$-measurable $w \geq 0$, either iterated integral of $w$ equals $\int w\, d(\mu_1 \times \mu_2)$.
+- Corollary 2.3.5: $\int \big(\sum_{n = 1}^\infty h_n\big)\, d\mu = \sum_{n = 1}^\infty \int h_n\, d\mu$ for nonnegative measurable $\{h_n\}_{n \geq 1}$.
+
+*Proof.* **Claim:** For any nonnegative random variable $Y$,
+$$
+\sum_{n = 1}^\infty P(Y > n) \leq EY \leq 1 + \sum_{n = 1}^\infty P(Y > n). \tag{2}
+$$
+Since $y = \int_0^\infty I(y > t)\, dt$ for every $y \geq 0$, Tonelli's theorem gives
+$$
+EY = \int_\Omega \bigg[\int_0^\infty I(Y > t)\, dt\bigg] dP = \int_0^\infty \bigg[\int_\Omega I(Y > t)\, dP\bigg] dt = \int_0^\infty P(Y > t)\, dt.
+$$
+Splitting the integral at the integers (Corollary 2.3.5),
+$$
+EY = \sum_{n = 0}^\infty \int_n^{n + 1} P(Y > t)\, dt.
+$$
+Now $t \mapsto P(Y > t)$ is nonincreasing, so $P(Y > n + 1) \leq P(Y > t) \leq P(Y > n)$ for $n \leq t \leq n + 1$, and the interval $[n, n + 1]$ has length $1$. So
+$$
+\sum_{n = 0}^\infty P(Y > n + 1) \leq EY \leq \sum_{n = 0}^\infty P(Y > n).
+$$
+The left side is $\sum_{n = 1}^\infty P(Y > n)$, and the right side is $P(Y > 0) + \sum_{n = 1}^\infty P(Y > n) \leq 1 + \sum_{n = 1}^\infty P(Y > n)$, so (2) holds.
+
+Now let $\epsilon > 0$ be given, and apply (2) with $Y \equiv |X|/\epsilon$. Since $\{Y > n\} = \{|X| > \epsilon n\}$ and $EY = E|X|/\epsilon$,
+$$
+\sum_{n = 1}^\infty P(|X| > \epsilon n) \leq \frac{E|X|}{\epsilon} \leq 1 + \sum_{n = 1}^\infty P(|X| > \epsilon n). \tag{3}
+$$
+
+($\Rightarrow$) If $E|X| < \infty$, then the first inequality in (3) gives $\sum_{n = 1}^\infty P(|X| > \epsilon n) < \infty$. Since $\epsilon$ was arbitrary, this holds for every $\epsilon > 0$.
+
+($\Leftarrow$) Suppose $\sum_{n = 1}^\infty P(|X| > \epsilon n) < \infty$ for every $\epsilon > 0$. Taking $\epsilon = 1$ in the second inequality in (3) gives $E|X| < \infty$. //
+
+\newpage
+
+# Q4: 7.12 (a), (b 'if' part)
+
+Let $\{X_i\}_{i \geq 1}$ be a sequence of pairwise independent and identically distributed random variables. (You may assume the $X_i$ are independent and identically distributed.)
+
+## (a)
+
+Show that $\lim_{n \to \infty} \frac{X_n}{n} = 0$ w.p. 1 iff $E|X_1| < \infty$.
+
+(**Hint:** $E|X_1| < \infty \iff \sum_{n = 1}^\infty P(|X_n| > \epsilon n) < \infty$ for all $\epsilon > 0$.)
+
+### Answer
+
+We utilize the following results:
+
+- Q3: For a random variable $X$, $E|X| < \infty$ iff $\sum_{n = 1}^\infty P(|X| > \epsilon n) < \infty$ for every $\epsilon > 0$.
+- Proposition 7.2.3(a): If $\sum_{n = 1}^\infty P(|Y_n| > \epsilon) < \infty$ for each $\epsilon > 0$, then $P(\lim_n Y_n = 0) = 1$.
+- Proposition 7.2.3(b): If $\{Y_n\}_{n \geq 1}$ are pairwise independent and $P(\lim_n Y_n = 0) = 1$, then $\sum_{n = 1}^\infty P(|Y_n| > \epsilon) < \infty$ for each $\epsilon > 0$.
+
+*Proof.* Write $Y_n \equiv X_n/n$. Since $X_n$ and $X_1$ have the same distribution, for every $\epsilon > 0$,
+$$
+\sum_{n = 1}^\infty P(|Y_n| > \epsilon) = \sum_{n = 1}^\infty P(|X_n| > \epsilon n) = \sum_{n = 1}^\infty P(|X_1| > \epsilon n). \tag{4}
+$$
+
+($\Leftarrow$) Suppose $E|X_1| < \infty$. By Q3, the right side of (4) is finite for every $\epsilon > 0$. So $Y_n = X_n/n \to 0$ w.p. 1 by Proposition 7.2.3(a).
+
+($\Rightarrow$) Suppose $X_n/n \to 0$ w.p. 1. The $Y_n$'s are pairwise independent, since the $X_n$'s are, so by Proposition 7.2.3(b), the left side of (4) is finite for every $\epsilon > 0$. Thus $E|X_1| < \infty$ by Q3. //
+
+## (b)
+
+Show that if $|X_n|^{1/n} \to 1$ w.p. 1, then $E(\log|X_1|)^+ < \infty$.
+
+### Answer
+
+We utilize the following results:
+
+- Theorem 7.2.2(b) (second Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(A_n) = \infty$ and $\{A_n\}_{n \geq 1}$ are pairwise independent, then $P(A_n \text{ i.o.}) = 1$.
+- (2), from Q3: For any random variable $Y \geq 0$, $EY \leq 1 + \sum_{n = 1}^\infty P(Y > n)$.
+
+*Proof.* For $n \geq 1$, define
+$$
+A_n \equiv \{|X_n|^{1/n} > e\} = \{|X_n| > e^n\} = \{(\log|X_n|)^+ > n\},
+$$
+where we take $\log 0 \equiv -\infty$, so that $(\log 0)^+ = 0$. If $|X_n(\omega)|^{1/n} \to 1$, then, as $1 < e$, $\omega \in A_n$ for at most finitely many $n$. So $P(A_n \text{ i.o.}) = 0$.
+
+The $A_n$'s are pairwise independent, since the $X_n$'s are, so if $\sum_{n = 1}^\infty P(A_n)$ were infinite, then the second Borel-Cantelli lemma would give $P(A_n \text{ i.o.}) = 1$, a contradiction. Hence $\sum_{n = 1}^\infty P(A_n) < \infty$. Write $Y \equiv (\log|X_1|)^+ \geq 0$. Since the $X_n$'s are identically distributed,
+$$
+EY \leq 1 + \sum_{n = 1}^\infty P\big((\log|X_1|)^+ > n\big) = 1 + \sum_{n = 1}^\infty P(A_n) < \infty,
+$$
+by (2). That is, $E(\log|X_1|)^+ < \infty$. //
+
+\newpage
+
+# Q5: 7.13
+
+Let $\{X_i\}_{i \geq 1}$ be a sequence of identically distributed random variables and let $M_n = \max\{|X_j| : 1 \leq j \leq n\}$.
+
+## (a)
+
+If $E|X_1|^\alpha < \infty$ for some $\alpha \in (0, \infty)$, then show that
+$$
+\frac{M_n}{n^{1/\alpha}} \to 0 \quad \text{w.p. 1}. \tag{3.7}
+$$
+
+(**Hint:** Fix $\epsilon > 0$. Let $A_n = \{|X_n| > \epsilon n^{1/\alpha}\}$. Apply the first Borel-Cantelli lemma.)
+
+### Answer
+
+We utilize the following results:
+
+- Q3: For a random variable $X$, $E|X| < \infty$ iff $\sum_{n = 1}^\infty P(|X| > \epsilon n) < \infty$ for every $\epsilon > 0$.
+- Proposition 7.2.3(a) (from the first Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(|Y_n| > \epsilon) < \infty$ for each $\epsilon > 0$, then $P(\lim_n Y_n = 0) = 1$.
+
+*Proof.* We first show that $X_n/n^{1/\alpha} \to 0$ w.p. 1, and then pass from $X_n$ to $M_n$.
+
+**$X_n/n^{1/\alpha} \to 0$ w.p. 1:** Let $\epsilon > 0$ be given, and let $A_n$ be as in the hint. Since the $X_n$'s are identically distributed,
+$$
+\sum_{n = 1}^\infty P(A_n) = \sum_{n = 1}^\infty P\big(|X_n|^\alpha > \epsilon^\alpha n\big) = \sum_{n = 1}^\infty P\big(|X_1|^\alpha > \epsilon^\alpha n\big) < \infty,
+$$
+by Q3, applied to $|X_1|^\alpha$ and $\epsilon^\alpha > 0$. Since $\epsilon$ was arbitrary, Proposition 7.2.3(a) applies to $Y_n \equiv X_n/n^{1/\alpha}$.
+
+**$M_n/n^{1/\alpha} \to 0$ w.p. 1:** Let $\omega$ be such that $X_n(\omega)/n^{1/\alpha} \to 0$, and let $\epsilon > 0$ be given. There exists $m \geq 1$, depending on $\omega$ and $\epsilon$, such that $|X_j(\omega)| \leq \epsilon j^{1/\alpha}$ for all $j > m$. For $n > m$, the maximum is attained either at some $j \leq m$ or at some $m < j \leq n$, so
+$$
+\frac{M_n(\omega)}{n^{1/\alpha}} \leq \frac{\max_{1 \leq j \leq m} |X_j(\omega)|}{n^{1/\alpha}} + \frac{\max_{m < j \leq n} \epsilon j^{1/\alpha}}{n^{1/\alpha}} \leq \frac{\max_{1 \leq j \leq m} |X_j(\omega)|}{n^{1/\alpha}} + \epsilon.
+$$
+With $m$ fixed, the first term goes to $0$ as $n \to \infty$, so $\limsup_n M_n(\omega)/n^{1/\alpha} \leq \epsilon$. Since $\epsilon$ was arbitrary, $M_n(\omega)/n^{1/\alpha} \to 0$. The set of all such $\omega$ has probability $1$, so (3.7) holds. //
+
+## (b)
+
+Show that if $\{X_i\}_{i \geq 1}$ are iid satisfying (3.7) for some $\alpha > 0$, then $E|X_1|^\alpha < \infty$.
+
+(**Hint:** Apply the second Borel-Cantelli lemma.)
+
+### Answer
+
+We utilize the following results:
+
+- Proposition 7.2.3(b) (from the second Borel-Cantelli lemma): If $\{Y_n\}_{n \geq 1}$ are pairwise independent and $P(\lim_n Y_n = 0) = 1$, then $\sum_{n = 1}^\infty P(|Y_n| > \epsilon) < \infty$ for each $\epsilon > 0$.
+- (2), from Q3: For any random variable $Y \geq 0$, $EY \leq 1 + \sum_{n = 1}^\infty P(Y > n)$.
+
+*Proof.* (The $M_n$'s are not independent, but the $X_n$'s are, so we go back to those.) Since $|X_n| \leq M_n$,
+$$
+0 \leq \frac{|X_n|}{n^{1/\alpha}} \leq \frac{M_n}{n^{1/\alpha}} \to 0 \quad \text{w.p. 1}.
+$$
+So $Y_n \equiv X_n/n^{1/\alpha} \to 0$ w.p. 1, and $\{Y_n\}_{n \geq 1}$ are independent. By Proposition 7.2.3(b), with $\epsilon = 1$,
+$$
+\infty > \sum_{n = 1}^\infty P\big(|X_n| > n^{1/\alpha}\big) = \sum_{n = 1}^\infty P\big(|X_n|^\alpha > n\big) = \sum_{n = 1}^\infty P\big(|X_1|^\alpha > n\big),
+$$
+as the $X_n$'s are identically distributed. Then $E|X_1|^\alpha < \infty$ by (2), with $Y = |X_1|^\alpha$. //
+
+# Q6: 7.22
+
+Let $f, g : \mathbb{R} \to \mathbb{R}$ be monotone nondecreasing. Show that for any random variable $X$
+$$
+Ef(X)g(X) \geq Ef(X)\, Eg(X)
+$$
+provided all the expectations exist.
+
+(**Hint:** Let $Y$ be independent of $X$ with same distribution. Note that $Z = \big(f(X) - f(Y)\big)\big(g(X) - g(Y)\big) \geq 0$ w.p. 1.)
+
+## Answer
+
+Note: We read "all the expectations exist" as $f(X)$, $g(X)$, and $f(X)g(X)$ all being in $L^1(P)$.
+
+We utilize the following results:
+
+- HW1 Q6(b): Nondecreasing functions on $\mathbb{R}$ are Borel measurable.
+- Proposition 7.1.3(ii): If $U$ and $V$ are independent with $E|U| < \infty$ and $E|V| < \infty$, then $E|UV| < \infty$ and $EUV = EU\, EV$.
+- Proposition 6.2.1 (change of variable formula): $Eh(X)$ depends on $X$ only through its distribution.
+
+*Proof.* By HW1 Q6(b), $f(X)$ and $g(X)$ are random variables. Following the hint, let $Y$ be independent of $X$ with the same distribution, and define $Z$ as above.
+
+**$Z \geq 0$:** Since $f$ and $g$ are nondecreasing, the two factors of $Z$ share a sign (both $\geq 0$ if $X \geq Y$, both $\leq 0$ if $X \leq Y$), so $Z \geq 0$. Hence $EZ \geq 0$.
+
+**Computing $EZ$:** Expanding the product,
+$$
+Z = f(X)g(X) + f(Y)g(Y) - f(X)g(Y) - f(Y)g(X).
+$$
+We take the expectation of each term. Since $X$ and $Y$ have the same distribution, $Ef(Y)g(Y) = Ef(X)g(X)$. Since $X$ and $Y$ are independent, so are $f(X)$ and $g(Y)$, and Proposition 7.1.3(ii) gives
+$$
+Ef(X)g(Y) = Ef(X)\, Eg(Y) = Ef(X)\, Eg(X),
+$$
+and likewise $Ef(Y)g(X) = Ef(X)\, Eg(X)$. All four expectations are finite, so
+$$
+0 \leq EZ = 2Ef(X)g(X) - 2Ef(X)\, Eg(X).
+$$
+Dividing by $2$ and rearranging, $Ef(X)g(X) \geq Ef(X)\, Eg(X)$. //
+
+# Q7: Extra A
+
+Let $p_n = 1 - 2^{-n}$, $n \geq 1$. Let $\{X_n, n \geq 1\}$ be random variables such that for each $n \geq 1$,
+$$
+P(X_n = j) = (1 - p_n)^{j - 1} p_n, \quad j = 1, 2, \ldots
+$$
+
+## (a)
+
+Prove that $P(X_n = 1 \text{ eventually}) = 1$.
+
+### Answer
+
+We utilize the following result:
+
+- Theorem 7.2.2(a) (first Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(A_n) < \infty$, then $P(A_n \text{ i.o.}) = 0$.
+
+*Proof.* Let $A_n \equiv \{X_n \neq 1\}$. Taking $j = 1$ above, $P(X_n = 1) = p_n$, so $P(A_n) = 1 - p_n = 2^{-n}$ and
+$$
+\sum_{n = 1}^\infty P(A_n) = \sum_{n = 1}^\infty 2^{-n} = 1 < \infty.
+$$
+By the first Borel-Cantelli lemma, $P(X_n \neq 1 \text{ i.o.}) = 0$. The complement of $\{X_n \neq 1 \text{ i.o.}\}$ is $\{X_n = 1 \text{ eventually}\}$, so $P(X_n = 1 \text{ eventually}) = 1$. //
+
+## (b)
+
+Prove that $P(\lim_{n \to \infty} X_n = 1) = 1$.
+
+### Answer
+
+We utilize the following result:
+
+- Part (a): $P(X_n = 1 \text{ eventually}) = 1$.
+
+*Proof.* If $X_n(\omega) = 1$ for all but finitely many $n$, then $X_n(\omega) \to 1$. That is,
+$$
+\{X_n = 1 \text{ eventually}\} \subset \Big\{\lim_{n \to \infty} X_n = 1\Big\},
+$$
+so $P(\lim_{n \to \infty} X_n = 1) \geq P(X_n = 1 \text{ eventually}) = 1$ by (a). //

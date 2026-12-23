@@ -1,0 +1,211 @@
+---
+title: "HW11"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 11.4
+
+Let $\{X_n\}_{n \geq 1}$ be a sequence of independent random variables such that for some $\alpha \geq \frac{1}{2}$,
+$$
+P(X_n = \pm n^\alpha) = \frac{n^{1 - 2\alpha}}{2} \quad \text{and} \quad P(X_n = 0) = 1 - n^{1 - 2\alpha}, \quad n \geq 1.
+$$
+Let $S_n = \sum_{j = 1}^n X_j$ and $s_n^2 = \mathrm{Var}(S_n)$.
+
+(First do part (a); then part (c); and then consider part (b). In part (b), you might consider showing the result fails for $\alpha = 1$ by applying the Feller result on necessary/sufficient conditions for a sum (from a null triangular array) to converge to an infinitely divisible distribution.)
+
+## (a)
+
+Show that for all $\alpha \in [1/2, 1)$,
+$$
+\frac{S_n}{s_n} \to^d N(0, 1). \tag{5.1}
+$$
+
+### Answer
+
+We utilize the following results:
+
+- Definition 11.1.2 (Lindeberg condition): Let $\{X_{nj} : 1 \leq j \leq r_n\}_{n \geq 1}$ be a triangular array of independent random variables with $EX_{nj} = 0$ and $0 < EX_{nj}^2 < \infty$ (1.2), and let $s_n^2 \equiv \sum_{j = 1}^{r_n} EX_{nj}^2$. The Lindeberg condition holds if $\lim_{n \to \infty} s_n^{-2} \sum_{j = 1}^{r_n} EX_{nj}^2 I(|X_{nj}| > \epsilon s_n) = 0$ for every $\epsilon > 0$.
+- Theorem 11.1.1 (Lindeberg CLT): If (1.2) and the Lindeberg condition hold, then $\frac{S_n}{s_n} \to^d N(0, 1)$, where $S_n = \sum_{j = 1}^{r_n} X_{nj}$.
+
+*Proof.* **Moments (for any $\alpha \geq \frac{1}{2}$):** By symmetry, $EX_j = 0$. Also, $EX_j^2 = j^{2\alpha} \cdot j^{1 - 2\alpha} = j$. So for every $\alpha \geq \frac{1}{2}$,
+$$
+s_n^2 = \sum_{j = 1}^n EX_j^2 = \sum_{j = 1}^n j = \frac{n(n + 1)}{2}, \quad \text{and hence} \quad \frac{n}{\sqrt{2}} \leq s_n \leq n. \tag{1}
+$$
+In particular, (1.2) holds with $r_n = n$ and $X_{nj} = X_j$, $1 \leq j \leq n$.
+
+**The Lindeberg condition:** Let $\alpha \in [1/2, 1)$, and let $\epsilon > 0$ be given. For $1 \leq j \leq n$, $|X_j| \leq j^\alpha \leq n^\alpha$, and by (1),
+$$
+\frac{n^\alpha}{s_n} \leq \sqrt{2}\, n^{\alpha - 1} \to 0 \quad \text{as } n \to \infty,
+$$
+since $\alpha < 1$. So for all large $n$, $|X_j| \leq n^\alpha \leq \epsilon s_n$ for every $1 \leq j \leq n$, and
+$$
+\frac{1}{s_n^2} \sum_{j = 1}^n EX_j^2 I(|X_j| > \epsilon s_n) = 0.
+$$
+Since $\epsilon$ was arbitrary, the Lindeberg condition holds, and (5.1) follows from the Lindeberg CLT. //
+
+## (c)
+
+Show that for $\alpha > 1$, $\{S_n\}_{n \geq 1}$ converges to a random variable $S$ w.p. 1 and that $s_n \to \infty$.
+
+### Answer
+
+We utilize the following results:
+
+- (1), from (a): For every $\alpha \geq \frac{1}{2}$, $s_n^2 = \frac{n(n + 1)}{2}$, and hence $\frac{n}{\sqrt{2}} \leq s_n \leq n$.
+- Theorem 7.2.2(a) (first Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(A_n) < \infty$, then $P(A_n \text{ i.o.}) = 0$.
+
+*Proof.* Let $\alpha > 1$. By (1), $s_n \geq \frac{n}{\sqrt{2}} \to \infty$. Next, since $2\alpha - 1 > 1$,
+$$
+\sum_{n = 1}^\infty P(X_n \neq 0) = \sum_{n = 1}^\infty n^{1 - 2\alpha} = \sum_{n = 1}^\infty \frac{1}{n^{2\alpha - 1}} < \infty.
+$$
+By the first Borel-Cantelli lemma, $P(X_n \neq 0 \text{ i.o.}) = 0$. So for almost every $\omega$, there exists $N(\omega)$ such that $X_n(\omega) = 0$ for all $n > N(\omega)$, and hence $S_n(\omega) = S_{N(\omega)}(\omega)$ for all $n \geq N(\omega)$. That is, w.p. 1, $S_n$ is eventually constant, so it converges to a finite limit $S$ (set $S \equiv 0$ on the exceptional null set). //
+
+## (b)
+
+Show that (5.1) fails for $\alpha \in [1, \infty)$.
+
+### Answer
+
+We utilize the following results:
+
+- (1), from (a): For every $\alpha \geq \frac{1}{2}$, $s_n^2 = \frac{n(n + 1)}{2}$, and hence $\frac{n}{\sqrt{2}} \leq s_n \leq n$.
+- Part (c): For $\alpha > 1$, $S_n \to S$ w.p. 1 for some random variable $S$, and $s_n \to \infty$.
+- Proposition 9.1.1: If $Z_n \to^p Z$, then $Z_n \to^d Z$.
+- HW7 Q5: Limits in distribution are unique.
+- Theorem 11.1.5 (Feller's theorem): Suppose that (1.2) holds, and that $\lim_{n \to \infty} \max_{1 \leq j \leq r_n} P(|X_{nj}| > \epsilon s_n) = 0$ for every $\epsilon > 0$ (i.e., $\{X_{nj}\}$ is a null array). If $\frac{S_n}{s_n} \to^d N(0, 1)$, then the Lindeberg condition holds (Definition 11.1.2, as in (a)).
+
+*Proof.* *Case $\alpha > 1$:* By (c), w.p. 1, $S_n \to S$ with $|S| < \infty$, while $s_n \to \infty$. So
+$$
+\frac{S_n}{s_n} \to 0 \quad \text{w.p. 1, and hence} \quad \frac{S_n}{s_n} \to^d 0.
+$$
+Since limits in distribution are unique, and the point mass at $0$ is not $N(0, 1)$, (5.1) fails.
+
+*Case $\alpha = 1$:* Here $P(X_n = \pm n) = \frac{1}{2n}$ and $P(X_n = 0) = 1 - \frac{1}{n}$. Suppose, for contradiction, that (5.1) holds. We first check that $\{X_j : 1 \leq j \leq n\}_{n \geq 1}$ is a null array. Let $\epsilon > 0$ be given. Since $|X_j| \in \{0, j\}$, $P(|X_j| > \epsilon s_n)$ is $0$ if $j \leq \epsilon s_n$, and $\frac{1}{j}$ if $j > \epsilon s_n$. So
+$$
+\max_{1 \leq j \leq n} P(|X_j| > \epsilon s_n) \leq \frac{1}{\epsilon s_n} \to 0 \quad \text{as } n \to \infty.
+$$
+By Feller's theorem, the Lindeberg condition must then hold.
+
+However, take $\epsilon = 1$. If $j > s_n$, then $EX_j^2 I(|X_j| > s_n) = j^2 \cdot \frac{1}{j} = j$. If $j \leq s_n$, then this expectation is $0$. So
+$$
+\begin{aligned}
+\frac{1}{s_n^2} \sum_{j = 1}^n EX_j^2 I(|X_j| > s_n) &= \frac{1}{s_n^2} \sum_{s_n < j \leq n} j \\
+&= 1 - \frac{1}{s_n^2} \sum_{1 \leq j \leq s_n} j && \text{(by (1), as $s_n \leq n$)} \\
+&\geq 1 - \frac{1}{s_n^2} \cdot \frac{s_n(s_n + 1)}{2} \\
+&= \frac{1}{2} - \frac{1}{2s_n} \to \frac{1}{2} > 0.
+\end{aligned}
+$$
+So the Lindeberg condition fails, a contradiction. Thus (5.1) fails for $\alpha = 1$ as well. //
+
+# Q2: Extra A
+
+If $Y$ is an integrable random variable and $X$ and $Z$ are random variables, show that if $(X, Y)$ and $Z$ are independent, then $E(Y|X, Z) = E(Y|X)$.
+
+## Answer
+
+Note: Conditional expectations are only determined up to equivalence w.p. 1, so the equality is meant in this sense. Also, $X$, $Y$ and $Z$ need not be discrete, so we work from the definition of $E(Y|\mathcal{G})$.
+
+We utilize the following results:
+
+- Theorem 12.1.4 and Definition 12.1.3: For $E|Y| < \infty$, $E(Y|\mathcal{G})$ is the unique (w.p. 1) $\mathcal{G}$-measurable random variable $Z_0$ with $E|Z_0| < \infty$ such that $E(Y I_A) = E(Z_0 I_A)$ for all $A \in \mathcal{G}$ (1.8).
+- Proposition 7.1.3(ii): If $U$ and $V$ are independent with $E|U| < \infty$ and $E|V| < \infty$, then $E|UV| < \infty$ and $EUV = EU\, EV$.
+- Definition 1.1.6 and Corollary 1.1.3 (from the $\pi$-$\lambda$ theorem): $\mathcal{L}$ is a $\lambda$-system if (i) $\Omega \in \mathcal{L}$, (ii) $A, B \in \mathcal{L}$ with $A \subset B$ implies $B \setminus A \in \mathcal{L}$, and (iii) $A_n \in \mathcal{L}$ with $A_n \uparrow A$ implies $A \in \mathcal{L}$. If $\mathcal{C}$ is a $\pi$-system and $\mathcal{L}$ is a $\lambda$-system with $\mathcal{C} \subset \mathcal{L}$, then $\sigma\langle\mathcal{C}\rangle \subset \mathcal{L}$.
+- Corollary 2.3.12 (DCT): If $|f_n| \leq g$ a.e. $(\mu)$ for all $n \geq 1$, with $\int g\, d\mu < \infty$, and $f_n \to f$ a.e. $(\mu)$, then $\int f_n\, d\mu \to \int f\, d\mu$.
+
+*Proof.* Let $W \equiv E(Y|X)$. Then $W$ is $\sigma\langle X \rangle$-measurable with $E|W| < \infty$, and since $\sigma\langle X \rangle \subset \sigma\langle X, Z \rangle$, $W$ is also $\sigma\langle X, Z \rangle$-measurable. By the uniqueness in Theorem 12.1.4, with $\mathcal{G} = \sigma\langle X, Z \rangle$, it suffices to show that
+$$
+E(Y I_A) = E(W I_A) \quad \text{for all } A \in \sigma\langle X, Z \rangle. \tag{2}
+$$
+
+**(2) holds on a $\pi$-system:** Let
+$$
+\mathcal{C} \equiv \big\{\{X \in B\} \cap \{Z \in C\} : B, C \in \mathcal{B}(\mathbb{R})\big\}.
+$$
+The intersection of $\{X \in B_1\} \cap \{Z \in C_1\}$ and $\{X \in B_2\} \cap \{Z \in C_2\}$ is $\{X \in B_1 \cap B_2\} \cap \{Z \in C_1 \cap C_2\}$, so $\mathcal{C}$ is a $\pi$-system, and $\sigma\langle\mathcal{C}\rangle = \sigma\langle X, Z \rangle$. Let $A = \{X \in B\} \cap \{Z \in C\} \in \mathcal{C}$. Both $Y I(X \in B)$ and $W I(X \in B)$ are $\sigma\langle X, Y \rangle$-measurable and integrable, so they are independent of $I(Z \in C)$. Hence
+$$
+\begin{aligned}
+E(Y I_A) &= E\big[Y I(X \in B) \cdot I(Z \in C)\big] \\
+&= E\big[Y I(X \in B)\big]\, P(Z \in C) && \text{(Proposition 7.1.3(ii))} \\
+&= E\big[W I(X \in B)\big]\, P(Z \in C) && \text{((1.8), as $W = E(Y|X)$ and $\{X \in B\} \in \sigma\langle X \rangle$)} \\
+&= E\big[W I(X \in B) \cdot I(Z \in C)\big] && \text{(Proposition 7.1.3(ii))} \\
+&= E(W I_A).
+\end{aligned}
+$$
+
+**(2) holds on $\sigma\langle X, Z \rangle$:** Let $\mathcal{L} \equiv \{A \in \sigma\langle X, Z \rangle : E(Y I_A) = E(W I_A)\}$. Then $\mathcal{L}$ is a $\lambda$-system:
+
+(i) $\Omega = \{X \in \mathbb{R}\} \cap \{Z \in \mathbb{R}\} \in \mathcal{C} \subset \mathcal{L}$.
+(ii) If $A, B \in \mathcal{L}$ with $A \subset B$, then $I_{B \setminus A} = I_B - I_A$, so $E(Y I_{B \setminus A}) = E(Y I_B) - E(Y I_A) = E(W I_B) - E(W I_A) = E(W I_{B \setminus A})$. (All of these are finite.)
+(iii) If $A_n \in \mathcal{L}$ with $A_n \uparrow A$, then $Y I_{A_n} \to Y I_A$ and $W I_{A_n} \to W I_A$, dominated by $|Y|$ and $|W|$, respectively. By the DCT, $E(Y I_A) = \lim_n E(Y I_{A_n}) = \lim_n E(W I_{A_n}) = E(W I_A)$.
+
+Since $\mathcal{C} \subset \mathcal{L}$, Corollary 1.1.3 gives $\sigma\langle X, Z \rangle = \sigma\langle\mathcal{C}\rangle \subset \mathcal{L}$, so (2) holds. Hence $E(Y|X, Z) = W = E(Y|X)$ w.p.\ 1, as claimed. //
+
+# Q3: 12.9 (a)
+
+Let $\{X_n : n \in \mathbb{Z}\}$ be a collection of independent random variables with $E|X_0| < \infty$. Show that
+
+(a) $E(X_0|X_1, X_2, \ldots, X_n) = E(X_0)$ for any $n \in \mathbb{N}$.
+
+## Answer
+
+We utilize the following results:
+
+- Theorem 12.1.4 and Definition 12.1.3: For $E|Y| < \infty$, $E(Y|\mathcal{G})$ is the unique (w.p. 1) $\mathcal{G}$-measurable random variable $Z_0$ with $E|Z_0| < \infty$ such that $E(Y I_A) = E(Z_0 I_A)$ for all $A \in \mathcal{G}$ (1.8).
+- Problem 7.2(a): If $\{X_\alpha : \alpha \in \Lambda\}$ are independent and $B$ is a nonempty proper subset of $\Lambda$, then $\sigma\langle\{X_\alpha : \alpha \in B\}\rangle$ and $\sigma\langle\{X_\alpha : \alpha \in B^c\}\rangle$ are independent.
+- Proposition 7.1.3(ii): If $U$ and $V$ are independent with $E|U| < \infty$ and $E|V| < \infty$, then $E|UV| < \infty$ and $EUV = EU\, EV$.
+
+*Proof.* Let $n \in \mathbb{N}$ be given, and let $\mathcal{G} \equiv \sigma\langle X_1, \ldots, X_n \rangle$. We check that the constant $Z_0 \equiv EX_0$ satisfies the definition of $E(X_0|\mathcal{G})$.
+
+A constant is measurable w.r.t. any $\sigma$-algebra, so $Z_0$ is $\mathcal{G}$-measurable, with $E|Z_0| = |EX_0| \leq E|X_0| < \infty$. Now let $A \in \mathcal{G}$ be given. By Problem 7.2(a), with $\Lambda = \mathbb{Z}$ and $B = \{0\}$, $\sigma\langle X_0 \rangle$ is independent of $\sigma\langle\{X_m : m \neq 0\}\rangle$, which contains $\mathcal{G}$. So $X_0$ and $I_A$ are independent, and
+$$
+\begin{aligned}
+E(X_0 I_A) &= EX_0 \cdot E(I_A) && \text{(Proposition 7.1.3(ii))} \\
+&= E\big[(EX_0)\, I_A\big] && \text{($EX_0$ is a constant)} \\
+&= E(Z_0 I_A).
+\end{aligned}
+$$
+Since $A \in \mathcal{G}$ was arbitrary, (1.8) holds, and $E(X_0|X_1, \ldots, X_n) = Z_0 = EX_0$ w.p. 1. Since $n$ was arbitrary, this holds for any $n \in \mathbb{N}$. //
+
+# Q4: 12.12
+
+Let $X, Y \in L^2(\Omega, \mathcal{F}, P)$. If $E(X|Y) = Y$ and $E(Y|X) = X$, then $P(X = Y) = 1$.
+
+(**Hint:** Show that $E(X - Y)^2 = EX^2 - EY^2$.)
+
+Write $E(X - Y)^2 = EX^2 + EY^2 - 2EXY$ and show $EXY = EY^2$ and $EXY = EX^2$.
+
+## Answer
+
+We utilize the following results:
+
+- Corollary 3.1.12 (Cauchy-Schwarz inequality): For $X, Y \in L^2(P)$, $E|XY| \leq (EX^2)^{1/2} (EY^2)^{1/2}$.
+- Section 12.1, (iv) (following Definition 12.1.3): $EW = E\big[E(W|\mathcal{G})\big]$ for $E|W| < \infty$.
+- Proposition 12.1.5(ii) and Remark 12.1.4: If $U$ is $\mathcal{G}$-measurable and $E|WU| < \infty$, then $E(WU|\mathcal{G}) = U E(W|\mathcal{G})$.
+- Proposition 2.3.9: If $f \geq 0$ a.e. $(\mu)$, then $\int f\, d\mu = 0$ iff $f = 0$ a.e. $(\mu)$.
+
+*Proof.* By the Cauchy-Schwarz inequality, $E|XY| < \infty$, so all of the expectations below are finite. Following the hint, we compute $EXY$ twice. Conditioning on $X$,
+$$
+\begin{aligned}
+EXY &= E\big[E(XY|X)\big] && \text{(by (iv))} \\
+&= E\big[X E(Y|X)\big] && \text{(Remark 12.1.4)} \\
+&= E[X \cdot X] = EX^2. && \text{(as $E(Y|X) = X$)}
+\end{aligned}
+$$
+Conditioning on $Y$ instead,
+$$
+\begin{aligned}
+EXY &= E\big[E(XY|Y)\big] && \text{(by (iv))} \\
+&= E\big[Y E(X|Y)\big] && \text{(Remark 12.1.4)} \\
+&= E[Y \cdot Y] = EY^2. && \text{(as $E(X|Y) = Y$)}
+\end{aligned}
+$$
+So $EX^2 = EXY = EY^2$, and
+$$
+E(X - Y)^2 = EX^2 + EY^2 - 2EXY = EXY + EXY - 2EXY = 0.
+$$
+Since $(X - Y)^2 \geq 0$, Proposition 2.3.9 gives $(X - Y)^2 = 0$ w.p. 1, i.e., $P(X = Y) = 1$. //

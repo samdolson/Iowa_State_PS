@@ -1,0 +1,204 @@
+---
+title: "HW6"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 8.3
+
+Let $f$ be a bounded measurable function on $[0, 1]$ that is continuous at $\frac{1}{2}$. Evaluate
+$$
+\lim_{n \to \infty} \int_0^1 \int_0^1 \cdots \int_0^1 f\Big(\frac{x_1 + x_2 + \cdots + x_n}{n}\Big)\, dx_1\, dx_2 \cdots dx_n.
+$$
+
+## Answer
+
+The limit is $f(1/2)$.
+
+We utilize the following results:
+
+- Independence and product measure (as in the hint to HW3 Q2): If $U_1, \ldots, U_n$ are independent, then the joint distribution of $(U_1, \ldots, U_n)$ is $P_{U_1} \times \cdots \times P_{U_n}$.
+- Problem 2.42 (change of variables): For measurable $T$ and bounded measurable $h$, $\int h \circ T\, dP = \int h\, d(PT^{-1})$.
+- Corollary 8.2.2: If $\{U_n\}_{n \geq 1}$ are iid with $P(|U_1| \leq C) = 1$ for some $C < \infty$, then $\bar{U}_n \to EU_1$ w.p. 1.
+- Corollary 2.3.13 (BCT): If $\mu(\Omega) < \infty$, $|f_n| \leq k$ a.e. $(\mu)$ for all $n \geq 1$, and $f_n \to f$ a.e. $(\mu)$, then $\int f_n\, d\mu \to \int f\, d\mu$.
+
+*Proof.* There is an expectation hiding in this integral. Let $U_1, U_2, \ldots$ be iid Uniform$(0, 1)$ random variables, and write $\bar{U}_n \equiv \frac{1}{n} \sum_{i = 1}^n U_i$. The joint distribution of $(U_1, \ldots, U_n)$ is the $n$-fold product of Lebesgue measure on $[0, 1]$, so by the change of variables formula,
+$$
+\int_0^1 \cdots \int_0^1 f\Big(\frac{x_1 + \cdots + x_n}{n}\Big)\, dx_1 \cdots dx_n = Ef\Big(\frac{U_1 + \cdots + U_n}{n}\Big) = Ef(\bar{U}_n).
+$$
+The $U_i$'s are bounded by $1$, so by Corollary 8.2.2, $\bar{U}_n \to EU_1 = \frac{1}{2}$ w.p. 1. Since $f$ is continuous at $\frac{1}{2}$, $f(\bar{U}_n) \to f(1/2)$ w.p. 1. Finally, $f$ is bounded, so by the BCT,
+$$
+\lim_{n \to \infty} \int_0^1 \cdots \int_0^1 f\Big(\frac{x_1 + \cdots + x_n}{n}\Big)\, dx_1 \cdots dx_n = \lim_{n \to \infty} Ef(\bar{U}_n) = f\Big(\frac{1}{2}\Big). \quad //
+$$
+
+\newpage
+
+# Q2: Extra A
+
+Let $\{X_n, n \geq 1\}$ be iid random variables. Let $S_n = \sum_{j = 1}^n X_j$ and $0 < p < \infty$.
+
+## (a)
+
+If $E|X_1|^p = \infty$, then show that
+$$
+\limsup_{n \to \infty} \frac{|S_n|}{n^{1/p}} = \limsup_{n \to \infty} \frac{|X_n|}{n^{1/p}} = \infty \quad \textit{almost certainly}.
+$$
+
+### Answer
+
+We utilize the following results:
+
+- (2), from HW3 Q3: For any random variable $Y \geq 0$, $EY \leq 1 + \sum_{n = 1}^\infty P(Y > n)$.
+- Theorem 7.2.2(b) (second Borel-Cantelli lemma): If $\sum_{n = 1}^\infty P(A_n) = \infty$ and $\{A_n\}_{n \geq 1}$ are pairwise independent, then $P(A_n \text{ i.o.}) = 1$.
+
+*Proof.* **$X_n$:** Let $M \in \mathbb{N}$ be given, and take $Y = |X_1|^p/M^p$ in (2). Since $EY = E|X_1|^p/M^p = \infty$, we must have
+$$
+\infty = \sum_{n = 1}^\infty P\big(|X_1|^p > M^p n\big) = \sum_{n = 1}^\infty P\big(|X_n|^p > M^p n\big) = \sum_{n = 1}^\infty P\bigg(\frac{|X_n|}{n^{1/p}} > M\bigg),
+$$
+as the $X_n$'s are identically distributed. The events on the right are independent, so by the second Borel-Cantelli lemma, w.p. 1, $|X_n|/n^{1/p} > M$ for infinitely many $n$. Hence
+$$
+P\bigg(\limsup_{n \to \infty} \frac{|X_n|}{n^{1/p}} \geq M\bigg) = 1 \quad \text{for every } M \in \mathbb{N}.
+$$
+A countable intersection of events with probability $1$ has probability $1$, so $\limsup_n |X_n|/n^{1/p} = \infty$ almost certainly.
+
+**$S_n$:** For $n \geq 2$, $X_n = S_n - S_{n - 1}$, so
+$$
+\frac{|X_n|}{n^{1/p}} \leq \frac{|S_n|}{n^{1/p}} + \frac{|S_{n - 1}|}{n^{1/p}} \leq \frac{|S_n|}{n^{1/p}} + \frac{|S_{n - 1}|}{(n - 1)^{1/p}}.
+$$
+If $\limsup_n |S_n(\omega)|/n^{1/p}$ were finite, then the right side would be bounded in $n$ at this $\omega$, and so would the left. So $\limsup_n |S_n(\omega)|/n^{1/p} = \infty$ for every $\omega$ with $\limsup_n |X_n(\omega)|/n^{1/p} = \infty$, i.e., almost certainly. //
+
+## (b)
+
+If $0 < p < 2$ and if $E|X_1|^p < \infty$ where $EX_1 = 0$ if $1 \leq p < 2$, then show that
+$$
+\lim_{n \to \infty} \frac{S_n}{n^{1/p}} = \lim_{n \to \infty} \frac{X_n}{n^{1/p}} = 0 \quad \textit{almost certainly}.
+$$
+
+### Answer
+
+We utilize the following results:
+
+- Theorem 8.4.4(ii) (Marcinkiewicz-Zygmund SLLN): If $\{X_n\}_{n \geq 1}$ are iid with $E|X_1|^p < \infty$ for some $p \in (0, 2)$, then $\frac{S_n - nc}{n^{1/p}} \to 0$ w.p. 1, with $c = EX_1$ for $p \in [1, 2)$ and with any $c \in \mathbb{R}$ for $p \in (0, 1)$. (The theorem is stated as "converges w.p. 1", but its proof shows that the limit is $0$.)
+- HW4 Q6: If $0 < b_n < \infty$, $b_n = \mathcal{O}(b_{n + 1})$, and $S_n/b_n \to 0$ w.p. 1, then $X_n/b_n \to 0$ w.p. 1.
+
+*Proof.* In both cases we may take $c = 0$ in the Marcinkiewicz-Zygmund SLLN: If $1 \leq p < 2$, then $c = EX_1 = 0$, and if $0 < p < 1$, then any $c$ will do. So $S_n/n^{1/p} \to 0$ almost certainly.
+
+For $X_n$, let $b_n \equiv n^{1/p}$. Since $b_n \leq b_{n + 1}$ for all $n \geq 1$, $b_n = \mathcal{O}(b_{n + 1})$, and $X_n/n^{1/p} \to 0$ almost certainly by HW4 Q6. //
+
+\newpage
+
+# Q3: 8.12
+
+Show that for $p \in (0, 2)$, $p \neq 1$, (4.12) holds:
+$$
+n^{-1/p} \sum_{j = 1}^n EZ_j \to 0 \quad \text{as } n \to \infty. \tag{4.12}
+$$
+Note that: $Z_n = X_n I(|X_n|^p \leq n)$, $n \geq 1$.
+
+(**Hint:** For $p \in (1, 2)$, $\sum_{n = 1}^\infty |EZ_n/n^{1/p}| \leq \sum_{n = 1}^\infty E|X_1| I(|X_1|^p > n) n^{-1/p} = \sum_{j = 1}^\infty \sum_{n = 1}^j n^{-1/p} \cdot E|X_1| I(j < |X_1|^p \leq j + 1) \leq \frac{p}{p - 1} E|X_1|^p < \infty$, by (4.10). For $p \in (0, 1)$, $\sum_{n = 1}^\infty |EZ_n/n^{1/p}| \leq \sum_{j = 1}^\infty \big(\sum_{n = j}^\infty n^{-1/p}\big) E|X_1| I(j - 1 < |X_1|^p \leq j) \leq \frac{1}{1 - p} E|X_1|^p$, by (4.9).)
+
+## Answer
+
+Recall the setting of (4.12), from the proof of Theorem 8.4.4(ii): $\{X_n\}_{n \geq 1}$ are identically distributed with $E|X_1|^p < \infty$, and $EX_1 = 0$ if $1 < p < 2$.
+
+We utilize the following results:
+
+- Lemma 8.4.2 (Kronecker's lemma): If $0 < b_n \uparrow \infty$ and $\sum_{j = 1}^\infty a_j$ converges, then $\frac{1}{b_n} \sum_{j = 1}^n a_j b_j \to 0$.
+- (4.9): For $\theta > 1$ and $j \in \mathbb{N}$, $\sum_{n = j}^\infty n^{-\theta} \leq \frac{\theta}{\theta - 1}\, j^{-(\theta - 1)}$.
+- (4.10): For $-1 < \beta < 0$ and $j \in \mathbb{N}$, $\sum_{n = 1}^j n^\beta \leq \frac{j^{\beta + 1}}{\beta + 1}$.
+- Problem 2.20: For $a_{ij} \geq 0$, $\sum_{i = 1}^\infty \sum_{j = 1}^\infty a_{ij} = \sum_{j = 1}^\infty \sum_{i = 1}^\infty a_{ij}$.
+
+*Proof.* **Claim:**
+$$
+\sum_{n = 1}^\infty n^{-1/p}\, |EZ_n| < \infty. \tag{1}
+$$
+
+*Case $1 < p < 2$:* Since $EX_1 = 0$ and $X_n$ has the same distribution as $X_1$, $EZ_n = EX_1 I(|X_1|^p \leq n) = -EX_1 I(|X_1|^p > n)$. So
+$$
+|EZ_n| \leq E|X_1| I(|X_1|^p > n) = \sum_{j = n}^\infty E|X_1| I(j < |X_1|^p \leq j + 1).
+$$
+Multiplying by $n^{-1/p}$, summing over $n$, and exchanging the sums (Problem 2.20),
+$$
+\begin{aligned}
+\sum_{n = 1}^\infty n^{-1/p}\, |EZ_n| &\leq \sum_{j = 1}^\infty \bigg(\sum_{n = 1}^j n^{-1/p}\bigg) E|X_1| I(j < |X_1|^p \leq j + 1) \\
+&\leq \frac{p}{p - 1} \sum_{j = 1}^\infty j^{(p - 1)/p}\, E|X_1| I(j < |X_1|^p \leq j + 1), && \text{((4.10), with $\beta = -1/p$)}
+\end{aligned}
+$$
+where $\beta + 1 = 1 - \frac{1}{p} = \frac{p - 1}{p}$. On $\{|X_1|^p > j\}$, $j^{(p - 1)/p} = (j^{1/p})^{p - 1} \leq |X_1|^{p - 1}$, so the right side is at most
+$$
+\frac{p}{p - 1} \sum_{j = 1}^\infty E|X_1|^p I(j < |X_1|^p \leq j + 1) \leq \frac{p}{p - 1}\, E|X_1|^p < \infty.
+$$
+
+*Case $0 < p < 1$:* Here we bound $|EZ_n|$ directly:
+$$
+|EZ_n| \leq E|X_1| I(|X_1|^p \leq n) = \sum_{j = 1}^n E|X_1| I(j - 1 < |X_1|^p \leq j).
+$$
+(The event $\{X_1 = 0\}$ is left out on the right, but it contributes $0$.) As before,
+$$
+\begin{aligned}
+\sum_{n = 1}^\infty n^{-1/p}\, |EZ_n| &\leq \sum_{j = 1}^\infty \bigg(\sum_{n = j}^\infty n^{-1/p}\bigg) E|X_1| I(j - 1 < |X_1|^p \leq j) \\
+&\leq \frac{1}{1 - p} \sum_{j = 1}^\infty j^{-(1 - p)/p}\, E|X_1| I(j - 1 < |X_1|^p \leq j), && \text{((4.9), with $\theta = 1/p$)}
+\end{aligned}
+$$
+where $\frac{\theta}{\theta - 1} = \frac{1}{1 - p}$ and $\theta - 1 = \frac{1 - p}{p}$. On $\{|X_1|^p \leq j\}$, $|X_1| = |X_1|^p |X_1|^{1 - p} \leq |X_1|^p j^{(1 - p)/p}$, so the powers of $j$ cancel, and the right side is at most
+$$
+\frac{1}{1 - p} \sum_{j = 1}^\infty E|X_1|^p I(j - 1 < |X_1|^p \leq j) \leq \frac{1}{1 - p}\, E|X_1|^p < \infty.
+$$
+In either case, (1) holds.
+
+**(4.12):** Take $a_n \equiv n^{-1/p} EZ_n$ and $b_n \equiv n^{1/p}$, so that $0 < b_n \uparrow \infty$ and $a_n b_n = EZ_n$. By (1), $\sum_{n = 1}^\infty a_n$ converges absolutely, so by Kronecker's lemma,
+$$
+n^{-1/p} \sum_{j = 1}^n EZ_j = \frac{1}{b_n} \sum_{j = 1}^n a_j b_j \to 0 \quad \text{as } n \to \infty. \quad //
+$$
+
+# Q4: 8.29
+
+(Just assume the $X_n$ are iid.) Let $\{X_n\}_{n \geq 1}$ be a sequence of pairwise independent and identically distributed random variables with $P(X_1 \leq x) = F(x)$, $x \in \mathbb{R}$. Fix $0 < p < 1$. Suppose that $F(\zeta_p + \epsilon) > p$ for all $\epsilon > 0$ where
+$$
+\zeta_p = F^{-1}(p) \equiv \inf\{x : F(x) \geq p\}.
+$$
+Show that $\hat{\zeta}_n \equiv F_n^{-1}(p) \equiv \inf\{x : F_n(x) \geq p\}$ converges to $\zeta_p$ w.p. 1, where $F_n(x) \equiv n^{-1} \sum_{i = 1}^n I(X_i \leq x)$, $x \in \mathbb{R}$, is the empirical distribution function of $X_1, X_2, \ldots, X_n$.
+
+## Answer
+
+We utilize the following result:
+
+- Theorem 8.2.4 (Glivenko-Cantelli): If $\{X_n\}_{n \geq 1}$ are iid with cdf $F$, then $\sup_{x \in \mathbb{R}} |F_n(x) - F(x)| \to 0$ w.p.\ 1.
+
+*Proof.* By Glivenko-Cantelli, there exists an event $A$ with $P(A) = 1$ on which $F_n(x) \to F(x)$ for every $x \in \mathbb{R}$. Fix $\omega \in A$, which we suppress below, and let $\epsilon > 0$ be given. The two points that we need are $\zeta_p + \epsilon$ and $\zeta_p - \epsilon$:
+
+- $F(\zeta_p + \epsilon) > p$, by hypothesis.
+- $F(\zeta_p - \epsilon) < p$, since otherwise $\zeta_p - \epsilon$ would be in $\{x : F(x) \geq p\}$, and to the left of its infimum $\zeta_p$.
+
+Since $F_n(\zeta_p \pm \epsilon) \to F(\zeta_p \pm \epsilon)$ and both inequalities are strict, there exists $N \geq 1$ such that for all $n \geq N$,
+$$
+F_n(\zeta_p - \epsilon) < p < F_n(\zeta_p + \epsilon).
+$$
+Let $n \geq N$. By the second inequality, $\zeta_p + \epsilon \in \{x : F_n(x) \geq p\}$, so $\hat{\zeta}_n \leq \zeta_p + \epsilon$. By the first, and since $F_n$ is nondecreasing, $F_n(x) < p$ for all $x \leq \zeta_p - \epsilon$, so $\hat{\zeta}_n \geq \zeta_p - \epsilon$. Taken together,
+$$
+|\hat{\zeta}_n - \zeta_p| \leq \epsilon \quad \text{for all } n \geq N.
+$$
+Since $\epsilon$ was arbitrary, $\hat{\zeta}_n(\omega) \to \zeta_p$. Since $\omega \in A$ was arbitrary and $P(A) = 1$, $\hat{\zeta}_n \to \zeta_p$ w.p. 1. //
+
+# Q5: 8.31
+
+Let $\{X_i\}_{i \geq 1}$ be iid random variables with cdf $F(\cdot)$. Let $F_n(x) \equiv \frac{1}{n} \sum_{i = 1}^n I(X_i \leq x)$ be the empirical cdf. Suppose $x_n \to x_0$ and $F(\cdot)$ is continuous at $x_0$. Show that $F_n(x_n) \to F(x_0)$ w.p. 1.
+
+## Answer
+
+We utilize the following result:
+
+- Theorem 8.2.4 (Glivenko-Cantelli): If $\{X_n\}_{n \geq 1}$ are iid with cdf $F$, then $\sup_{x \in \mathbb{R}} |F_n(x) - F(x)| \to 0$ w.p.\ 1.
+
+*Proof.* (Convergence at each fixed $x$ is not enough here, since the point $x_n$ moves with $n$.) For every $n \geq 1$,
+$$
+\begin{aligned}
+|F_n(x_n) - F(x_0)| &\leq |F_n(x_n) - F(x_n)| + |F(x_n) - F(x_0)| \\
+&\leq \sup_{x \in \mathbb{R}} |F_n(x) - F(x)| + |F(x_n) - F(x_0)|.
+\end{aligned}
+$$
+As $n \to \infty$, the first term goes to $0$ w.p. 1 by Glivenko-Cantelli. The second term is not random, and goes to $0$ since $x_n \to x_0$ and $F$ is continuous at $x_0$. So $F_n(x_n) \to F(x_0)$ w.p. 1. //

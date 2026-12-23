@@ -1,0 +1,169 @@
+---
+title: "HW8"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: 9.9
+
+Let $\{X_{jn}\}_{n \geq 1}$, $j = 1, \ldots, k$, $k \in \mathbb{N}$ be sequences of random variables. Let $X_n = (X_{1n}, \ldots, X_{kn})$, $n \geq 1$. Show that the sequence of random vectors $\{X_n\}_{n \geq 1}$ is tight in $\mathbb{R}^k$ iff for each $1 \leq j \leq k$, the sequence of random variables $\{X_{jn}\}_{n \geq 1}$ is tight in $\mathbb{R}$.
+
+## Answer
+
+We utilize the following results:
+
+- Definition 9.2.2(b): Random variables $\{Y_n\}_{n \geq 1}$ are tight if for every $\epsilon > 0$, there exists $M \in (0, \infty)$ such that $\sup_{n \geq 1} P(|Y_n| > M) < \epsilon$.
+- Section 9.3, (3.5): Random vectors $\{X_n\}_{n \geq 1}$ in $\mathbb{R}^k$ are tight iff for every $\epsilon > 0$, there exists $M \in (0, \infty)$ such that $\sup_{n \geq 1} P(\|X_n\| > M) < \epsilon$, where $\| \cdot \|$ is the Euclidean norm.
+
+*Proof.* For any $x = (x_1, \ldots, x_k) \in \mathbb{R}^k$ and $1 \leq j \leq k$, $x_j^2 \leq \sum_{i = 1}^k x_i^2 \leq \big(\sum_{i = 1}^k |x_i|\big)^2$. Taking square roots, for every $n \geq 1$,
+$$
+|X_{jn}| \leq \|X_n\| \leq \sum_{i = 1}^k |X_{in}|. \tag{1}
+$$
+
+($\Rightarrow$) Suppose $\{X_n\}_{n \geq 1}$ is tight, let $1 \leq j \leq k$, and let $\epsilon > 0$ be given. By (3.5), there exists $M \in (0, \infty)$ with $\sup_{n \geq 1} P(\|X_n\| > M) < \epsilon$. By the left inequality in (1), $\{|X_{jn}| > M\} \subset \{\|X_n\| > M\}$, so
+$$
+\sup_{n \geq 1} P(|X_{jn}| > M) \leq \sup_{n \geq 1} P(\|X_n\| > M) < \epsilon.
+$$
+Since $\epsilon$ and $j$ were arbitrary, $\{X_{jn}\}_{n \geq 1}$ is tight for each $1 \leq j \leq k$.
+
+($\Leftarrow$) Suppose $\{X_{jn}\}_{n \geq 1}$ is tight for each $1 \leq j \leq k$, and let $\epsilon > 0$ be given. For each $j$, there exists $M_j \in (0, \infty)$ such that $\sup_{n \geq 1} P(|X_{jn}| > M_j) < \epsilon/k$. Define $M \equiv \sum_{j = 1}^k M_j$. If $|X_{jn}| \leq M_j$ for every $j$, then $\|X_n\| \leq M$ by the right inequality in (1). Taking complements,
+$$
+\{\|X_n\| > M\} \subset \bigcup_{j = 1}^k \{|X_{jn}| > M_j\} \quad \text{for all } n \geq 1.
+$$
+It then follows that
+$$
+\sup_{n \geq 1} P(\|X_n\| > M) \leq \sum_{j = 1}^k \sup_{n \geq 1} P(|X_{jn}| > M_j) < \sum_{j = 1}^k \frac{\epsilon}{k} = \epsilon.
+$$
+Since $\epsilon$ was arbitrary, $\{X_n\}_{n \geq 1}$ is tight. //
+
+\newpage
+
+# Q2: 9.26
+
+Let $Y_n$ have discrete uniform distribution on the integers $\{1, 2, \ldots, n\}$. Let $X_n \equiv \frac{Y_n}{n}$ and let $X \sim$ Uniform$(0, 1)$. Show that $X_n \to^d X$ using three different methods as follows.
+
+(For (a), show integrals of continuous bounded functions converge. (b) is done in the class, but write down the solution for completeness.)
+
+## (a)
+
+The Helly-Bray theorem.
+
+### Answer
+
+We utilize the following result:
+
+- Theorem 9.2.3 (second Helly-Bray theorem): For probability measures, $\mu_n \to^d \mu$ iff $\int f\, d\mu_n \to \int f\, d\mu$ for all bounded and continuous $f : \mathbb{R} \to \mathbb{R}$.
+
+*Proof.* Let $\mu_n$ denote the distribution of $X_n$, and $\mu$ the distribution of $X$. Let $f : \mathbb{R} \to \mathbb{R}$ be bounded and continuous. Since $P(X_n = \frac{i}{n}) = \frac{1}{n}$ for $1 \leq i \leq n$,
+$$
+\int f\, d\mu_n = Ef(X_n) = \frac{1}{n} \sum_{i = 1}^n f\Big(\frac{i}{n}\Big) \to \int_0^1 f(x)\, dx = Ef(X) = \int f\, d\mu,
+$$
+since the sum is a Riemann sum for $f$ on $[0, 1]$ with mesh $\frac{1}{n}$, and $f$ is continuous on $[0, 1]$, hence Riemann integrable. Since $f$ was arbitrary, $X_n \to^d X$ by the Helly-Bray theorem. //
+
+## (b)
+
+The method of moments.
+
+### Answer
+
+We utilize the following results:
+
+- Theorem 9.5.2 (Frechet-Shohat theorem): If $\lim_{n \to \infty} EX_n^k = m_k$ exists and is finite for each $k \in \mathbb{N}$, and $\{m_k\}_{k \geq 1}$ uniquely determines the distribution of $X$, then $X_n \to^d X$.
+- Carleman's condition (5.2): If $\sum_{k = 1}^\infty m_{2k}^{-1/2k} = \infty$, then the moments $\{m_k\}_{k \geq 1}$ uniquely determine the distribution.
+
+*Proof.* **The moments converge:** Let $k \in \mathbb{N}$. As in (a), now with $f(x) = x^k$ on $[0, 1]$,
+$$
+EX_n^k = \frac{1}{n} \sum_{i = 1}^n \Big(\frac{i}{n}\Big)^k \to \int_0^1 x^k\, dx = \frac{1}{k + 1} = EX^k.
+$$
+
+**The moments determine the distribution:** Here $m_k = EX^k = \frac{1}{k + 1}$, so $m_{2k}^{-1/2k} = (2k + 1)^{1/2k} \geq 1$ for every $k \geq 1$. So $\sum_{k = 1}^\infty m_{2k}^{-1/2k} = \infty$, and Carleman's condition holds.
+
+By the Frechet-Shohat theorem, $X_n \to^d X$. //
+
+\newpage
+
+## (c)
+
+Using the cdfs.
+
+### Answer
+
+We utilize the following result:
+
+- Definition 9.1.1: $X_n \to^d X$ if $\lim_{n \to \infty} F_n(x) = F(x)$ for every $x \in C(F)$.
+
+*Proof.* Let $F_n$ and $F$ denote the cdfs of $X_n$ and $X$. For $x < 0$, $F_n(x) = 0 = F(x)$, and for $x \geq 1$, $F_n(x) = 1 = F(x)$. Now let $0 \leq x < 1$. There are $\lfloor nx \rfloor$ integers in $\{1, 2, \ldots, n\}$ that are at most $nx$, so
+$$
+F_n(x) = P(Y_n \leq nx) = \frac{\lfloor nx \rfloor}{n}.
+$$
+Since $nx - 1 < \lfloor nx \rfloor \leq nx$, dividing by $n$ gives $x - \frac{1}{n} < F_n(x) \leq x$. So
+$$
+|F_n(x) - F(x)| = |F_n(x) - x| \leq \frac{1}{n} \to 0 \quad \text{as } n \to \infty.
+$$
+So $F_n(x) \to F(x)$ for every $x \in \mathbb{R}$, and $X_n \to^d X$. //
+
+# Q3: 9.28
+
+Let $\mu$ be a probability distribution on $\mathbb{R}$ such that $\phi(t_0) \equiv \int e^{t_0 |x|}\, d\mu(x) < \infty$ for some $t_0 > 0$. Show that Carleman's condition (5.2) is satisfied:
+$$
+\sum_{k = 1}^\infty m_{2k}^{-1/2k} = \infty, \tag{5.2}
+$$
+where $m_k = \int x^k\, \mu(dx)$.
+
+(**Hint:** Show that by Cramer's inequality (Corollary 3.1.5),
+$$
+m_{2k} \leq 2k\phi(t_0) \int_0^\infty x^{2k - 1} e^{-t_0 x}\, dx = \phi(t_0)\, 2k\, t_0^{-2k} (2k - 1)!
+$$
+and then use Stirling's approximation: $n! \sim \sqrt{2\pi}\, n^{n + 1/2} e^{-n}$ as $n \to \infty$.)
+
+(**Hint:** Let $r > 0$. If $\mu$ denotes the probability distribution of $X$ and $dt$ denotes the Lebesgue measure,
+$$
+\begin{aligned}
+E|X|^r &= \int_{\mathbb{R}} |x|^r\, d\mu(x) = \int_{\mathbb{R}} \bigg[\int_0^{|x|} r t^{r - 1}\, dt\bigg] d\mu(x) \\
+&= \int_{\mathbb{R}} \bigg[\int_0^\infty r t^{r - 1} I(|x| > t > 0)\, dt\bigg] d\mu(x) \\
+&= \int_0^\infty r t^{r - 1} \bigg[\int_{\mathbb{R}} I(|x| > t > 0)\, d\mu(x)\bigg] dt \\
+&= \int_0^\infty r t^{r - 1} P(|X| > t)\, dt.
+\end{aligned}
+$$
+To check if a series converges/diverges, the integral test can be helpful (but approaches can vary); it may be useful to note that $x^{-\frac{1}{2x}}$ is increasing on $[3, \infty)$ (i.e., check derivative of $-\frac{1}{2x} \log(x)$).)
+
+\newpage
+
+## Answer
+
+We utilize the following results:
+
+- Corollary 3.1.5 (Cramer's inequality): For any random variable $W$ and $t > 0$, $P(W \geq t) \leq \inf_{\theta > 0} E(e^{\theta W})/e^{\theta t}$.
+- Second hint: For $r > 0$, $E|X|^r = \int_0^\infty r t^{r - 1} P(|X| > t)\, dt$.
+- Gamma integral: For $n \in \mathbb{N}$ and $\lambda > 0$, $\int_0^\infty t^{n - 1} e^{-\lambda t}\, dt = \lambda^{-n} (n - 1)!$.
+
+*Proof.* Let $X$ have distribution $\mu$, so that $m_{2k} = EX^{2k} = E|X|^{2k}$. By Cramer's inequality with $W = |X|$ and $\theta = t_0$, for every $t > 0$,
+$$
+P(|X| > t) \leq P(|X| \geq t) \leq e^{-t_0 t}\, E(e^{t_0 |X|}) = \phi(t_0)\, e^{-t_0 t}. \tag{2}
+$$
+
+**Bounding $m_{2k}$:** Let $k \geq 1$. Then
+$$
+\begin{aligned}
+m_{2k} &= \int_0^\infty 2k\, t^{2k - 1} P(|X| > t)\, dt && \text{(second hint, with $r = 2k$)} \\
+&\leq 2k\phi(t_0) \int_0^\infty t^{2k - 1} e^{-t_0 t}\, dt && \text{(by (2))} \\
+&= \phi(t_0)\, 2k\, t_0^{-2k} (2k - 1)! && \text{(Gamma integral, with $n = 2k$)} \\
+&= \phi(t_0)\, t_0^{-2k} (2k)! \\
+&\leq \phi(t_0) \bigg(\frac{2k}{t_0}\bigg)^{2k}. && \text{($(2k)! \leq (2k)^{2k}$)}
+\end{aligned}
+$$
+(So we do not need Stirling's approximation here; the cruder bound $(2k)! \leq (2k)^{2k}$ is enough.)
+
+**Carleman's condition:** Since $e^{t_0 |x|} \geq 1$ for all $x$, and $\mu(\mathbb{R}) = 1$, we have $\phi(t_0) \geq 1$, and hence $\phi(t_0)^{1/2k} \leq \phi(t_0)^{1/2}$ for all $k \geq 1$. So
+$$
+m_{2k}^{1/2k} \leq \phi(t_0)^{1/2k} \cdot \frac{2k}{t_0} \leq \phi(t_0)^{1/2} \cdot \frac{2k}{t_0} \quad \text{for all } k \geq 1.
+$$
+Taking reciprocals (if $m_{2k} = 0$, then $m_{2k}^{-1/2k} = \infty$ and the bound is trivial),
+$$
+\sum_{k = 1}^\infty m_{2k}^{-1/2k} \geq \frac{t_0}{2\, \phi(t_0)^{1/2}} \sum_{k = 1}^\infty \frac{1}{k} = \infty,
+$$
+since the constant in front is positive (as $\phi(t_0) < \infty$) and the harmonic series diverges. So (5.2) holds. //

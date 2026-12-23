@@ -1,0 +1,169 @@
+---
+title: "HW5"
+author: "Sam Olson"
+output: pdf_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Q1: Extra A
+
+If $X_n$, $n \geq 1$, are independent, symmetric (about zero) random variables such that $(1/b_n) \sum_{i = 1}^n X_i \to^p 0$ for some positive constants $b_n$, then $(1/b_n) \max_{1 \leq i \leq n} |X_i| \to^p 0$.
+
+(**Hint:** A r.v. $X$ is symmetric if $-X$ has the same distribution as $X$. Note also that
+$$
+P\Big(\max_{1 \leq j \leq n} |X_j| > \epsilon b_n\Big) \leq P\bigg(\max_{1 \leq j \leq n} \bigg|\sum_{i = 1}^j X_i\bigg| > \frac{\epsilon}{2} b_n\bigg).)
+$$
+
+## Answer
+
+We utilize the following results:
+
+- Section 8.1, (1.1): $Z_n \to^p Z$ if $\lim_{n \to \infty} P(|Z_n - Z| \geq \epsilon) = 0$ for each $\epsilon > 0$.
+- Definition 8.3.1 (median): $c$ is a median of $X$ if $P(X < c) \leq \frac{1}{2} \leq P(X \leq c)$.
+- Theorem 8.3.2(ii) (Levy's inequality): Let $X_1, \ldots, X_n$ be independent with $S_j \equiv \sum_{i = 1}^j X_i$, and let $c_{j, n}$ be a median of $S_n - S_j$, with $c_{n, n} \equiv 0$. Then $P\big(\max_{1 \leq j \leq n} |S_j - c_{j, n}| \geq \lambda\big) \leq 2P(|S_n| \geq \lambda)$ for $\lambda > 0$.
+
+*Proof.* Write $S_j \equiv \sum_{i = 1}^j X_i$ for $j \geq 1$, and $S_0 \equiv 0$.
+
+**The inequality in the hint:** For $1 \leq j \leq n$, $X_j = S_j - S_{j - 1}$, so $|X_j| \leq |S_j| + |S_{j - 1}| \leq 2 \max_{1 \leq i \leq n} |S_i|$. Hence $\max_{1 \leq j \leq n} |X_j| \leq 2 \max_{1 \leq j \leq n} |S_j|$, and for every $\epsilon > 0$,
+$$
+P\Big(\max_{1 \leq j \leq n} |X_j| > \epsilon b_n\Big) \leq P\Big(\max_{1 \leq j \leq n} |S_j| > \frac{\epsilon}{2} b_n\Big). \tag{1}
+$$
+
+**$0$ is a median of $S_n - S_j$:** Let $1 \leq j < n$. Since $X_{j + 1}, \ldots, X_n$ are independent and symmetric, $(-X_{j + 1}, \ldots, -X_n)$ has the same distribution as $(X_{j + 1}, \ldots, X_n)$, so the sum $S_n - S_j = X_{j + 1} + \cdots + X_n$ is also symmetric. Thus $P(S_n - S_j < 0) = P(S_n - S_j > 0)$. These two probabilities add up to at most $1$, so each is at most $\frac{1}{2}$, and
+$$
+P(S_n - S_j < 0) \leq \frac{1}{2} \leq 1 - P(S_n - S_j > 0) = P(S_n - S_j \leq 0).
+$$
+So we may take $c_{j, n} = 0$ for all $1 \leq j \leq n$ in Levy's inequality.
+
+**$(1/b_n) \max_{1 \leq i \leq n} |X_i| \to^p 0$:** Let $\epsilon > 0$ be given. Since $b_n > 0$,
+$$
+\begin{aligned}
+P\Big(\frac{1}{b_n} \max_{1 \leq i \leq n} |X_i| > \epsilon\Big) &= P\Big(\max_{1 \leq j \leq n} |X_j| > \epsilon b_n\Big) \\
+&\leq P\Big(\max_{1 \leq j \leq n} |S_j| > \frac{\epsilon}{2} b_n\Big) && \text{(by (1))} \\
+&\leq 2P\Big(|S_n| \geq \frac{\epsilon}{2} b_n\Big) && \text{(Levy's inequality)} \\
+&= 2P\Big(\Big|\frac{1}{b_n} S_n\Big| \geq \frac{\epsilon}{2}\Big) \to 0. && \text{(as $(1/b_n) S_n \to^p 0$)}
+\end{aligned}
+$$
+Since $\epsilon$ was arbitrary, $(1/b_n) \max_{1 \leq i \leq n} |X_i| \to^p 0$. //
+
+\newpage
+
+# Q2: Extra B
+
+Prove Corollary 4.13 (ii) from the lecture notes. Let $\{X_n\}$, $n \geq 1$, be independent random variables on a probability space $(\Omega, \mathcal{F}, P)$ with $EX_n = 0$, $n \geq 1$. If $\sum_{n = 1}^\infty E|X_n|^{\alpha_n} < \infty$ for some $\{\alpha_n\} \subset [1, 2]$, then $S_n = \sum_{j = 1}^n X_j$ converges a.s. $(P)$.
+
+(**Hint:** Use $EX_n^{(1)} = -EX_n \mathbb{I}(|X_n| > 1)$ by $0 = EX_n = EX_n^{(1)} + EX_n \mathbb{I}(|X_n| > 1)$. Note: $|X_n| \mathbb{I}(|X_n| > 1) \leq |X_n|^{\alpha_n} \mathbb{I}(|X_n| > 1)$ and $[X_n^{(1)}]^2 \leq |X_n^{(1)}|^{\alpha_n}$ (why?).)
+
+## Answer
+
+Here $X_n^{(1)} \equiv X_n \mathbb{I}(|X_n| \leq 1)$ is $X_n$ truncated at $1$.
+
+We utilize the following results:
+
+- Theorem 8.3.5 (Kolmogorov's 3-series theorem), with $c = 1$: For independent $\{X_n\}_{n \geq 1}$, $S_n$ converges w.p. 1 if (i) $\sum_{n = 1}^\infty P(|X_n| > 1) < \infty$, (ii) $\sum_{n = 1}^\infty EX_n^{(1)}$ converges, and (iii) $\sum_{n = 1}^\infty \mathrm{Var}(X_n^{(1)}) < \infty$.
+- Proposition 6.2.4(i) (Markov's inequality): For $r > 0$ and $t > 0$, $P(|X| \geq t) \leq E|X|^r/t^r$.
+
+*Proof.* **The inequalities in the hint:** Let $x \in \mathbb{R}$ and $\alpha \in [1, 2]$. If $|x| > 1$, then $|x| \leq |x|^\alpha$, since $\alpha \geq 1$. If $|x| \leq 1$, then $x^2 \leq |x|^\alpha$, since $\alpha \leq 2$. (That's the "why?".) So for every $n \geq 1$,
+$$
+|X_n| \mathbb{I}(|X_n| > 1) \leq |X_n|^{\alpha_n} \quad \text{and} \quad [X_n^{(1)}]^2 \leq |X_n^{(1)}|^{\alpha_n} \leq |X_n|^{\alpha_n}. \tag{2}
+$$
+We now verify (i)-(iii), comparing each series to $\sum_{n = 1}^\infty E|X_n|^{\alpha_n} < \infty$.
+
+**(i)** By Markov's inequality, with $r = \alpha_n$ and $t = 1$,
+$$
+\sum_{n = 1}^\infty P(|X_n| > 1) \leq \sum_{n = 1}^\infty E|X_n|^{\alpha_n} < \infty.
+$$
+
+**(ii)** Since $EX_n = 0$, $EX_n^{(1)} = -EX_n \mathbb{I}(|X_n| > 1)$, as in the hint. So by (2),
+$$
+\sum_{n = 1}^\infty \big|EX_n^{(1)}\big| \leq \sum_{n = 1}^\infty E|X_n| \mathbb{I}(|X_n| > 1) \leq \sum_{n = 1}^\infty E|X_n|^{\alpha_n} < \infty.
+$$
+So $\sum_{n = 1}^\infty EX_n^{(1)}$ converges absolutely, and hence converges.
+
+**(iii)** By (2),
+$$
+\sum_{n = 1}^\infty \mathrm{Var}(X_n^{(1)}) \leq \sum_{n = 1}^\infty E[X_n^{(1)}]^2 \leq \sum_{n = 1}^\infty E|X_n|^{\alpha_n} < \infty.
+$$
+
+Combining (i)-(iii), $S_n$ converges a.s. $(P)$ by Kolmogorov's 3-series theorem. //
+
+\newpage
+
+# Q3: Extra C
+
+Consider independent random variables $X_n$, $n \geq 1$, with $X_n \sim \text{Normal}(0, a_n^2)$ (mean $0$ and variance $a_n^2$, $a_n > 0$), where $\{a_n\}$ is a bounded real sequence. Show that $S_n = \sum_{j = 1}^n X_j$ converges a.s. $(P)$ if and only if $\sum_{n = 1}^\infty a_n^2 < \infty$.
+
+## Answer
+
+We utilize the following results:
+
+- Theorem 8.3.4 (Khinchine-Kolmogorov's 1-series theorem): If $\{X_n\}_{n \geq 1}$ are independent with $EX_n = 0$ for all $n \geq 1$ and $\sum_{n = 1}^\infty EX_n^2 < \infty$, then $S_n$ converges w.p. 1.
+- Theorem 2.5.1: On a probability space, convergence w.p. 1 implies convergence in probability.
+- Sums of independent normals: If $X_1, \ldots, X_k$ are independent with $X_j \sim N(0, a_j^2)$, then $X_1 + \cdots + X_k \sim N(0, a_1^2 + \cdots + a_k^2)$.
+
+*Proof.* (The boundedness of $\{a_n\}$ is not needed for either direction.)
+
+($\Leftarrow$) Suppose $\sum_{n = 1}^\infty a_n^2 < \infty$. Since $EX_n = 0$ and $EX_n^2 = \mathrm{Var}(X_n) = a_n^2$, $\sum_{n = 1}^\infty EX_n^2 < \infty$. So $S_n$ converges a.s. $(P)$ by the 1-series theorem.
+
+($\Rightarrow$) Suppose $S_n \to S$ a.s. $(P)$ for some random variable $S$. Then $S_n \to^p S$ (Theorem 2.5.1), so there exists $n \geq 1$ such that $P(|S_m - S| > \frac{1}{2}) \leq \frac{1}{8}$ for all $m \geq n$. For this $n$ and any $m > n$,
+$$
+P(|S_m - S_n| > 1) \leq P\big(|S_m - S| > \tfrac{1}{2}\big) + P\big(|S_n - S| > \tfrac{1}{2}\big) \leq \frac{1}{4}. \tag{3}
+$$
+Now $S_m - S_n = \sum_{j = n + 1}^m X_j \sim N(0, s_m^2)$, where $s_m^2 \equiv \sum_{j = n + 1}^m a_j^2$. So, with $Z \sim N(0, 1)$,
+$$
+P\Big(|Z| > \frac{1}{s_m}\Big) = P(|S_m - S_n| > 1) \leq \frac{1}{4} \quad \text{for all } m > n.
+$$
+Suppose, for contradiction, that $\sum_{j = 1}^\infty a_j^2 = \infty$. Then $s_m \uparrow \infty$ as $m \to \infty$, so $1/s_m \downarrow 0$, and the left side increases to $P(|Z| > 0) = 1$, contradicting (3). Hence $\sum_{n = 1}^\infty a_n^2 < \infty$. //
+
+\newpage
+
+# Q4: Extra D
+
+Let $X$ be a random variable with
+$$
+P(X = n) = \frac{c}{n^2 \log n} \quad \text{for } n = 2, 3, \ldots
+$$
+where $c$ is such that
+$$
+\sum_{n = 2}^\infty \frac{c}{n^2 \log n} = 1.
+$$
+Show that:
+
+## (a)
+
+$tP(|X| > t) \to 0$ as $t \to \infty$, and
+
+### Answer
+
+*Proof.* Note that $|X| = X$ w.p. 1, as $P(X \geq 2) = 1$. Let $t \geq 2$ be given, and let $m \equiv \lfloor t \rfloor$ be the integer part of $t$. Since $X$ is integer-valued,
+$$
+\begin{aligned}
+P(|X| > t) &= \sum_{n = m + 1}^\infty \frac{c}{n^2 \log n} \\
+&\leq \frac{c}{\log m} \sum_{n = m + 1}^\infty \frac{1}{n^2} && \text{($\log n \geq \log m$)} \\
+&\leq \frac{c}{\log m} \sum_{n = m + 1}^\infty \frac{1}{n(n - 1)} \\
+&= \frac{c}{\log m} \sum_{n = m + 1}^\infty \Big(\frac{1}{n - 1} - \frac{1}{n}\Big) = \frac{c}{m \log m}. && \text{(the sum telescopes)}
+\end{aligned}
+$$
+Since $t < m + 1 \leq 2m$,
+$$
+0 \leq tP(|X| > t) \leq 2m \cdot \frac{c}{m \log m} = \frac{2c}{\log m} = \frac{2c}{\log \lfloor t \rfloor} \to 0 \quad \text{as } t \to \infty. \quad //
+$$
+
+## (b)
+
+$E|X| = \infty$.
+
+### Answer
+
+*Proof.* Since $X$ is discrete and positive,
+$$
+E|X| = \sum_{n = 2}^\infty n\, P(X = n) = \sum_{n = 2}^\infty n \cdot \frac{c}{n^2 \log n} = c \sum_{n = 2}^\infty \frac{1}{n \log n}.
+$$
+The function $x \mapsto \frac{1}{x \log x}$ is decreasing on $[2, \infty)$, so $\frac{1}{n \log n} \geq \int_n^{n + 1} \frac{dx}{x \log x}$ for all $n \geq 2$. So for every $N \geq 2$,
+$$
+\sum_{n = 2}^N \frac{1}{n \log n} \geq \int_2^{N + 1} \frac{dx}{x \log x} = \Big[\log(\log x)\Big]_{x = 2}^{N + 1} = \log\log(N + 1) - \log\log 2.
+$$
+The right side goes to $\infty$ as $N \to \infty$ (not in any hurry, but it does get there), so $E|X| = \infty$. //
