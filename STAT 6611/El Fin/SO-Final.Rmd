@@ -1,43 +1,56 @@
 ---
 title: ''
 author: ''
+date: ''
 header-includes:
 - \newcommand{\ve}[1]{\underline{#1}}
-- \newcommand{\bb}{\ve{\beta}}
-- \newcommand{\bhat}{\widehat{\ve{\beta}}}
-- \newcommand{\lam}{\ve{\lambda}}
 - \newcommand{\y}{\ve{y}}
-- \newcommand{\av}{\ve{a}}
+- \newcommand{\bb}{\ve{\beta}}
+- \newcommand{\bhat}{\ve{\widehat{\beta}}}
+- \newcommand{\btil}{\ve{\widetilde{\beta}}}
 - \newcommand{\bv}{\ve{b}}
-- \newcommand{\dv}{\ve{d}}
-- \newcommand{\gv}{\ve{g}}
-- \newcommand{\hv}{\ve{h}}
-- \newcommand{\rv}{\ve{r}}
-- \newcommand{\tv}{\ve{t}}
-- \newcommand{\wv}{\ve{w}}
-- \newcommand{\zv}{\ve{z}}
-- \newcommand{\rhov}{\ve{\rho}}
+- \newcommand{\btv}{\ve{\widetilde{b}}}
+- \newcommand{\ev}{\ve{e}}
+- \newcommand{\epsv}{\ve{\epsilon}}
 - \newcommand{\eps}{\ve{\epsilon}}
 - \newcommand{\zero}{\ve{0}}
 - \newcommand{\one}{\ve{1}}
+- \newcommand{\lam}{\ve{\lambda}}
+- \newcommand{\av}{\ve{a}}
+- \newcommand{\cv}{\ve{c}}
+- \newcommand{\dv}{\ve{d}}
+- \newcommand{\gv}{\ve{g}}
+- \newcommand{\hv}{\ve{h}}
+- \newcommand{\kv}{\ve{k}}
+- \newcommand{\rv}{\ve{r}}
+- \newcommand{\tv}{\ve{t}}
+- \newcommand{\uv}{\ve{u}}
+- \newcommand{\vv}{\ve{v}}
+- \newcommand{\wv}{\ve{w}}
+- \newcommand{\xv}{\ve{x}}
+- \newcommand{\zv}{\ve{z}}
+- \newcommand{\muv}{\ve{\mu}}
+- \newcommand{\etav}{\ve{\eta}}
+- \newcommand{\tauv}{\ve{\tau}}
+- \newcommand{\tauhat}{\ve{\widehat{\tau}}}
+- \newcommand{\rhov}{\ve{\rho}}
+- \newcommand{\gam}{\ve{\gamma}}
+- \newcommand{\ehat}{\widehat{\ve{\epsilon}}}
+- \newcommand{\sighat}{\widehat{\sigma}}
 - \newcommand{\tr}{^{\prime}}
-- \newcommand{\C}{\mathcal{C}}
-- \newcommand{\R}{\mathcal{R}}
-- \newcommand{\PX}{P_X}
-- \newcommand{\Real}{\mathbb{R}}
-- \newcommand{\rank}{\operatorname{rank}}
 - \newcommand{\tra}{\operatorname{tr}}
 - \newcommand{\Var}{\operatorname{Var}}
-- \newcommand{\E}{\operatorname{E}}
 - \newcommand{\cov}{\operatorname{cov}}
 - \newcommand{\corr}{\operatorname{corr}}
-- \newcommand{\btil}{\widetilde{\ve{\beta}}}
-- \newcommand{\ehat}{\widehat{\ve{\epsilon}}}
-- \newcommand{\gam}{\ve{\gamma}}
-- \newcommand{\cv}{\ve{c}}
-- \newcommand{\ev}{\ve{e}}
-- \newcommand{\kv}{\ve{k}}
-- \newcommand{\vv}{\ve{v}}
+- \newcommand{\E}{\operatorname{E}}
+- \newcommand{\rank}{\operatorname{rank}}
+- \newcommand{\C}{\mathcal{C}}
+- \newcommand{\R}{\mathcal{R}}
+- \newcommand{\Real}{\mathbb{R}}
+- \newcommand{\PX}{P_X}
+- \newcommand{\Nor}{\mathrm{N}}
+- \newcommand{\iid}{\overset{\text{iid}}{\sim}}
+- \allowdisplaybreaks
 output: pdf_document
 ---
 
@@ -46,37 +59,78 @@ output: pdf_document
 Consider the following linear model
 
 $$
-y_{ij} = \mu + \alpha_i + b_j + e_{ij}, \quad i = 1, \ldots, t, \quad j = 1, \ldots, s,
+y_{ij} = \mu + \alpha_i + b_j + e_{ij}, \qquad i = 1, \dots, t, \quad j = 1, \dots, s, 
 \tag{1}
 $$
 
-where $t \geq 3$ and $s \geq 3$; $\mu$ and the $\alpha_i$'s are unknown fixed parameters; the $y_{ij}$'s are observable variables; the $e_{ij}$'s are independent random variables with $e_{ij} \sim N(0, \sigma^2)$, where $\sigma^2$ is an unknown positive parameter; the $b_j$'s are independent of the $e_{ij}$'s, and
+where $t \ge 3$ and $s \ge 3$; $\mu$ and the $\alpha_i$'s are unknown fixed parameters; the $y_{ij}$'s are observable variables; the $e_{ij}$'s are independent random variables with $e_{ij} \sim \Nor(0, \sigma^2)$, where $\sigma^2$ is an unknown positive parameter; the $b_j$'s are independent of the $e_{ij}$'s, and
 
 $$
-\bv = (b_1, \ldots, b_s)\tr \sim N\left(\zero, \sigma_1^2 (I_s + a\one\one\tr)\right),
+\bv = (b_1, \dots, b_s)\tr \sim \Nor\big(\zero, \sigma_1^2 (I_s + a\one\one\tr)\big),
 $$
 
-where $\zero$ is an $s \times 1$ vector of 0's, $\one$ is an $s \times 1$ vector of 1's, $I_s$ is the $s \times s$ identity matrix, $\sigma_1^2$ is a known positive parameter, and $a > -1/s$ is a known parameter. Note that $I_s + a\one\one\tr$ is positive definite and
+where $\zero$ is an $s \times 1$ vector of 0's, $\one$ is an $s \times 1$ vector of 1's, $I_s$ is the $s \times s$ identity matrix, $\sigma_1^2/\sigma^2$ is a known positive parameter, and $a > -1/s$ is a known parameter. Note that $I_s + a\one\one\tr$ is positive definite and
 
 $$
-(I_s + a\one\one\tr)^{-1} = I_s - \frac{a}{1 + as}\one\one\tr.
+(I_s + a\one\one\tr)^{-1} = I_s - \frac{a}{1+as}\one\one\tr.
 $$
 
-Let $\y_i = (y_{i1}, \ldots, y_{is})\tr$ and $\bar{y}_{i.} = \frac{1}{s}\sum_{j=1}^{s} y_{ij}$ for $i = 1, \ldots, t$. Let $\y = (\y_1\tr, \ldots, \y_t\tr)\tr$ and $n = ts$.
+Let $\y_i = (y_{i1}, \dots, y_{is})\tr$ and $\bar y_{i\cdot} = \frac{1}{s}\sum_{j=1}^{s} y_{ij}$ for $i = 1, \dots, t$. Let $\y = (\y_1\tr, \dots, \y_t\tr)\tr$ and $n = ts$.
 
+
+# Personal Preface
+
+  - I've attempted to find the "Goldilocks" solution for completeness and brevity. The jury is still out, but it's shorter than it was initially.
+  - Additionally, to save space and improve legibility, some of the longer "known results" are abbreviated.
+
+\newpage 
 
 # 1. 
 
 Formulate model (1) as a special case of the general mixed linear model:
 
 $$
-\y = X\bb + Z\bv + \eps, \quad \E(\bv) = \zero, \quad \E(\eps) = \zero, \quad \Var(\bv) = \sigma^2 D, \quad \Var(\eps) = \sigma^2 I_n, \quad \cov(\bv, \eps) = 0,
+\y = X\bb + Z\bv + \ev, \quad \E(\bv) = \zero, \quad \E(\ev) = \zero, \quad \Var(\bv) = \sigma^2 D, \quad \Var(\ev) = \sigma^2 I_n, \quad \cov(\bv, \ev) = 0,
 $$
 
-where $I_n$ is the $n \times n$ identity matrix. Carefully write out $X$, $\bb$, $Z$, $\eps$, and $D$ in matrix forms.
+where $I_n$ is the $n \times n$ identity matrix. Carefully write out $X$, $\bb$, $Z$, $\ev$, and $D$ in matrix forms.
 
 ## Answer 
 
+*Note:* $\y$ is $n \times 1$, ordered by $i$ and then by $j$.
+
+Model (1) can be written as
+
+$$
+\y = X\bb + Z\bv + \ev,
+$$
+
+where (carefully)
+
+$$
+X = \begin{bmatrix}
+\one_s & \one_s & \zero_s & \cdots & \zero_s\\
+\one_s & \zero_s & \one_s & \cdots & \zero_s\\
+\vdots & \vdots & \vdots & \ddots & \vdots\\
+\one_s & \zero_s & \zero_s & \cdots & \one_s
+\end{bmatrix}_{n \times (t+1)}, \quad
+\bb = \begin{bmatrix} \mu \\ \alpha_1 \\ \vdots \\ \alpha_t \end{bmatrix}_{{(t+1)} \times 1}, \quad
+Z = \begin{bmatrix} I_s \\ I_s \\ \vdots \\ I_s \end{bmatrix}_{n \times s}, \quad
+\bv = \begin{bmatrix} b_1 \\ \vdots \\ b_s \end{bmatrix}_{s \times 1}, \quad
+\ev = \begin{bmatrix} \ev_1 \\ \vdots \\ \ev_t \end{bmatrix}
+= \begin{bmatrix} e_{11} \\ \vdots \\ e_{1s} \\ \vdots \\ e_{t1} \\ \vdots \\ e_{ts} \end{bmatrix}_{n \times 1}.
+$$
+
+Also, $\E(\bv) = \zero_s$, $\E(\ev) = \zero_n$, and $\Var(\ev) = \sigma^2 I_n$ (since the $e_{ij}$'s are independent). And since $\bv$ and $\ev$ are independent of one another, $\cov(\bv,\ev) = 0$.
+
+Writing $\Var(\bv)=\sigma^2 D$ gives
+
+$$
+D=\kappa(I_s+a\one_s\one_s\tr),
+\qquad \kappa\equiv\frac{\sigma_1^2}{\sigma^2}.
+$$
+
+Since $\kappa>0$ is known and $I_s+a\one_s\one_s\tr$ is positive definite (as noted in the Preface), $D$ is a known positive definite matrix.
 
 \newpage 
 
@@ -86,67 +140,606 @@ Argue that the model (1) is a special case of Model III with a variance matrix o
 
 ## Answer 
 
+> **Note:**
+>
+> *Model III (Aitken model):* $\y = X\bb + \epsv$, where $\epsv$ is a random vector such that $\E(\epsv) = \zero$ and $\Var(\epsv) = \sigma^2 H$, where $H$ is a given positive definite or positive semidefinite matrix.
+
+Let $\epsv \equiv Z\bv + \ev$, so that model (1) may be written $\y = X\bb + \epsv$. 
+
+And since $\E(\bv) = \zero_s$ and $\E(\ev) = \zero_n$, it then follows that $\E(\epsv) = \zero_n$.
+
+Moreover, as $\cov(\bv, \ev) = 0$,
+
+$$
+\begin{aligned}
+\Var(\epsv)
+&= \Var(Z\bv + \ev) \\
+&= Z\Var(\bv)Z\tr + \Var(\ev)\\
+&= \sigma^2 ZDZ\tr + \sigma^2 I_n\\
+&= \sigma^2 H,
+\end{aligned}
+$$
+
+where
+
+$$
+H \equiv I_n + ZDZ\tr
+= I_n + \kappa Z(I_s+a\one_s\one_s\tr)Z\tr.
+$$
+
+> **Note:**
+>
+> *Q1:* $D$ is a known positive definite matrix.
+
+Thus, $ZDZ\tr$ is positive semidefinite and $H=I_n+ZDZ\tr$ is a known positive definite matrix, such that model (1) is a special case of Model III.
+
 \newpage 
 
 # 3. 
 
-Show that any estimable function $\lam\tr \bb$ can be written as $\sum_{i=1}^{t} c_i(\mu + \alpha_i)$ for some constants $c_1, \ldots, c_t$.
+Show that any estimable function $\lam\tr\bb$ can be written as $\sum_{i=1}^{t} c_i(\mu + \alpha_i)$ for some constants $c_1, \dots, c_t$.
 
 ## Answer 
 
-\newpage 
+> **Note:** 
+>
+> *Theorem 2.1 (in part):* Under Models II--VII, a necessary and sufficient condition for a linear function $\lam\tr\bb$ to be estimable is that its coefficient vector $\lam\tr$ be expressible in the form $\lam\tr = \av\tr X$, i.e., that $\lam\tr$ belong to $\R(X)$ (the row space of $X$) ...
+
+Let $\lam\tr\bb$ be estimable. By Theorem 2.1, $\lam\tr = \av\tr X$ for some $\av = (a_{11}, \dots, a_{1s}, \dots, a_{t1}, \dots, a_{ts})\tr \in \Real^n$. 
+
+The row of $X$ corresponding to observation $(i,j)$ is $\xv_{ij}\tr \equiv (1, \uv_i\tr)$, where $\uv_i$ is the $i$th column of $I_t$. 
+
+Thus, $\xv_{ij}\tr\bb = \mu + \alpha_i$.
+
+It then follows that
+
+$$
+\lam\tr\bb = \av\tr X\bb = \sum_{i=1}^{t}\sum_{j=1}^{s} a_{ij}\,\xv_{ij}\tr\bb = \sum_{i=1}^{t}\Big(\sum_{j=1}^{s} a_{ij}\Big)(\mu + \alpha_i) = \sum_{i=1}^{t} c_i(\mu + \alpha_i), \qquad \text{where } c_i \equiv \sum_{j=1}^{s} a_{ij}.
+$$
+
+\newpage
 
 # 4. 
 
-For the function of question 3, show the simple least squares estimator (SLSE) is $\sum_{i=1}^{t} c_i\bar{y}_{i.}$.
+For the function of question 3, show the simple least squares estimator (SLSE) is $\sum_{i=1}^{t} c_i\bar y_{i\cdot}$.
 
 ## Answer 
 
-\newpage 
+> **Note:**
+>
+> *Definition (Section 2.3):* Under Models II--VII, a (simple or ordinary) least squares estimate of an estimable function $\lam\tr\bb$ is $\lam\tr\bhat$, where $\bhat$ is any value of $\bb$ that minimizes the sum of squares $Q(\bb) = (\y-X\bb)\tr(\y-X\bb)$.
+>
+> *Theorem 2.4:* $Q(\bb)$ assumes a minimum at $\bb = \bhat$ if and only if $\bhat$ is a solution to the normal equations $X\tr X\bhat = X\tr\y$.
+
+Let $\bar y_{\cdot\cdot} \equiv \frac{1}{n}\sum_{i=1}^{t}\sum_{j=1}^{s}y_{ij} = \frac{1}{t}\sum_{i=1}^{t}\bar y_{i\cdot}$. 
+
+Then, using the form of $X$ in Q1,
+
+$$
+X\tr X = \begin{bmatrix} n & s\one_t\tr \\ s\one_t & sI_t \end{bmatrix}, \qquad
+X\tr\y = \big(n\bar y_{\cdot\cdot},\ s\bar y_{1\cdot},\ \dots,\ s\bar y_{t\cdot}\big)\tr.
+$$
+
+Since $s\sum_i\bar y_{i\cdot}=n\bar y_{\cdot\cdot}$, it follows that $\bhat\equiv(0,\bar y_{1\cdot},\dots,\bar y_{t\cdot})\tr$ solves the normal equations $X\tr X\bhat=X\tr\y$.
+
+Next, $\sum_i c_i(\mu + \alpha_i) = \lam\tr\bb$ with $\lam = (\sum_i c_i, c_1, \dots, c_t)\tr$, so
+
+$$
+\lam\tr\bhat = \Big(\sum_{i=1}^{t} c_i\Big)\cdot 0 + \sum_{i=1}^{t} c_i\bar y_{i\cdot}.
+$$
+
+> **Note:** 
+>
+> *Theorem 2.5:* For estimable $\lam\tr\bb$, $\lam\tr\bhat$ takes the same value for every solution $\bhat$ of the normal equations.
+
+By Theorem 2.5, this value is the same for every solution $\bhat$ to the normal equations and, hence, is the SLSE of $\sum_i c_i(\mu+\alpha_i)$.
+
+
+\newpage
 
 # 5. 
 
-Give the exact distribution of $\sum_{i=1}^{t} c_i\bar{y}_{i.}$ in non-matrix, explicit expressions.
+Give the exact distribution of $\sum_{i=1}^{t} c_i\bar y_{i\cdot}$ in non-matrix, explicit expressions.
 
 ## Answer 
 
-\newpage 
+*Note:* We write $\bar b \equiv \frac1s\sum_j b_j$ and $\bar e_{i\cdot} \equiv \frac1s\sum_j e_{ij}$.
+
+Averaging (1) over $j$ gives $\bar y_{i\cdot} = \mu + \alpha_i + \bar b + \bar e_{i\cdot}$, so
+
+$$
+\sum_{i=1}^{t} c_i\bar y_{i\cdot} = \sum_{i=1}^{t} c_i(\mu + \alpha_i) + \Big(\sum_{i=1}^{t} c_i\Big)\bar b + \sum_{i=1}^{t} c_i\bar e_{i\cdot}.
+$$
+
+> **Note:** 
+> 
+> *Theorem 3.5:* If $\xv \sim \Nor(\muv,\Sigma)$, $B$ is a matrix of constants, and $\cv$ is a vector of constants, then $B\xv+\cv \sim \Nor(B\muv+\cv,B\Sigma B\tr)$.
+>
+> *Q2:* $\y=X\bb+\epsv$, where $\E(\epsv)=\zero_n$ and $\Var(\epsv)=\sigma^2H$.
+
+### Distribution:
+
+Since $\bv$ and $\ev$ are independent multivariate normal vectors, $(\bv\tr,\ev\tr)\tr$ is jointly multivariate normal. By Theorem 3.5, $\y = X\bb + Z\bv + \ev$ is also multivariate normal. 
+
+Then, with $\E(\y)=X\bb$ and $\Var(\y)=\sigma^2H$,
+
+$$
+\y \sim \Nor(X\bb,\sigma^2H).
+$$
+
+
+By Theorem 3.5, $\sum_i c_i\bar y_{i\cdot}$ is univariate normal since it is a linear function of $\y$; thus, its mean and variance are necessary and sufficient to characterize its distribution. We tackle each in turn. 
+
+**Mean:** Since $\E(\bar b) = \E(\bar e_{i\cdot}) = 0$ $\Rightarrow$ $\E(\sum_{i} c_i\bar y_{i\cdot}) = \sum_{i} c_i(\mu + \alpha_i)$.
+
+**Variance:** $\bar b$ is independent of $(\bar e_{1\cdot}, \dots, \bar e_{t\cdot})$, and the $\bar e_{i\cdot}$ are independent with $\Var(\bar e_{i\cdot}) = \sigma^2/s$. 
+
+Also,
+
+$$
+\Var(\bar b) = \frac{1}{s^2}\one_s\tr\Var(\bv)\one_s = \frac{\sigma_1^2}{s^2}\one_s\tr(I_s + a\one_s\one_s\tr)\one_s = \frac{\sigma_1^2}{s^2}(s + as^2) = \frac{\sigma_1^2(1 + as)}{s}.
+$$
+
+Thus, using the expression for the SLSE above and independence between its random components,
+
+$$
+\sum_{i=1}^{t} c_i\bar y_{i\cdot}
+\sim \Nor\!\left(
+\sum_{i=1}^{t} c_i(\mu+\alpha_i),\
+\frac1s\Big[\sigma^2\sum_{i=1}^{t}c_i^2
++\sigma_1^2(1+as)\Big(\sum_{i=1}^{t}c_i\Big)^2\Big]
+\right).
+$$
+
+\newpage
 
 # 6. 
 
-Show that the SLSE of any estimable function $\lam\tr \bb$ is a best linear unbiased estimator (BLUE) of $\lam\tr \bb$.
+Show that the SLSE of any estimable function $\lam\tr\bb$ is a best linear unbiased estimator (BLUE) of $\lam\tr\bb$.
 
-## Answer 
+## Answer
 
-\newpage 
+> **Note:**
+>
+> This time, I won't do it the hard way (see Midterm Q2)!
+>
+> *Q2:* $\Var(\y) = \sigma^2 H$ with $H = I_n + \kappa Z(I_s + a\one_s\one_s\tr)Z\tr$.
+>
+> *Corollary 1 to Theorem 2.21:* Under Model III, the SLSE of an estimable function $\lam\tr\bb$ is a BLUE of $\lam\tr\bb$ for every $\lam$ for which $\lam\tr\bb$ is estimable if and only if there exists a matrix $Q$ such that $HX = XQ$.
+
+
+By Corollary 1 to Theorem 2.21, it suffices to find a matrix $Q$ such that $HX=XQ$.
+
+Using the forms of $X$ and $Z$ from Q1,
+
+$$
+Z\tr X=\one_s(t,\one_t\tr).
+$$
+
+Since $(I_s+a\one_s\one_s\tr)\one_s=(1+as)\one_s$,
+
+$$
+HX=X+\kappa(1+as)\one_n(t,\one_t\tr).
+$$
+
+Taking
+
+$$
+Q\equiv
+\begin{bmatrix}
+1+\kappa t(1+as)&\kappa(1+as)\one_t\tr\\
+\zero_t&I_t
+\end{bmatrix},
+$$
+
+and noting that the first column of $X$ is $\one_n$, we have
+
+$$
+XQ=X+\kappa(1+as)\one_n(t,\one_t\tr)=HX,
+$$
+
+as desired.
+
+\newpage
 
 # 7. 
 
-Provide an argument that the standard unbiased estimator $\hat{\sigma}^2$ of $\sigma^2$ and the BLUE of an estimable $\lam\tr \bb$ are independent random variables, stating any standard results used.
+Provide an argument that the standard unbiased estimator $\sighat^2$ of $\sigma^2$ and the BLUE of an estimable $\lam\tr\bb$ are independent random variables, stating any standard results used.
 
 ## Answer 
 
-\newpage 
+> **Note:**
+>
+> *Q2:* $H$ is positive definite.
+>
+> *Q5:* $\y \sim \Nor(X\bb,\sigma^2 H)$.
+>
+> *Q6:* The SLSE of any estimable function is also its BLUE.
+> 
+> *Lemma 2.15:* A positive definite $H$ ($n \times n$) can be written $H=R\tr R$ with $R$ $n\times n$ of rank $n$.
+>
+> *Section 2.10 (Extensions to Model III, abbr.):* For nonsingular $H=R\tr R$, the transformation $\zv=(R^{-1})\tr\y$ and $W=(R^{-1})\tr X$ gives $\zv=W\bb+\hv$, where $\E(\hv)=\zero_n$ and $\Var(\hv)=\sigma^2 I_n$.
+
+By Q2, $H$ is positive definite. Thus, by Lemma 2.15, $H=R\tr R$ for some nonsingular $R$. 
+
+By Q5, $\y\sim\Nor(X\bb,\sigma^2H)$.
+
+> **Note:**
+>
+> *Theorem 3.5:* If $\xv \sim \Nor(\muv,\Sigma)$, $B$ is a matrix of constants, and $\cv$ is a vector of constants, then $B\xv+\cv \sim \Nor(B\muv+\cv,B\Sigma B\tr)$.
+
+By Section 2.10 and Theorem 3.5,
+
+$$
+\zv\sim\Nor(W\bb,\sigma^2 I_n),
+\qquad \rank(W)=\rank(X)=p^*=t.
+$$
+
+Because $H^{-1} = R^{-1}(R^{-1})\tr$, the Aitken equations are $W\tr W\bhat = W\tr\zv$. The resulting estimates of estimable functions are BLUEs and agree with (are equivalent to) their SLSEs by Q6.
+
+> **Note:** 
+>
+> *Theorem 2.8:* Under Models II–VII (including the transformed Model III), the least squares estimate of an estimable function $\lam\tr\bb$ is equal to $\rv\tr W\tr\zv$, where $\rv$ is any solution to $W\tr W\rv=\lam$.
+>
+> *Lemma 2.6:* For any matrix $W$, $P_W \equiv W(W\tr W)^-W\tr$ is symmetric and idempotent.
+>
+> *Corollary 1(ii) to Lemma 1.4:* $W(W\tr W)^-W\tr W=W$, so $P_W W=W$.
+
+By Theorem 2.8, $\lam\tr\bhat = \rv\tr W\tr\zv$ for any $\rv$ solving $W\tr W\rv = \lam$. 
+
+What's more, $W\bhat = P_W\zv$, such that
+
+$$
+(n - p^*)\sighat^2 = (\y - X\bhat)\tr H^{-1}(\y - X\bhat) = (\zv - W\bhat)\tr(\zv - W\bhat) = \zv\tr(I_n - P_W)\zv.
+$$
+
+> **Note**: 
+> 
+> *Theorem 3.14:* If $\xv \sim \Nor(\muv,\Sigma)$, then a sufficient condition for a quadratic form $\xv\tr A\xv$ and a vector $B\xv$ of linear forms to be independent is that $B\Sigma A=0$.
+
+More generally, for any vector $\Lambda\tr\bb$ of estimable functions, Theorem 2.8 gives $\Lambda\tr\bhat=S\tr W\tr\zv$, where $W\tr WS=\Lambda$.
+
+Applying Theorem 3.14 with $\xv=\zv$, $\Sigma=\sigma^2 I_n$, $B=S\tr W\tr$, and $A=I_n-P_W$,
+
+$$
+B\Sigma A
+=\sigma^2 S\tr W\tr(I_n-P_W)
+=\sigma^2 S\tr\big(W\tr-(P_W W)\tr\big)=0.
+$$
+
+Thus, $\Lambda\tr\bhat$ and $\sighat^2$ are independent. In particular, taking $\Lambda=\lam$ (and noting the conclusion of Q6) the BLUE of an estimable $\lam\tr\bb$ and the standard unbiased estimator $\sighat^2$ are independent.
+
+\newpage
 
 # 8. 
 
-Suppose $A$ is an $n \times n$ symmetric matrix such that $\y\tr A\y/\sigma^2$ is $\chi^2(1, \lambda)$ distributed for some $\lambda \geq 0$. Show that $AH$ is idempotent of rank 1 and find the value of $\lambda$, stating any results used.
+Suppose $A$ is [sic] $n \times n$ symmetric matrix such that $\y\tr A\y/\sigma^2$ is $\chi^2(1, \lambda)$ distributed for some $\lambda \ge 0$. Show that $AH$ is idempotent of rank 1 and find the value of $\lambda$, stating any results used.
 
 ## Answer 
 
-\newpage 
+Let $\xv \equiv \y/\sigma$.
+
+### $AH$ is idempotent of rank 1:
+
+> **Note:** 
+> 
+> *Q2:* $H$ is positive definite and hence nonsingular.
+>
+> *Q5:* $\y \sim \Nor(X\bb,\sigma^2 H)$.
+>
+> *Theorem 3.5:* If $\xv \sim \Nor(\muv,\Sigma)$, $B$ is a matrix of constants, and $\cv$ is a vector of constants, then $B\xv+\cv \sim \Nor(B\muv+\cv,B\Sigma B\tr)$.
+
+By Q2, Q5, and Theorem 3.5, $\xv \sim \Nor(X\bb/\sigma,H)$, where $H$ is $n\times n$ of rank $n$.
+
+Using $\xv$ in place of $\y/\sigma$,
+
+$$
+\xv\tr A\xv = \frac{\y\tr A\y}{\sigma^2} \sim \chi^2(1,\lambda).
+$$
+
+> **Note:**
+>
+> *Theorem 3.16:* Let $\xv \sim \Nor(\muv,\Sigma)$, where $\xv$ is an $m \times 1$ vector and $\rank(\Sigma)=m$. Let $A$ be an $m \times m$ symmetric matrix of constants. If $A\Sigma$ is idempotent of rank $k \ge 1$, then $\xv\tr A\xv \sim \chi^2(k,\frac12\muv\tr A\muv)$. **Conversely,** (emphasis mine) if $\xv\tr A\xv \sim \chi^2(k,\lambda)$ for some $\lambda$, then $A\Sigma$ is idempotent of rank $k$.
+
+Since $\xv\tr A\xv \sim \chi^2(1,\lambda)$ and $H$ is nonsingular, the converse of Theorem 3.16 gives that $AH$ is idempotent of rank 1.
+
+### The value of $\lambda$:
+
+Since $AH$ is idempotent of rank 1, Theorem 3.16 gives
+
+$$
+\xv\tr A\xv \sim \chi^2\Big(1,\ \tfrac12 (X\bb/\sigma)\tr A (X\bb/\sigma)\Big) = \chi^2\Big(1,\ \frac{\bb\tr X\tr AX\bb}{2\sigma^2}\Big).
+$$
+
+> **Note:**
+> 
+> *(Properties of Known Distributions):* If $u \sim \chi^2(k, \lambda)$, then $\E(u) = k + 2\lambda$.
+
+Since both results describe the distribution of $\xv\tr A\xv$, their means must agree. Thus,
+
+$$
+1 + 2\lambda = 1 + \frac{\bb\tr X\tr AX\bb}{\sigma^2}.
+$$
+
+Solving for $\lambda$:
+
+$$
+\lambda = \frac{1}{2\sigma^2}\,\bb\tr X\tr AX\bb = \frac{1}{2\sigma^2}(X\bb)\tr A(X\bb).
+$$
+
+Taken together $AH$ is idempotent of rank 1 with $\lambda = \frac{1}{2\sigma^2}(X\bb)\tr A(X\bb).$
+
+\newpage
 
 # 9. 
 
-Derive confidence intervals for all the differences $\alpha_i - \alpha_l$ ($1 \leq i < l \leq t$) such that the probability of simultaneous coverage for all the contrasts $\sum_{i=1}^{t} c_i\alpha_i$ is exactly $1 - \gamma$, where $c_1, \ldots, c_t$ are any constants such that $\sum_{i=1}^{t} c_i = 0$.
+Derive confidence intervals for all the differences $\alpha_i - \alpha_l$ $(1 \le i < l \le t)$ such that the probability of simultaneous coverage for all the contrasts $\sum_{i=1}^{t} c_i\alpha_i$ is *exactly* $1 - \gamma$, where $c_1, \dots, c_t$ are any constants such that $\sum_{i=1}^{t} c_i = 0$.
 
 ## Answer 
 
-\newpage 
+*Note:* We don't use Bonferroni here because it guarantees *at least* $1-\gamma$ (simultaneous) coverage, rather than exact coverage. That is to say, we consider Scheffe and Tukey intervals for this problem, and in that order.
+
+### Scheffe: 
+
+Let
+
+$$
+\Lambda\tr \equiv
+[\zero_{t-1},\ -\one_{t-1},\ I_{t-1}],
+\qquad
+\tauv \equiv \Lambda\tr\bb
+= (\alpha_2-\alpha_1,\dots,\alpha_t-\alpha_1)\tr.
+$$
+
+*Note:* The coefficient vectors of the contrasts form the row space $\R(\Lambda\tr)$, which has dimension $t-1$.
+
+> **Note:**
+>
+> *Theorem 2.1 (in part):* Under Models II--VII, a necessary and sufficient condition for a linear function $\lam\tr\bb$ to be estimable is that its coefficient vector $\lam\tr$ be expressible in the form $\lam\tr = \av\tr X$, that is, that $\lam\tr$ belong to $\R(X)$ (the row space of $X$) ...
+>
+> *Q4:* The SLSE of $\sum_{i=1}^{t} c_i(\mu+\alpha_i)$ is $\sum_{i=1}^{t} c_i\bar y_{i\cdot}$.
+>
+> *Q6:* The SLSE of any estimable function is also its BLUE.
+
+From the form of $X$ in Q1, each row of $\Lambda\tr$ is a difference of two rows of $X$. Thus, by Theorem 2.1, each component of $\tauv$ is estimable.
+
+By Q4, the SLSE of $\tauv$ is
+
+$$
+\tauhat \equiv \Lambda\tr\bhat
+= (\bar y_{2\cdot}-\bar y_{1\cdot},
+\dots,\bar y_{t\cdot}-\bar y_{1\cdot})\tr,
+$$
+
+which is also its BLUE by Q6.
+
+> **Note:**
+>
+> *Q5:* $\bar y_{i\cdot}=\mu+\alpha_i+\bar b+\bar e_{i\cdot}$, where the $\bar e_{i\cdot}$ are independent with $\Var(\bar e_{i\cdot})=\sigma^2/s$.
+
+For any contrast, $\sum_i c_i=0$, so by Q5,
+
+$$
+\sum_{i=1}^{t} c_i\bar y_{i\cdot}
+= \sum_{i=1}^{t} c_i\alpha_i
++ \sum_{i=1}^{t} c_i\bar e_{i\cdot},
+$$
+
+since both $\mu\sum_i c_i$ and $\bar b\sum_i c_i$ are zero. Specifically,
+
+$$
+\tauhat-\tauv
+=(\bar e_{2\cdot}-\bar e_{1\cdot},\dots,\bar e_{t\cdot}-\bar e_{1\cdot})\tr.
+$$
+
+By independence of the $\bar e_{i\cdot}$, the diagonal and off-diagonal entries of $\Var(\tauhat)$ are $2\sigma^2/s$ and $\sigma^2/s$, respectively. Thus,
+
+$$
+\Var(\tauhat)=\sigma^2 T,
+\qquad T\equiv\frac1s(I_{t-1}+J_{t-1}),
+$$
+
+where $J_{t-1}\equiv\one_{t-1}\one_{t-1}\tr$. And since $I_{t-1}$ is positive definite and $J_{t-1}$ is positive semidefinite, $T$ is positive definite.
+
+
+> **Note:**
+>
+> *Q5:* $\y\sim\Nor(X\bb,\sigma^2 H)$.
+>
+> *Theorem 3.5:* If $\xv \sim \Nor(\muv,\Sigma)$, $B$ is a matrix of constants, and $\cv$ is a vector of constants, then $B\xv+\cv \sim \Nor(B\muv+\cv,B\Sigma B\tr)$.
+
+By Q5 and Theorem 3.5, $\tauhat$ is multivariate normal since it is a linear function of $\y$. Since $\tauhat$ is unbiased and $\Var(\tauhat)=\sigma^2 T$, we have
+
+$$
+\tauhat\sim\Nor(\tauv,\sigma^2 T).
+$$
+
+> **Note:**
+>
+> *Q7:* The BLUE of any vector of estimable functions is independent of $\sighat^2$.
+
+Thus, $\tauhat$ and $\sighat^2$ are independent.
+
+> **Note:**
+>
+> *Q7:* Under the transformation $\zv=(R^{-1})\tr\y$ and $W=(R^{-1})\tr X$, we have $\zv\sim\Nor(W\bb,\sigma^2 I_n)$, with $\rank(W)=\rank(X)=p^*=t$.
+>
+> *Q7:* With $P_W=W(W\tr W)^-W\tr$, we have $P_W W=W$, $P_W$ symmetric and idempotent, and $(n-p^*)\sighat^2=\zv\tr(I_n-P_W)\zv$.
+>
+> *Theorem 3.16 (in part):* Let $\xv \sim \Nor(\muv,\Sigma)$, where $\xv$ is an $r \times 1$ vector and $\rank(\Sigma)=r$. Let $A$ be an $r \times r$ symmetric matrix of constants. If $A\Sigma$ is idempotent of rank $s \ge 1$, then $\xv\tr A\xv \sim \chi^2(s,\frac12\muv\tr A\muv)$.
+
+Since $I_n-P_W$ is symmetric and idempotent of rank $n-p^*=t(s-1)$, with $(I_n-P_W)W=0$, applying Theorem 3.16 to $\zv/\sigma$ gives
+
+$$
+\frac{t(s-1)\sighat^2}{\sigma^2}
+=\frac{\zv\tr(I_n-P_W)\zv}{\sigma^2}
+\sim\chi^2(t(s-1)).
+$$
+
+For any contrast, let $\vv\equiv(c_2,\dots,c_t)\tr$, with $c_1=-\sum_{k=2}^{t}c_k$. Then,
+
+$$
+\vv\tr\tauv=\sum_i c_i\alpha_i,\qquad
+\vv\tr\tauhat=\sum_i c_i\bar y_{i\cdot},\qquad \text{ and }
+\vv\tr T\vv=\frac1s\sum_i c_i^2.
+$$
+
+> **Note:**
+>
+> *Theorem 4.6 (Scheffe, abbr.):* For a $q^*$-dimensional row space $\R(\Lambda\tr)$ of estimable functions, the intervals
+>
+> $$
+> \lam\tr\bhat \pm
+> \sqrt{q^*F_{\gamma:\,q^*,\,n-p^*}}\,
+> \sighat\sqrt{\lam\tr(X\tr X)^-\lam},
+> $$
+>
+> for all $\lam\tr\in\R(\Lambda\tr)$, have probability of simultaneous coverage exactly $1-\gamma$.
+
+Applying Theorem 4.6 to the transformed normal model from Q7, with $W$ in place of $X$, we have $q^*=t-1$ and $n-p^*=t(s-1)$. 
+
+Then, for $\lam=\Lambda\vv$, we have $\lam\tr\bhat=\vv\tr\tauhat$. Using the variance formula for the least squares estimator under the transformed model and the covariance matrix $\Var(\tauhat)=\sigma^2 T$ (detailed above),
+
+$$
+\Var(\lam\tr\bhat)
+=\sigma^2\lam\tr(W\tr W)^-\lam
+=\sigma^2\vv\tr T\vv.
+$$
+
+Dividing by $\sigma^2$ gives
+
+$$
+\lam\tr(W\tr W)^-\lam
+= \vv\tr T\vv
+= \frac1s\sum_{i=1}^{t}c_i^2.
+$$
+
+Thus, the (Scheffe) intervals
+
+$$
+\sum_{i=1}^{t}c_i\bar y_{i\cdot}
+\ \pm\
+\sqrt{(t-1)F_{\gamma:\,t-1,\,t(s-1)}}\
+\sighat\sqrt{\frac1s\sum_{i=1}^{t}c_i^2}
+$$
+
+cover all contrasts simultaneously with probability exactly $1-\gamma$. Then, taking $c_i=1$, $c_l=-1$, and all remaining coefficients equal to zero gives the intervals for the (pairwise) differences:
+
+$$
+\bar y_{i\cdot}-\bar y_{l\cdot}
+\ \pm\
+\sqrt{(t-1)F_{\gamma:\,t-1,\,t(s-1)}}\
+\sighat\sqrt{2/s},
+\qquad 1\le i<l\le t.
+$$
+
+(**Note:** The exactness of simultaneous coverage is for the *family* of all contrasts, rather than just the pairwise differences.)
+
+### Tukey:
+
+> **Note:**
+>
+> *Theorem 4.7 and the Remark after it (Tukey, abbr.):* Under the normal model, for least squares estimators of $k$ linearly independent estimable functions with $\Var(\widehat\psi)=\sigma^2c^2I_k$, $c>0$, the intervals
+>
+> $$
+> \sum_i u_i\widehat\psi_i
+> \pm q^*_{\gamma:\,k,\,n-p^*}\sighat c
+> \left(\frac12\sum_i|u_i|\right)
+> $$
+>
+> have simultaneous coverage probability exactly $1-\gamma$ for all contrasts ($\sum_i u_i=0$).
+>
+> Here, as defined in the discussion preceding Theorem 4.7, $q^*_{\gamma:\,k,\,\nu}$ is the upper-tail $\gamma$ quantile of the studentized range distribution,
+>
+> $$
+> \frac{\max_i z_i-\min_i z_i}{\sqrt{u/\nu}},
+> $$
+>
+> where the $z_i$ are iid $\Nor(0,1)$ and $u\sim\chi^2(\nu)$ is independent of $(z_1,\dots,z_k)\tr$.
+
+By Q4, the SLSE of $\mu+\alpha_i$ is $\bar y_{i\cdot}$, for $i=1,\dots,t$.
+
+> **Note:**
+>
+> *Q5:* $\bar b$ is independent of $(\bar e_{1\cdot},\dots,\bar e_{t\cdot})$, with $\Var(\bar b)=\sigma_1^2(1+as)/s$.
+
+Then, using the expression for $\bar y_{i\cdot}$ from Q5 and the independence of its random components,
+
+$$
+\Var\{(\bar y_{1\cdot},\dots,\bar y_{t\cdot})\tr\}
+=\frac{\sigma^2}{s}I_t
++\frac{\sigma_1^2(1+as)}{s}J_t,
+$$
+
+where $J_t=\one_t\one_t\tr$. While Theorem 4.7 does not apply as stated (given the covariance structure we're dealing with), the spirit of the argument still works, as (evidenced above) the random effect term $\bar b$ cancels from every contrast.
+
+Let $d_i\equiv\bar y_{i\cdot}-(\mu+\alpha_i)=\bar b+\bar e_{i\cdot}$ denote the estimation error of $\bar y_{i\cdot}$.
+
+By normality and independence of the $e_{ij}$'s (as given in the Preface), the $\bar e_{i\cdot}$ are independent $\Nor(0,\sigma^2/s)$ random variables. Thus, taking $z_i\equiv\sqrt{s}\,\bar e_{i\cdot}/\sigma$ gives $z_i\iid\Nor(0,1)$.
+
+Since $\bar b$ is common to all the estimation errors,
+
+$$
+\max_i d_i-\min_i d_i
+=\max_i\bar e_{i\cdot}-\min_i\bar e_{i\cdot}
+=\frac{\sigma}{\sqrt{s}}(\max_i z_i-\min_i z_i).
+$$
+
+Further, the range of the $d_i$ is determined by the differences $d_i-d_1$, which, for $i=2,\dots,t$, are the components of $\tauhat-\tauv$. Since $\tauhat$ and $\sighat^2$ are independent (as shown above), it follows that $\max_i d_i-\min_i d_i$, and hence $\max_i z_i-\min_i z_i$, are independent of $\sighat^2$.
+
+Next, taking $\nu=t(s-1)$ and $u=\nu\sighat^2/\sigma^2$, we have $u\sim\chi^2(\nu)$ (as detailed in the Scheffe section above), with $u$ independent of $\max_i z_i-\min_i z_i$. Since the studentized range statistic depends on the $z_i$ only through their range, it follows that
+
+$$
+\frac{\max_i d_i-\min_i d_i}{\sighat/\sqrt{s}}
+=\frac{\max_i z_i-\min_i z_i}{\sighat/\sigma}
+=\frac{\max_i z_i-\min_i z_i}{\sqrt{u/\nu}}
+$$
+
+has the same distribution as a studentized range (with parameters $t$ and $t(s-1)$).
+
+Then for any contrast, the estimation error is $\sum_i c_i d_i$. And since $\sum_i c_i=0$, we may write: 
+
+$$
+\left|\sum_i c_i d_i\right|
+=\left|\sum_i c_i(d_i-m)\right|
+\le \frac12\sum_i|c_i|\,(\max_i d_i-\min_i d_i),
+$$
+
+where $m\equiv\frac12(\max_i d_i+\min_i d_i)$. 
+
+*Note:* The upper bound is attained (i.e., equality holds) by taking the difference between the largest and smallest of the $d_i$'s.
+
+Then, noting the Remark after Theorem 4.7, the (Tukey) intervals
+
+$$
+\sum_i c_i\bar y_{i\cdot}
+\pm q^*_{\gamma:\,t,\,t(s-1)}
+\frac{\sighat}{\sqrt{s}}\left(\frac12\sum_i|c_i|\right)
+$$
+
+cover all contrasts simultaneously if and only if
+
+$$
+\frac{\max_i d_i-\min_i d_i}{\sighat/\sqrt{s}}
+\le q^*_{\gamma:\,t,\,t(s-1)}.
+$$
+
+By the studentized range distribution established above, this event has probability exactly $1-\gamma$.
+
+Then, taking $c_i=1$, $c_l=-1$, and all remaining coefficients equal to zero gives the intervals for the (pairwise) differences:
+
+$$
+\bar y_{i\cdot}-\bar y_{l\cdot}
+\pm q^*_{\gamma:\,t,\,t(s-1)}
+\frac{\sighat}{\sqrt{s}},
+\qquad 1\le i<l\le t.
+$$
+
+\newpage
 
 # 10. 
 
-Consider a $t - 1$ vector of estimable fuctions given by
+Consider a $t - 1$ vector of estimable functions given by
 
 $$
 \Lambda\tr \bb \equiv
@@ -157,23 +750,161 @@ $$
 \end{pmatrix}.
 $$
 
-Argue that the hypothesis $H_0 : \Lambda\tr \bb = \zero$ is testable.
+Argue that the hypothesis $H_0\colon \Lambda\tr\bb = \zero$ is testable.
 
 ## Answer 
 
-\newpage 
+> **Note:**
+>
+> *Q9:* The components of $\Lambda\tr\bb$, where $\Lambda\tr=[\zero_{t-1},-\one_{t-1},I_{t-1}]$, are estimable.
+>
+> *Section 4.2 (The F Test):* We take $\tauv = \Lambda\tr\bb$ to be a vector of $q$ linearly independent estimable functions and consider testing $H_0\colon\tauv=\bv$ versus $H_a\colon\tauv\ne\bv$.
+>
+> *Definition (following Theorem 2.1):* Linear functions $\lam_1\tr\bb,\dots,\lam_r\tr\bb$ are linearly independent if their coefficient vectors $\lam_1,\dots,\lam_r$ are linearly independent, or equivalently, if $\Lambda=(\lam_1,\dots,\lam_r)$ has rank $r$.
+
+By Q9, the components of $\Lambda\tr\bb$ are estimable. Since the last $t-1$ columns of $\Lambda\tr$ form $I_{t-1}$, we also have $\rank(\Lambda\tr)=t-1$. 
+
+Thus, the components of $\Lambda\tr\bb$ are linearly independent estimable functions, and $H_0\colon\Lambda\tr\bb=\zero$ is testable.
+
+\newpage
 
 # 11. 
 
-Under $H_0$ from question 10 and based on the SLSE $\widehat{\Lambda\tr \bb}$, make a quadratic form, say $\bhat\tr \Lambda C \Lambda\tr \bhat$, that is $\chi^2(t - 1)$ (central chi-square), and write this quadratic form in an explicit non-matrix formula.
+Under $H_0$ from question 10 and based on the SLSE $\Lambda\tr\bhat$, make a quadratic form, say $\bhat\tr\Lambda C\Lambda\tr\bhat$, that is $\chi^2(t-1)$ (central chi-square), and write this quadratic form in an explicit non-matrix formula.
 
 ## Answer 
+
+> **Note:**
+>
+> *Q9:* $\Lambda\tr\bhat = (\bar y_{2\cdot}-\bar y_{1\cdot},\dots,\bar y_{t\cdot}-\bar y_{1\cdot})\tr$ is the SLSE of $\Lambda\tr\bb$.
+>
+> *Q9:* $\Lambda\tr\bhat\sim\Nor(\Lambda\tr\bb,\sigma^2 T)$, where $T=\frac1s(I_{t-1}+J_{t-1})$ is positive definite and $J_{t-1}=\one_{t-1}\one_{t-1}\tr$.
+>
+> *Theorem 3.13:* Let $\xv \sim \Nor(\muv,\Sigma)$, where $\xv$ is an $n \times 1$ vector and $\rank(\Sigma)=n$. Define $w$ by $w=\xv\tr\Sigma^{-1}\xv$. Then, $w\sim\chi^2(n,\frac12\muv\tr\Sigma^{-1}\muv)$.
+
+By Q9, under $H_0$ from Q10,
+
+$$
+\Lambda\tr\bhat \sim \Nor(\zero_{t-1},\sigma^2 T).
+$$
+
+Since $T$ is positive definite, its inverse exists. 
+
+Let $C \equiv (\sigma^2 T)^{-1}$. Then, by Theorem 3.13,
+
+$$
+(\Lambda\tr\bhat)\tr(\sigma^2 T)^{-1}
+(\Lambda\tr\bhat)
+=
+\bhat\tr\Lambda C\Lambda\tr\bhat
+\sim \chi^2(t-1,0)=\chi^2(t-1).
+$$
+
+Using the inverse formula given in the Preface (with dimension $t-1$ and coefficient $1$),
+
+$$
+C=(\sigma^2T)^{-1}
+=\frac{s}{\sigma^2}(I_{t-1}+J_{t-1})^{-1}
+=\frac{s}{\sigma^2}\Big(I_{t-1}-\frac1tJ_{t-1}\Big).
+$$
+
+Substituting $C$ and $\Lambda\tr\bhat$ then gives
+
+$$
+\bhat\tr\Lambda C\Lambda\tr\bhat
+= \frac{s}{\sigma^2}
+\left[
+\sum_{i=2}^{t}(\bar y_{i\cdot}-\bar y_{1\cdot})^2
+-\frac1t\left(\sum_{i=2}^{t}(\bar y_{i\cdot}-\bar y_{1\cdot})\right)^2
+\right].
+$$
+
+Using $\sum_i(a_i-\bar a)^2=\sum_i a_i^2-t\bar a^2$, with $a_i=\bar y_{i\cdot}-\bar y_{1\cdot}$, we then have
+
+$$
+\bhat\tr\Lambda C\Lambda\tr\bhat
+=\frac{s}{\sigma^2}
+\sum_{i=1}^{t}(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2.
+$$
+
+And thus, under $H_0$ from Q10, the quadratic form $\bhat\tr\Lambda C\Lambda\tr\bhat$, with $C=(\sigma^2T)^{-1}$, has a central $\chi^2(t-1)$ distribution whose explicit (non-matrix) expression is given by
+
+$$
+\bhat\tr\Lambda C\Lambda\tr\bhat
+= \frac{s}{\sigma^2}\sum_{i=1}^{t}
+(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2
+\sim \chi^2(t-1).
+$$
 
 \newpage 
 
 # 12. 
 
-Based on question 11, give a size-$\gamma$ test of the null hypothesis $H_0 : \alpha_1 = \cdots = \alpha_t$ versus the alternative hypothesis $H_a : \text{not } H_0$.
+Based on question 11, give a size-$\gamma$ test of the null hypothesis $H_0\colon \alpha_1 = \cdots = \alpha_t$ versus the alternative hypothesis $H_a\colon$ not $H_0$.
 
 ## Answer 
 
+> **Note:**
+>
+> Uff, quite the tome of known results we've been building here! 
+> 
+> *Q9:* $\Lambda\tr\bhat$ is independent of $\sighat^2$.
+>
+> *Q9:*
+>
+> $$
+> \frac{t(s-1)\sighat^2}{\sigma^2}
+> \sim \chi^2(t(s-1)).
+> $$
+> 
+> *Definition (central $F$, abbr.):* If $u_1\sim\chi^2(n_1)$ and $u_2\sim\chi^2(n_2)$ are independent, then $(u_1/n_1)/(u_2/n_2)\sim F(n_1,n_2)$, where $n_1,n_2>0$.
+> 
+> *Q10:* The hypothesis $H_0\colon \Lambda\tr\bb=\zero$ is testable.
+>
+> *Q11:* Under $H_0$,
+>
+> $$
+> \bhat\tr\Lambda C\Lambda\tr\bhat
+> = \frac{s}{\sigma^2}
+> \sum_{i=1}^{t}
+> (\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2
+> \sim \chi^2(t-1),
+> $$
+>
+> where $C=(\sigma^2 T)^{-1}$.
+
+Since $H_0\colon \alpha_1=\cdots=\alpha_t$ is equivalent to $H_0\colon \Lambda\tr\bb=\zero$, it is testable by Q10.
+
+The quadratic form $\bhat\tr\Lambda C\Lambda\tr\bhat$ is a function of $\Lambda\tr\bhat$, so by Q9 it is independent of $\sighat^2$.
+
+Thus, by Q9, Q11, and the definition of the central $F$ distribution, under $H_0$,
+
+$$
+F \equiv
+\frac{s\sum_i(\bar y_{i\cdot}-\bar y_{\cdot\cdot})^2/(t-1)}
+{\sighat^2}
+=
+\frac{\big[\bhat\tr\Lambda C\Lambda\tr\bhat\big]/(t-1)}
+{\sighat^2/\sigma^2}
+\sim F\big(t-1,\ t(s-1)\big).
+$$
+
+We may then conclude that the size-$\gamma$ test rejects $H_0\colon \alpha_1 = \cdots = \alpha_t$ (in favor of $H_a$, submitting to the Neyman--Pearson interpretation of hypothesis tests) if and only if
+
+$$
+F = \frac{s\sum_{i=1}^{t}(\bar y_{i\cdot} - \bar y_{\cdot\cdot})^2}{(t-1)\,\sighat^2} > F_{\gamma:\,t-1,\,t(s-1)},
+$$
+
+where $\sighat^2$ is the standard unbiased estimator of $\sigma^2$, and the size of this test is
+
+$$
+\Pr_{H_0}\left(
+F>F_{\gamma:\,t-1,\,t(s-1)}
+\right)=\gamma.
+$$
+
+\newpage
+
+# Conclusion
+
+Thank you for teaching this course. It was on my bucket list of electives, and I feel fortunate to have been here when it was finally offered again. And while I know you described the experience as "stepping on a landmine," I think you did a great job of both teaching the material and building confidence in tackling these kinds of problems. It certainly did for me. I hope you have a wonderful winter break.
